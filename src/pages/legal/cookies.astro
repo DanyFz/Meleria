@@ -1,0 +1,44 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { BUSINESS_CONFIG } from '@/config/businessInfo';
+---
+
+<Layout title={`Política de Cookies | ${BUSINESS_CONFIG.branding.commercialName}`}>
+  <div class="py-16 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 shadow-sm space-y-6 text-sm text-slate-700 leading-relaxed">
+        
+        <h1 class="text-3xl font-black text-slate-900 tracking-tight pb-4 border-b border-slate-100">
+          Política de Cookies
+        </h1>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">1. ¿Qué son las Cookies?</h2>
+          <p>
+            Una cookie es un pequeño fichero de texto que se almacena en su navegador cuando visita casi cualquier página web. Su utilidad es que la web sea capaz de recordar su visita cuando vuelva a navegar por esa página, almacenar sus preferencias y optimizar la experiencia de navegación.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">2. Tipos de Cookies Utilizadas</h2>
+          <ul class="list-disc pl-5 space-y-2 text-xs">
+            <li>
+              <strong>Cookies Técnicas / Esenciales:</strong> Son estrictamente necesarias para el correcto funcionamiento del sitio web, navegación por las secciones y guardado de las preferencias de privacidad del usuario.
+            </li>
+            <li>
+              <strong>Cookies Analíticas (Opcionales):</strong> Permiten cuantificar el número de usuarios y realizar la medición y análisis estadístico de la utilización que hacen los usuarios de los servicios en Barcelona para mejorar la oferta de soluciones. Requieren consentimiento previo.
+            </li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">3. Cómo Configurar o Revocar el Consentimiento</h2>
+          <p>
+            El usuario puede revocar su consentimiento o modificar las preferencias de cookies en cualquier momento borrando el almacenamiento local de su navegador o a través de la configuración del mismo (Chrome, Firefox, Safari, Edge).
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</Layout>

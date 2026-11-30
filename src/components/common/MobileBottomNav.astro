@@ -1,0 +1,49 @@
+---
+import { getSiteSettings } from '@/lib/store';
+import Icon from './Icon.astro';
+
+const settings = await getSiteSettings();
+const whatsappUrl = `https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.general)}`;
+---
+
+<!-- Barra Inferior Fija Tipo App en Móvil (< lg) — Zona natural del pulgar -->
+<nav
+  aria-label="Acciones rápidas móvil"
+  class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] safe-bottom-dock px-2 pt-1.5"
+>
+  <div class="grid grid-cols-4 gap-1 max-w-md mx-auto items-center">
+    <a
+      href="/#servicios"
+      class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 hover:text-brand-600 active:bg-slate-100 transition-colors"
+    >
+      <Icon name="Wrench" class="w-5 h-5" />
+      <span class="text-[10px] font-bold mt-0.5">Servicios</span>
+    </a>
+
+    <a
+      href="/#urgencias"
+      class="flex flex-col items-center justify-center py-1.5 rounded-xl text-emergency-600 hover:bg-red-50 active:bg-red-100 transition-colors"
+    >
+      <Icon name="alert-triangle" class="w-5 h-5" />
+      <span class="text-[10px] font-bold mt-0.5">Avería</span>
+    </a>
+
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-600 hover:bg-emerald-50 active:bg-emerald-100 transition-colors"
+    >
+      <Icon name="whatsapp" class="w-5 h-5" />
+      <span class="text-[10px] font-bold mt-0.5">WhatsApp</span>
+    </a>
+
+    <a
+      href="/#presupuesto"
+      class="flex flex-col items-center justify-center py-2 px-2 rounded-xl bg-brand-600 text-white shadow-sm active:scale-95 transition-transform"
+    >
+      <Icon name="check-circle" class="w-4 h-4" />
+      <span class="text-[10px] font-extrabold mt-0.5">Presupuesto</span>
+    </a>
+  </div>
+</nav>

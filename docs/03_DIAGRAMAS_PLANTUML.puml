@@ -1,0 +1,222 @@
+@startuml CasosDeUso_Meleria
+!theme plain
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+actor "Particular / Propietario" as Particular
+actor "Administrador de Fincas" as AdminFincas
+actor "Empresa / Local Comercial" as Empresa
+actor "Meleria (Admin/Operador)" as MeleriaAdmin
+actor "Servicio Notificaciones (Email/API)" as MailService
+
+rectangle "Plataforma Web Meleria" {
+    usecase "CU-01: Solicitar Atención de Urgencia / Avería\n(WhatsApp / Click-to-call)" as CU01
+    usecase "CU-02: Solicitar Presupuesto Detallado\n(con datos, fotos y localidad)" as CU02
+    usecase "CU-03: Explorar Catálogo de Servicios\n(Filtros por gremio y especialidad)" as CU03
+    usecase "CU-04: Consultar Cobertura de Seguro RC\ny Garantías Legales" as CU04
+    usecase "CU-05: Ver Galería de Obras y\nComparativa Antes/Después" as CU05
+    usecase "CU-06: Configurar Datos Fiscales\n(Transición Autónomo a S.L.)" as CU06
+    usecase "CU-07: Validación Anti-Spam y\nSanitización de Archivos" as CU07
+    usecase "CU-08: Gestión de Consentimiento RGPD\ny Cookies LSSI-CE" as CU08
+    
+    usecase "Adjuntar Fotografías (<5MB)" as SubirFotos
+    usecase "Validar Restricción Horaria de Urgencias\n(Aviso disponibilidad/no 24h)" as ValidarHorario
+    usecase "Despachar Notificación y Resguardo" as Notificar
+}
+
+Particular --> CU01
+Particular --> CU02
+Particular --> CU03
+Particular --> CU04
+Particular --> CU05
+Particular --> CU08
+
+AdminFincas --> CU01
+AdminFincas --> CU02
+AdminFincas --> CU03
+AdminFincas --> CU04
+
+Empresa --> CU01
+Empresa --> CU02
+Empresa --> CU03
+Empresa --> CU04
+
+CU01 ..> ValidarHorario : <<include>>
+CU02 ..> SubirFotos : <<extend>>
+CU02 ..> CU07 : <<include>>
+CU02 ..> Notificar : <<include>>
+Notificar --> MailService
+Notificar --> MeleriaAdmin
+
+MeleriaAdmin --> CU06
+@enduml
+
+@startuml Secuencia_Solicitud_Presupuesto
+!theme plain
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+
+actor "Cliente (Particular/Empresa)" as User
+participant "Navegador Web (Frontend)" as UI
+participant "Módulo Validación & Anti-Spam" as SecLayer
+participant "API / Controlador de Formulario" as API
+participant "Servicio de Correo (SMTP/Resend)" as Mailer
+actor "Técnico Meleria" as Admin
+
+User -> UI: Selecciona servicio (ej. Reforma/Fontanería)
+User -> UI: Completa nombre, teléfono, CP/localidad y descripción
+opt Subida de imágenes opcionales
+    User -> UI: Adjunta fotos de la avería/espacio (.jpg, .png, .pdf)
+    UI -> UI: Valida extensiones y peso (< 5MB)
+end
+User -> UI: Marca aceptación de RGPD y pulsa "Enviar Presupuesto"
+
+UI -> SecLayer: Valida Honeypot (campo oculto vacío) y tiempo mínimo de interacción
+alt Intento de Bot / Spam detectado
+    SecLayer --> UI: Rechaza petición (Bloqueo silencioso o error 400)
+else Validación exitosa
+    SecLayer -> API: Envía payload saneado + adjuntos codificados
+    API -> API: Sanitiza campos de texto y genera ID de solicitud
+    API -> Mailer: Despacha email estructurado con datos + fotos
+    Mailer -> Admin: Notifica nueva solicitud de presupuesto en bandeja
+    API -> Mailer: (Opcional) Envía confirmación de recepción al cliente
+    API --> UI: Respuesta 200 OK con mensaje de éxito
+    UI --> User: Muestra confirmación en pantalla con instrucciones de seguimiento
+end
+@enduml
+
+@startuml Secuencia_Urgencia_Averia
+!theme plain
+autonumber
+skinparam shadowing false
+skinparam roundcorner 6
+
+actor "Usuario con Incidencia Urgente" as User
+participant "Landing / Módulo Urgencias" as UI
+participant "Configuración Central (businessInfo)" as Config
+actor "WhatsApp / Operador Telefónico" as Agent
+
+User -> UI: Clic en "Tengo una avería / Urgencia"
+UI -> Config: Obtiene horario operativo y estado (24h flag = false)
+UI --> User: Muestra banner prioritario con aviso de horario y tiempo medio de respuesta
+
+alt El usuario prefiere WhatsApp
+    User -> UI: Clic en "WhatsApp Averías"
+    UI -> UI: Construye enlace deep-link wa.me con texto predefinido
+    UI -> Agent: Abre WhatsApp con: "Hola Meleria, avería urgente en..."
+    User -> Agent: Inicia conversación en vivo
+else El usuario prefiere llamada
+    User -> UI: Clic en "Llamar Ahora"
+    UI -> Agent: Dispara protocolo tel:+34... en el dispositivo móvil
+    User -> Agent: Establece llamada telefónica directa
+end
+@enduml
+
+@startuml Arquitectura_Componentes_Meleria
+!theme plain
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Capa de Presentación (Frontend Modular)" {
+    [Header & Sticky Nav] as Header
+    [Hero Comercial & CTA Doble] as Hero
+    [Selector de Servicios por Categoría] as Services
+    [Banner Urgencias & Averías Prioritarias] as Urgencias
+    [Garantías & Sello Seguro RC] as TrustBadge
+    [Galería Antes/Después] as Gallery
+    [Formulario Presupuesto Inteligente] as BudgetForm
+    [Footer & Legal Links] as Footer
+    [Cookie Consent Banner (RGPD)] as CookieBanner
+}
+
+package "Capa de Lógica & Configuración Desacoplada" {
+    [businessInfo.ts (Datos Fiscales, RC, Tel, S.L. Ready)] as Config
+    [validationSchemas.ts (Zod / RegEx Teléfono España)] as Validator
+    [servicesData.ts (Taxonomía de Reformas e Instalaciones)] as ServicesDB
+}
+
+package "Capa de Seguridad & Servicios Backend" {
+    [Anti-Spam Honeypot & Rate Limiter] as Security
+    [File Upload Inspector (MIME & Size Validator)] as FileInspector
+    [Contact & Budget API Handler] as ApiHandler
+    [Email Transactor (Notificaciones a Meleria)] as EmailService
+}
+
+Header --> Config
+Hero --> Config
+Urgencias --> Config
+TrustBadge --> Config
+Footer --> Config
+Services --> ServicesDB
+
+BudgetForm --> Validator
+BudgetForm --> Security
+BudgetForm --> FileInspector
+Security --> ApiHandler
+FileInspector --> ApiHandler
+ApiHandler --> EmailService
+@enduml
+
+@startuml Sitemap_Arquitectura_Informacion
+!theme plain
+skinparam shadowing false
+skinparam roundcorner 8
+
+card "Página Principal (Home)" as Home {
+    rectangle "1. Hero Banner: 'Un solo equipo, todas las soluciones'"
+    rectangle "2. Doble CTA: Avería Rápida / Pedir Presupuesto"
+    rectangle "3. Barra de Confianza: Seguro RC + Garantía Legal + Barcelona"
+    rectangle "4. Catálogo Rápido de Servicios (7 Categorías)"
+    rectangle "5. Destacado Especial: Urgencias y Reparaciones"
+    rectangle "6. Bloque 'Por qué elegirnos' (Multioficio sin intermediarios)"
+    rectangle "7. Muestra de Trabajos Realizados (Antes / Después)"
+    rectangle "8. Servicios específicos para Empresas y Comunidades"
+    rectangle "9. Formulario Integrado de Presupuesto Rápido"
+}
+
+card "Sección / Servicios Detallados" as ServiciosPages {
+    rectangle "/servicios/reformas-construccion"
+    rectangle "/servicios/electricidad"
+    rectangle "/servicios/fontaneria"
+    rectangle "/servicios/pintura"
+    rectangle "/servicios/carpinteria"
+    rectangle "/servicios/climatizacion"
+    rectangle "/servicios/mantenimiento-integral"
+}
+
+card "Sección / Urgencias & Reparaciones" as UrgenciasPage {
+    rectangle "/urgencias (Averías fontanería, electricidad, fugas)"
+}
+
+card "Sección / Comunidades y Empresas" as B2BPage {
+    rectangle "/empresas-comunidades (Planes preventivos y correctivos)"
+}
+
+card "Sección / Garantías y Confianza" as GarantiaPage {
+    rectangle "/garantias-seguro-rc (Detalle de póliza y compromiso legal)"
+}
+
+card "Sección / Presupuesto y Contacto" as ContactPage {
+    rectangle "/presupuesto (Formulario completo con subida de fotos)"
+    rectangle "/contacto (Ubicación, WhatsApp, Teléfono, Horarios)"
+}
+
+card "Páginas Legales y RGPD" as LegalPages {
+    rectangle "/aviso-legal (Datos parametrizables del titular/sociedad)"
+    rectangle "/politica-privacidad (Tratamiento de datos personales)"
+    rectangle "/politica-cookies (Gestión de cookies técnicas y analíticas)"
+}
+
+Home --> ServiciosPages
+Home --> UrgenciasPage
+Home --> B2BPage
+Home --> GarantiaPage
+Home --> ContactPage
+Home --> LegalPages
+@enduml

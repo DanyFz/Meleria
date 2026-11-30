@@ -1,0 +1,543 @@
+---
+import { getSiteSettings } from '@/lib/store';
+import { SERVICES_CATALOG } from '@/data/servicesData';
+import { FAQ_ITEMS } from '@/data/faqData';
+import Icon from '@/components/common/Icon.astro';
+
+interface Props {
+  preselectedService?: string;
+  includeFaqs?: boolean;
+}
+
+const { preselectedService, includeFaqs = true } = Astro.props;
+const settings = await getSiteSettings();
+
+const faqSchema = includeFaqs
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    }
+  : null;
+---
+
+<section id="presupuesto" class="py-10 sm:py-16 bg-white scroll-mt-16">
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Cabecera Superior Compacta -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-brand-600 block mb-1">
+          Estudio Técnico Sin Compromiso • {settings.branding.serviceArea}
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          SOLICITA PRESUPUESTO O RESUELVE TUS DUDAS
+        </h2>
+      </div>
+
+      <!-- Barra de Canales Directos Siempre a Mano -->
+      <div class="grid grid-cols-2 sm:flex items-center gap-2">
+        <a
+          href={`tel:${settings.contact.phone}`}
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-extrabold transition-colors"
+        >
+          <Icon name="phone" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+          <span class="truncate">{settings.contact.phoneDisplay}</span>
+        </a>
+
+        <a
+          href={`https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.budget)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors"
+        >
+          <Icon name="whatsapp" class="w-3.5 h-3.5 text-white flex-shrink-0" />
+          <span>WhatsApp Directo</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Layout Dual Lado a Lado en PC (7 cols Formulario + 5 cols FAQs y Cobertura) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <!-- Columna Principal: Asistente de Presupuesto en 2 Pasos -->
+      <div class="lg:col-span-7">
+        <div class="bg-slate-50 p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <!-- Indicador de Progreso -->
+          <div id="wizard-progress" class="flex items-center gap-2 mb-5">
+            <button
+              type="button"
+              id="step-pill-1"
+              class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-900 text-white text-center transition-all cursor-pointer"
+            >
+              1. Detalles del trabajo
+            </button>
+            <button
+              type="button"
+              id="step-pill-2"
+              class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-slate-500 border border-slate-200 text-center transition-all cursor-pointer"
+            >
+              2. Datos de contacto
+            </button>
+          </div>
+
+          <form id="budget-form" enctype="multipart/form-data">
+            <div class="hidden" aria-hidden="true">
+              <label for="honeypot_url">No rellenes este campo</label>
+              <input type="text" id="honeypot_url" name="honeypot_url" tabindex="-1" autocomplete="off" />
+            </div>
+            <input type="hidden" id="form_started_at" name="form_started_at" value="" />
+
+            <!-- PASO 1 -->
+            <div id="wizard-step-1" class="space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="serviceCategory" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
+                    Especialidad <span class="text-red-500">*</span>
+                  </label>
+                  <select
+                    id="serviceCategory"
+                    name="serviceCategory"
+                    required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-white"
+                  >
+                    <option value="" disabled selected={!preselectedService}>
+                      Elige el servicio...
+                    </option>
+                    {SERVICES_CATALOG.map((serv) => (
+                      <option value={serv.title} selected={preselectedService === serv.title}>
+                        {serv.title}
+                      </option>
+                    ))}
+                    <option value="Avería urgente / Reparación prioritaria">
+                      🚨 Avería urgente / Reparación
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="locationCity" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
+                    Municipio / Zona <span class="text-red-500">*</span>
+                  </label>
+                  <select
+                    id="locationCity"
+                    name="locationCity"
+                    required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-white"
+                  >
+                    <option value="" disabled selected>Selecciona zona...</option>
+                    {settings.contact.coverageCities.map((city) => (
+                      <option value={city}>{city}</option>
+                    ))}
+                    <option value="Otra localidad (Barcelona)">Otra localidad cercana</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="projectDescription" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
+                  Descripción del trabajo o avería <span class="text-red-500">*</span>
+                </label>
+                <textarea
+                  id="projectDescription"
+                  name="projectDescription"
+                  rows="3"
+                  required
+                  minlength="10"
+                  placeholder="Ej: Quiero reformar baño completo / Tengo una fuga debajo del fregadero..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-white"
+                ></textarea>
+              </div>
+
+              <!-- Subida compacta -->
+              <div>
+                <div class="relative border border-dashed border-slate-300 hover:border-brand-500 rounded-xl p-3 bg-white flex items-center justify-between gap-3 transition-colors">
+                  <input
+                    type="file"
+                    id="attachedPhotos"
+                    name="attachedPhotos"
+                    multiple
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                  />
+                  <div class="flex items-center gap-2.5 pointer-events-none">
+                    <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-brand-600 flex-shrink-0">
+                      <Icon name="upload" class="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">
+                        Adjuntar fotos o plano (Opcional)
+                      </p>
+                      <p class="text-[10px] text-slate-500">Máx. 3 archivos (&lt;5 MB) • Custodia privada</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-extrabold text-brand-600 pointer-events-none whitespace-nowrap">
+                    Subir +
+                  </span>
+                </div>
+                <div id="file-list" class="mt-1.5 text-xs text-slate-600 space-y-1"></div>
+              </div>
+
+              <button
+                type="button"
+                id="next-step-btn"
+                class="w-full py-3.5 px-5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Siguiente: Datos de contacto</span>
+                <Icon name="chevron-right" class="w-4 h-4" />
+              </button>
+            </div>
+
+            <!-- PASO 2 -->
+            <div id="wizard-step-2" class="hidden space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="fullName" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
+                    Nombre completo <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    required
+                    placeholder="Ej. Carmen Rodríguez"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-brand-500 outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="phoneNumber" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
+                    Teléfono / WhatsApp <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phoneNumber"
+                    name="phoneNumber"
+                    required
+                    placeholder="600 000 000"
+                    pattern="[0-9+ ()-]{9,18}"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-brand-500 outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="clientType" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
+                    Tipo de inmueble / cliente
+                  </label>
+                  <select
+                    id="clientType"
+                    name="clientType"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"
+                  >
+                    <option value="particular">Particular / Vivienda</option>
+                    <option value="comunidad">Comunidad / Administrador</option>
+                    <option value="empresa">Empresa / Local comercial</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="email" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
+                    Correo electrónico (opcional)
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="tu@correo.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"
+                  />
+                </div>
+              </div>
+
+              <div class="flex items-start gap-2.5 pt-1">
+                <input
+                  type="checkbox"
+                  id="rgpdConsent"
+                  name="rgpdConsent"
+                  required
+                  class="mt-0.5 w-4 h-4 text-brand-600 rounded border-slate-300"
+                />
+                <label for="rgpdConsent" class="text-xs text-slate-600 leading-snug">
+                  He leído y acepto la <a href="/legal/privacidad" class="underline text-brand-600">Política de Privacidad</a> para gestionar mi solicitud. <span class="text-red-500">*</span>
+                </label>
+              </div>
+
+              <div class="flex items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  id="prev-step-btn"
+                  class="px-4 py-3 rounded-xl text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition-colors cursor-pointer"
+                >
+                  ← Volver
+                </button>
+                <button
+                  id="submit-btn"
+                  type="submit"
+                  class="flex-1 py-3 px-5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-brand-600 hover:bg-brand-700 shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Enviar Solicitud de Presupuesto</span>
+                  <Icon name="chevron-right" class="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="form-error"
+              class="hidden mt-3.5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"
+            ></div>
+          </form>
+
+          <div id="form-success" class="hidden text-center py-8 space-y-3">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+              <Icon name="check-circle" class="w-8 h-8" size={32} />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">¡Solicitud registrada!</h3>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 inline-block px-3 py-1 rounded-full">
+              Referencia: <span id="reference-code">MEL-OK</span>
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+              Nuestro equipo técnico revisará tu caso y te contactará a la mayor brevedad.
+            </p>
+            <button
+              type="button"
+              id="reset-form-btn"
+              class="text-xs font-bold text-brand-600 hover:underline cursor-pointer pt-2"
+            >
+              Enviar otra solicitud
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Preguntas Frecuentes Integradas Lado a Lado (o Resumen Técnico) -->
+      <div id="preguntas-frecuentes" class="lg:col-span-5 scroll-mt-20 space-y-3">
+        {includeFaqs ? (
+          <>
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black uppercase tracking-wider text-slate-900">
+                Preguntas Frecuentes
+              </h3>
+              <span class="text-[11px] text-slate-400">Toca para desplegar</span>
+            </div>
+
+            <div class="space-y-2">
+              {FAQ_ITEMS.map((faq, idx) => (
+                <details
+                  class="group bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 open:bg-white open:shadow-sm transition-all"
+                  open={idx === 0}
+                >
+                  <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs text-slate-900">
+                    <span>{faq.question}</span>
+                    <span class="text-brand-600 font-black text-sm transition-transform group-open:rotate-45 flex-shrink-0">
+                      +
+                    </span>
+                  </summary>
+                  <p class="mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div class="p-6 rounded-2xl bg-slate-900 text-white space-y-3">
+            <div class="flex items-center gap-2 text-xs font-bold text-emerald-400">
+              <Icon name="shield-check" class="w-4 h-4" />
+              <span>Garantía Legal y Seguro RC Activo</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              {settings.trustAndLegal.insuranceStatement}
+            </p>
+            <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+              Horario de atención: {settings.contact.operatingHours.regular}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('budget-form') as HTMLFormElement;
+  const step1 = document.getElementById('wizard-step-1') as HTMLDivElement;
+  const step2 = document.getElementById('wizard-step-2') as HTMLDivElement;
+  const pill1 = document.getElementById('step-pill-1') as HTMLButtonElement;
+  const pill2 = document.getElementById('step-pill-2') as HTMLButtonElement;
+  const nextBtn = document.getElementById('next-step-btn') as HTMLButtonElement;
+  const prevBtn = document.getElementById('prev-step-btn') as HTMLButtonElement;
+  const progressBox = document.getElementById('wizard-progress') as HTMLDivElement;
+
+  const startedInput = document.getElementById('form_started_at') as HTMLInputElement;
+  const fileInput = document.getElementById('attachedPhotos') as HTMLInputElement;
+  const fileList = document.getElementById('file-list') as HTMLDivElement;
+  const errorBox = document.getElementById('form-error') as HTMLDivElement;
+  const successBox = document.getElementById('form-success') as HTMLDivElement;
+  const refSpan = document.getElementById('reference-code') as HTMLSpanElement;
+  const resetBtn = document.getElementById('reset-form-btn') as HTMLButtonElement;
+  const serviceSelect = document.getElementById('serviceCategory') as HTMLSelectElement;
+  const citySelect = document.getElementById('locationCity') as HTMLSelectElement;
+  const descInput = document.getElementById('projectDescription') as HTMLTextAreaElement;
+
+  if (startedInput) startedInput.value = String(Date.now());
+
+  function showStep(stepNum: 1 | 2) {
+    errorBox?.classList.add('hidden');
+    if (stepNum === 1) {
+      step1?.classList.remove('hidden');
+      step2?.classList.add('hidden');
+      if (pill1)
+        pill1.className =
+          'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-900 text-white text-center transition-all cursor-pointer';
+      if (pill2)
+        pill2.className =
+          'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-slate-500 border border-slate-200 text-center transition-all cursor-pointer';
+    } else {
+      step1?.classList.add('hidden');
+      step2?.classList.remove('hidden');
+      if (pill1)
+        pill1.className =
+          'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 text-center transition-all cursor-pointer';
+      if (pill2)
+        pill2.className =
+          'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-900 text-white text-center transition-all cursor-pointer';
+    }
+  }
+
+  function validateStep1(): boolean {
+    if (!serviceSelect?.value) {
+      errorBox.textContent = 'Selecciona qué especialidad necesitas.';
+      errorBox.classList.remove('hidden');
+      serviceSelect?.focus();
+      return false;
+    }
+    if (!citySelect?.value) {
+      errorBox.textContent = 'Selecciona tu municipio o zona.';
+      errorBox.classList.remove('hidden');
+      citySelect?.focus();
+      return false;
+    }
+    if (!descInput?.value || descInput.value.trim().length < 10) {
+      errorBox.textContent = 'Escribe una breve descripción (al menos 10 caracteres).';
+      errorBox.classList.remove('hidden');
+      descInput?.focus();
+      return false;
+    }
+    return true;
+  }
+
+  nextBtn?.addEventListener('click', () => {
+    if (validateStep1()) showStep(2);
+  });
+  prevBtn?.addEventListener('click', () => showStep(1));
+  pill1?.addEventListener('click', () => showStep(1));
+  pill2?.addEventListener('click', () => {
+    if (validateStep1()) showStep(2);
+  });
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const queryService = urlParams.get('servicio');
+  if (queryService && serviceSelect) {
+    Array.from(serviceSelect.options).forEach((opt) => {
+      if (opt.value.toLowerCase() === queryService.toLowerCase()) {
+        serviceSelect.value = opt.value;
+      }
+    });
+  }
+
+  fileInput?.addEventListener('change', () => {
+    if (!fileList) return;
+    fileList.innerHTML = '';
+    errorBox?.classList.add('hidden');
+    const files = Array.from(fileInput.files || []);
+
+    if (files.length > 3) {
+      errorBox.textContent = 'Solo se permite adjuntar un máximo de 3 archivos.';
+      errorBox.classList.remove('hidden');
+      fileInput.value = '';
+      return;
+    }
+
+    for (const file of files) {
+      if (file.size > 5 * 1024 * 1024) {
+        errorBox.textContent = `El archivo "${file.name}" supera el límite de 5 MB.`;
+        errorBox.classList.remove('hidden');
+        fileInput.value = '';
+        fileList.innerHTML = '';
+        return;
+      }
+      const p = document.createElement('p');
+      p.className = 'flex items-center gap-1.5 text-slate-700';
+      p.textContent = `✓ ${file.name} (${Math.round(file.size / 1024)} KB)`;
+      fileList.appendChild(p);
+    }
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.classList.add('hidden');
+
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+    }
+
+    try {
+      const response = await fetch('/api/presupuesto', {
+        method: 'POST',
+        body: new FormData(form),
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.ok) {
+        errorBox.textContent = result.error || 'Ocurrió un error al enviar el formulario.';
+        errorBox.classList.remove('hidden');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar Solicitud de Presupuesto';
+        }
+        return;
+      }
+
+      if (refSpan && result.referenceCode) {
+        refSpan.textContent = result.referenceCode;
+      }
+      progressBox?.classList.add('hidden');
+      form.classList.add('hidden');
+      successBox.classList.remove('hidden');
+    } catch {
+      errorBox.textContent =
+        'No se pudo conectar con el servidor. Escríbenos por WhatsApp o llámanos directamente.';
+      errorBox.classList.remove('hidden');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar Solicitud de Presupuesto';
+      }
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    form.reset();
+    showStep(1);
+    if (startedInput) startedInput.value = String(Date.now());
+    if (fileList) fileList.innerHTML = '';
+    successBox.classList.add('hidden');
+    progressBox?.classList.remove('hidden');
+    form.classList.remove('hidden');
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar Solicitud de Presupuesto';
+    }
+  });
+</script>

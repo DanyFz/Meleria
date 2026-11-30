@@ -1,0 +1,32 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PortfolioSection from '@/components/home/PortfolioSection.astro';
+import BudgetForm from '@/components/home/BudgetForm.astro';
+import { getSiteSettings } from '@/lib/store';
+
+const settings = await getSiteSettings();
+---
+
+<Layout
+  title={`Trabajos Realizados y Reformas Antes y Después | ${settings.branding.commercialName}`}
+  description={`Galería real de reformas, instalaciones eléctricas, fontanería, pintura y climatización en ${settings.branding.serviceArea}.`}
+>
+  <div class="bg-slate-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="text-xs text-slate-400 mb-4 flex items-center gap-2">
+        <a href="/" class="hover:text-white">Inicio</a>
+        <span>/</span>
+        <span class="text-brand-400 font-semibold">Trabajos Realizados</span>
+      </nav>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-4">
+        GALERÍA DE PROYECTOS Y OBRAS EN BARCELONA
+      </h1>
+      <p class="text-slate-300 max-w-2xl text-base leading-relaxed">
+        Muestra de intervenciones integrales y parciales para particulares, comunidades de vecinos y locales comerciales. Explora los comparadores interactivos de antes y después.
+      </p>
+    </div>
+  </div>
+
+  <PortfolioSection showViewAllLink={false} />
+  <BudgetForm includeFaqs={false} />
+</Layout>

@@ -1,0 +1,25 @@
+---
+import { getSiteSettings } from '@/lib/store';
+import Icon from './Icon.astro';
+
+const settings = await getSiteSettings();
+const whatsappUrl = `https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.general)}`;
+---
+
+<!-- Visible solo en escritorio (lg:flex), ya que en móvil está integrado en la barra inferior tipo App -->
+<div class="hidden lg:flex fixed bottom-6 right-6 z-50 flex-col items-end gap-2 group">
+  <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-900 text-white text-xs py-1.5 px-3 rounded-lg shadow-lg pointer-events-none whitespace-nowrap border border-slate-700">
+    ¿Tienes dudas o una avería? Escríbenos
+  </div>
+
+  <a
+    href={whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+    class="flex items-center justify-center w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-emerald-300"
+  >
+    <Icon name="whatsapp" class="w-8 h-8" size={32} />
+    <span class="sr-only">Escríbenos por WhatsApp</span>
+  </a>
+</div>

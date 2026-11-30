@@ -1,0 +1,30 @@
+{
+  "name": "meleria",
+  "type": "module",
+  "version": "1.2.0",
+  "scripts": {
+    "dev": "node scripts/astro-cli.mjs dev",
+    "start": "node ./dist/server/entry.mjs",
+    "build": "node scripts/astro-cli.mjs build",
+    "preview": "node scripts/astro-cli.mjs preview",
+    "astro": "astro",
+    "rag:index": "node scripts/rag-engine.mjs index",
+    "rag:search": "node scripts/rag-engine.mjs search"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.0.0",
+    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/tailwind": "^5.1.4",
+    "@tailwindcss/forms": "^0.5.9",
+    "@tailwindcss/typography": "^0.5.15",
+    "astro": "^5.1.1",
+    "lucide-astro": "^0.468.0",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^3.4.17",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

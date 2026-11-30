@@ -1,0 +1,56 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getSiteSettings } from '@/lib/store';
+
+const settings = await getSiteSettings();
+---
+
+<Layout title={`Aviso Legal | ${settings.branding.commercialName}`}>
+  <div class="py-16 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 shadow-sm space-y-6 text-sm text-slate-700 leading-relaxed">
+        <h1 class="text-3xl font-black text-slate-900 tracking-tight pb-4 border-b border-slate-100">
+          Aviso Legal y Condiciones Generales
+        </h1>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">1. Datos Identificativos del Titular</h2>
+          <p>
+            En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se informa de los datos actualizados del titular de este sitio web:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs">
+            <li><strong>Nombre Comercial:</strong> {settings.branding.commercialName}</li>
+            <li><strong>Titular / Razón Social:</strong> {settings.branding.legalName}</li>
+            <li><strong>Forma Jurídica:</strong> {settings.branding.legalEntity}</li>
+            <li><strong>NIF / CIF:</strong> {settings.branding.taxId}</li>
+            <li><strong>Domicilio Profesional / Operativo:</strong> {settings.contact.registeredAddress}</li>
+            <li><strong>Zona de Actuación:</strong> {settings.branding.serviceArea}</li>
+            <li><strong>Teléfono de Contacto:</strong> {settings.contact.phoneDisplay}</li>
+            <li><strong>Correo Electrónico:</strong> {settings.contact.email}</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">2. Seguro de Responsabilidad Civil</h2>
+          <p>
+            Para el desarrollo de la actividad profesional de reformas, instalaciones, reparaciones y mantenimiento, el titular cuenta con una póliza de <strong>Seguro de Responsabilidad Civil</strong> en vigor con cobertura suficiente para responder de eventuales daños conforme a la legislación española.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">3. Garantías de los Trabajos y Normativa Aplicable</h2>
+          <p>
+            Todas las intervenciones, instalaciones y obras realizadas por {settings.branding.commercialName} se encuentran amparadas por las garantías legales exigibles conforme al Real Decreto Legislativo 1/2007 (Texto Refundido de la Ley General para la Defensa de los Consumidores y Usuarios), la Ley 38/1999 de Ordenación de la Edificación (LOE) y el Código Civil, en función de la naturaleza específica de cada servicio.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">4. Propiedad Intelectual e Industrial</h2>
+          <p>
+            El nombre comercial {settings.branding.commercialName}, su logotipo, textos, código fuente, diseño estructural y elementos multimedia son titularidad exclusiva de su titular o dispone de las oportunas licencias de uso, quedando prohibida su reproducción o explotación total o parcial sin autorización expresa.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

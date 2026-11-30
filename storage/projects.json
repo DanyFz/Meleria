@@ -1,0 +1,78 @@
+[
+  {
+    "id": "proj-demo-1",
+    "title": "Reforma Integral de Vivienda y Cocina Abierta",
+    "categorySlug": "reformas-construccion",
+    "categoryLabel": "Reformas y Construcción",
+    "city": "Eixample, Barcelona",
+    "duration": "6 semanas",
+    "description": "Redistribución completa de tabiquería, renovación integral de instalaciones eléctricas y fontanería, suelo laminado AC5 e iluminación LED empotrada.",
+    "servicesIncluded": [
+      "Albañilería",
+      "Fontanería",
+      "Electricidad",
+      "Carpintería",
+      "Pintura"
+    ],
+    "imageBeforeUrl": "/demo/before-reforma.svg",
+    "imageAfterUrl": "/demo/after-reforma.svg",
+    "featured": true,
+    "published": true,
+    "createdAt": "2026-10-15T10:00:00.000Z"
+  },
+  {
+    "id": "proj-demo-2",
+    "title": "Renovación de Cuadro Eléctrico y Alumbrado Comunitario",
+    "categorySlug": "electricidad",
+    "categoryLabel": "Electricidad",
+    "city": "L'Hospitalet de Llobregat",
+    "duration": "3 días",
+    "description": "Adecuación a normativa REBT de centralización de contadores y sustitución de luminarias de escalera por sensores LED de bajo consumo para comunidad de propietarios.",
+    "servicesIncluded": [
+      "Cuadros eléctricos",
+      "Sensores LED",
+      "Boletín eléctrico"
+    ],
+    "imageBeforeUrl": "/demo/before-electricidad.svg",
+    "imageAfterUrl": "/demo/after-electricidad.svg",
+    "featured": true,
+    "published": true,
+    "createdAt": "2026-10-28T14:30:00.000Z"
+  },
+  {
+    "id": "proj-demo-3",
+    "title": "Reforma Completa de Baño y Sustitución de Bajantes",
+    "categorySlug": "fontaneria",
+    "categoryLabel": "Fontanería",
+    "city": "Badalona",
+    "duration": "8 días",
+    "description": "Cambio de bañera por plato de ducha de resina antideslizante, renovación de tuberías multicapa, grifería termostática empotrada y alicatado porcelánico.",
+    "servicesIncluded": [
+      "Fontanería sanitaria",
+      "Impermeabilización",
+      "Alicatado"
+    ],
+    "imageAfterUrl": "/demo/after-fontaneria.svg",
+    "featured": true,
+    "published": true,
+    "createdAt": "2026-11-05T09:15:00.000Z"
+  },
+  {
+    "id": "proj-demo-4",
+    "title": "Adecuación y Climatización de Local Comercial",
+    "categorySlug": "climatizacion",
+    "categoryLabel": "Climatización",
+    "city": "Gràcia, Barcelona",
+    "duration": "2 semanas",
+    "description": "Instalación de sistema Inverter por conductos de alta eficiencia energética, alisado de paredes con eliminación de gotelé y pintura plástica lavable.",
+    "servicesIncluded": [
+      "Climatización conductos",
+      "Alisado paredes",
+      "Pintura profesional"
+    ],
+    "imageAfterUrl": "/demo/after-local.svg",
+    "featured": false,
+    "published": true,
+    "createdAt": "2026-11-12T11:20:00.000Z"
+  }
+]

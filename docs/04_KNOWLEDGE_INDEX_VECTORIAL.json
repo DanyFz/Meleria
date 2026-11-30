@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "project": "Meleria - Plataforma Web SSR, Galería Antes/Después y CMS Seguro",
+  "version": "2.0.0",
+  "rag_engine": {
+    "script": "scripts/rag-engine.mjs",
+    "vector_store": "docs/rag/vector_store.json",
+    "commands": {
+      "reindex": "npm run rag:index",
+      "query": "npm run rag:search -- \"<tu consulta>\""
+    }
+  },
+  "nodes": [
+    {
+      "id": "VEC-DESIGN-001",
+      "category": "DESIGN_SYSTEM_AND_THEMING",
+      "semantic_tags": ["colores", "paleta", "diseno", "tema", "estetica", "bordes", "tailwind", "tokens"],
+      "target_code_locations": [
+        "src/styles/design-tokens.css",
+        "tailwind.config.mjs",
+        "src/pages/admin/index.astro"
+      ]
+    },
+    {
+      "id": "VEC-ADMIN-002",
+      "category": "ADMIN_CMS_AND_PHOTO_MANAGEMENT",
+      "semantic_tags": ["admin", "cms", "subir fotos", "galeria", "leads", "presupuestos", "login"],
+      "target_code_locations": [
+        "src/pages/admin/index.astro",
+        "src/pages/admin/login.astro",
+        "src/pages/api/admin/projects.ts",
+        "src/pages/api/admin/settings.ts",
+        "src/pages/api/admin/leads.ts"
+      ]
+    },
+    {
+      "id": "VEC-SECURITY-003",
+      "category": "SECURITY_HEADERS_AUTH_AND_UPLOADS",
+      "semantic_tags": ["seguridad", "csp", "csrf", "hmac", "rate limit", "magic bytes", "sharp", "webp", "honeypot"],
+      "target_code_locations": [
+        "src/lib/security.ts",
+        "src/middleware.ts",
+        "src/pages/api/auth/login.ts",
+        "src/pages/api/auth/logout.ts",
+        "src/pages/api/admin/lead-file/[filename].ts"
+      ]
+    },
+    {
+      "id": "VEC-GALLERY-004",
+      "category": "PORTFOLIO_AND_BEFORE_AFTER_SLIDER",
+      "semantic_tags": ["trabajos realizados", "galeria", "antes y despues", "comparador", "reformas"],
+      "target_code_locations": [
+        "src/components/home/PortfolioSection.astro",
+        "src/pages/trabajos.astro",
+        "src/pages/media/projects/[filename].ts"
+      ]
+    },
+    {
+      "id": "VEC-STORE-005",
+      "category": "DYNAMIC_BUSINESS_SETTINGS_AND_SL_TRANSITION",
+      "semantic_tags": ["autonomo", "sociedad limitada", "cif", "nif", "telefono", "whatsapp", "24 horas", "horario"],
+      "target_code_locations": [
+        "src/lib/store.ts",
+        "src/config/businessInfo.ts",
+        "src/pages/legal/aviso-legal.astro",
+        "src/pages/legal/privacidad.astro"
+      ]
+    },
+    {
+      "id": "VEC-BUDGET-006",
+      "category": "BUDGET_FORM_AND_API",
+      "semantic_tags": ["formulario", "presupuesto", "adjuntar fotos", "zod", "validacion"],
+      "target_code_locations": [
+        "src/components/home/BudgetForm.astro",
+        "src/pages/api/presupuesto.ts"
+      ]
+    },
+    {
+      "id": "VEC-SEO-007",
+      "category": "LOCAL_SEO_SERVICES_AND_FAQ",
+      "semantic_tags": ["seo", "barcelona", "servicios", "faq", "preguntas frecuentes", "schema", "sitemap"],
+      "target_code_locations": [
+        "src/pages/servicios/[slug].astro",
+        "src/components/home/FaqSection.astro",
+        "src/data/faqData.ts",
+        "src/layouts/Layout.astro"
+      ]
+    }
+  ]
+}

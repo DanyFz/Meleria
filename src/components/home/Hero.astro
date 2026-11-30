@@ -1,0 +1,519 @@
+---
+import { getSiteSettings } from '@/lib/store';
+import { SERVICES_CATALOG } from '@/data/servicesData';
+import {
+  POPULAR_QUICK_SUGGESTIONS,
+  QUICK_SEARCH_ENTRIES,
+} from '@/data/quickSearchIndex';
+import Icon from '@/components/common/Icon.astro';
+
+const settings = await getSiteSettings();
+
+// Combinar el diccionario semántico amplio con todos los servicios y subservicios del catálogo
+const catalogEntries = SERVICES_CATALOG.map((s) => ({
+  id: `cat-${s.slug}`,
+  title: s.title,
+  subtitle: `${s.subservices.slice(0, 2).join(' • ')}`,
+  serviceSlug: s.slug,
+  serviceTitle: s.title,
+  isEmergency: s.isEmergencyCategory,
+  keywords: [s.title, s.shortDescription, ...s.subservices],
+}));
+
+const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
+---
+
+<section
+  class="relative text-white overflow-hidden pt-8 pb-10 sm:py-16 lg:py-22"
+  style="background: var(--surface-hero, #0f172a);"
+>
+  <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:18px_18px] pointer-events-none"></div>
+  <div class="absolute -top-24 -right-24 w-80 h-80 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Columna Principal Compacta -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/15 border border-brand-400/30 text-brand-300 text-[11px] font-bold mb-4">
+          <Icon name="check-circle" class="w-3.5 h-3.5 text-brand-400" />
+          <span>«{settings.branding.slogan.toUpperCase()}»</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.12] mb-3 sm:mb-4">
+          REFORMAS, AVERÍAS Y MANTENIMIENTO EN <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-sky-200">BARCELONA</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 max-w-2xl">
+          Hogar, comunidades y locales comerciales. <strong class="text-white">Un único equipo multioficio</strong> para resolver desde una avería urgente hasta una reforma integral.
+        </p>
+
+        <!-- Doble CTA compacto lado a lado incluso en móvil -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3.5 mb-6">
+          <a
+            href="#urgencias"
+            class="flex items-center justify-center gap-2 px-3.5 sm:px-6 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-emergency-600 hover:bg-emergency-500 shadow-lg shadow-red-950/40 transition-all border border-red-400/30 text-center"
+          >
+            <Icon name="alert-triangle" class="w-4 h-4 text-red-100 flex-shrink-0" />
+            <span>Tengo una Avería</span>
+          </a>
+
+          <a
+            href="#presupuesto"
+            class="flex items-center justify-center gap-1.5 px-3.5 sm:px-6 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-950 bg-white hover:bg-slate-100 shadow-lg transition-all text-center"
+          >
+            <span>Pedir Presupuesto</span>
+            <Icon name="chevron-right" class="w-4 h-4 text-slate-700 flex-shrink-0" />
+          </a>
+        </div>
+
+        <!-- Cinta horizontal deslizable de confianza -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 text-[11px] text-slate-200">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 whitespace-nowrap">
+            <Icon name="shield-check" class="w-3.5 h-3.5 text-emerald-400" />
+            Seguro RC Activo
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 whitespace-nowrap">
+            <Icon name="check-circle" class="w-3.5 h-3.5 text-brand-400" />
+            Garantía Legal
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 whitespace-nowrap">
+            <Icon name="building" class="w-3.5 h-3.5 text-sky-300" />
+            Hogar y Empresas
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 whitespace-nowrap">
+            <Icon name="map-pin" class="w-3.5 h-3.5 text-amber-400" />
+            {settings.branding.serviceArea}
+          </span>
+        </div>
+      </div>
+
+      <!-- Tarjeta Interactiva Derecha: Acceso Rápido Inteligente con Tolerancia a Errores -->
+      <div class="lg:col-span-5">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 shadow-2xl">
+          <label
+            for="quick-service-search"
+            class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-brand-300 mb-2"
+          >
+            <span>⚡ Acceso Rápido: ¿Qué necesitas solucionar?</span>
+          </label>
+
+          <!-- Buscador Inteligente con Autocompletado y Corrección Ortográfica -->
+          <div class="relative mb-3.5" id="quick-search-wrapper">
+            <input
+              id="quick-service-search"
+              type="text"
+              inputmode="search"
+              placeholder="Escribe ej: agua, sin luz, baño, gotelé, aire, humedad..."
+              autocomplete="off"
+              class="w-full pl-4 pr-9 py-3 rounded-xl bg-slate-950/85 border border-white/25 text-white placeholder-slate-400 text-xs sm:text-sm focus:ring-2 focus:ring-brand-400 focus:border-brand-400 outline-none"
+            />
+            <button
+              type="button"
+              id="quick-search-clear"
+              aria-label="Limpiar búsqueda"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold items-center justify-center cursor-pointer"
+            >
+              ✕
+            </button>
+
+            <!-- Panel Desplegable de Resultados / Sugerencias -->
+            <div
+              id="quick-search-results"
+              class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 max-h-72 overflow-y-auto z-30"
+            ></div>
+          </div>
+
+          <!-- Sugerencias frecuentes de 1 toque -->
+          <p class="text-[11px] text-slate-300 mb-2 font-medium">
+            Búsquedas rápidas o elige especialidad:
+          </p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            {POPULAR_QUICK_SUGGESTIONS.slice(0, 4).map((sug) => (
+              <button
+                type="button"
+                data-quick-suggest={sug.query}
+                class="px-2.5 py-1 rounded-lg bg-slate-950/55 hover:bg-slate-950 text-slate-200 hover:text-white text-[11px] font-semibold border border-white/10 transition-colors cursor-pointer"
+              >
+                {sug.label}
+              </button>
+            ))}
+          </div>
+
+          <!-- Chips Táctiles de las 7 Especialidades -->
+          <div class="flex lg:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-white/10">
+            {SERVICES_CATALOG.map((serv) => (
+              <button
+                type="button"
+                data-jump-service={serv.slug}
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-brand-600 active:scale-95 text-white text-[11px] font-bold border border-white/15 transition-all whitespace-nowrap cursor-pointer"
+              >
+                <Icon name={serv.iconName} class="w-3.5 h-3.5 text-brand-300" />
+                <span>{serv.title.split(' ')[0]}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ searchCorpus, POPULAR_QUICK_SUGGESTIONS }}>
+    const wrapper = document.getElementById('quick-search-wrapper');
+    const searchInput = document.getElementById('quick-service-search');
+    const clearBtn = document.getElementById('quick-search-clear');
+    const resultsBox = document.getElementById('quick-search-results');
+
+    // 1. Normalización sin tildes ni caracteres especiales (ñ -> n)
+    function normBase(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // 2. Clave fonética española tolerante a errores comunes (b/v, c/s/z, ll/y, h muda, qu/k, letras dobles)
+    function phoneticEs(word) {
+      return normBase(word)
+        .replace(/\bh/g, '') // h muda inicial (umedad -> humedad, aberia)
+        .replace(/h/g, '') // h intercalada
+        .replace(/v/g, 'b') // v <-> b (aberia, lababo, bater)
+        .replace(/qu/g, 'k')
+        .replace(/c([ei])/g, 's$1') // ce, ci -> se, si
+        .replace(/c/g, 'k') // ca, co, cu -> ka, ko, ku
+        .replace(/z/g, 's') // z -> s (lus, asulejo, climatisasion)
+        .replace(/ll/g, 'y') // ll -> y (yabe -> llave)
+        .replace(/g([ei])/g, 'j$1') // ge, gi -> je, ji
+        .replace(/([a-z])\1+/g, '$1'); // colapsar letras repetidas
+    }
+
+    // 3. Distancia Damerau-Levenshtein (soporta letras cambiadas de orden: "auga" -> "agua", "refroma" -> "reforma")
+    function editDistance(a, b) {
+      if (a === b) return 0;
+      const la = a.length;
+      const lb = b.length;
+      if (Math.abs(la - lb) > 2) return 99;
+      if (la === 0) return lb;
+      if (lb === 0) return la;
+
+      const dp = Array.from({ length: la + 1 }, () => new Array(lb + 1).fill(0));
+      for (let i = 0; i <= la; i++) dp[i][0] = i;
+      for (let j = 0; j <= lb; j++) dp[0][j] = j;
+
+      for (let i = 1; i <= la; i++) {
+        for (let j = 1; j <= lb; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+          if (
+            i > 1 &&
+            j > 1 &&
+            a[i - 1] === b[j - 2] &&
+            a[i - 2] === b[j - 1]
+          ) {
+            dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + cost);
+          }
+        }
+      }
+      return dp[la][lb];
+    }
+
+    // Pre-indexar todo el corpus al cargar para respuesta en <2ms
+    const indexedCorpus = searchCorpus.map((entry) => {
+      const rawPhrases = [entry.title, entry.subtitle, ...(entry.keywords || [])];
+      const normPhrases = rawPhrases.map(normBase).filter(Boolean);
+      const tokenSet = new Set();
+      const phoneticSet = new Set();
+
+      normPhrases.forEach((phrase) => {
+        phrase.split(' ').forEach((w) => {
+          if (w.length >= 2) {
+            tokenSet.add(w);
+            phoneticSet.add(phoneticEs(w));
+          }
+        });
+      });
+
+      return {
+        ...entry,
+        normTitle: normBase(entry.title),
+        normPhrases,
+        tokens: Array.from(tokenSet),
+        phonetics: Array.from(phoneticSet),
+      };
+    });
+
+    function scoreEntry(entry, rawQuery) {
+      const qNorm = normBase(rawQuery);
+      if (!qNorm) return 0;
+
+      const qWords = qNorm.split(' ').filter((w) => w.length >= 2 || qNorm.length <= 3);
+      if (qWords.length === 0) return 0;
+
+      let totalScore = 0;
+
+      // Coincidencia de frase completa
+      if (entry.normTitle.includes(qNorm)) totalScore += 120;
+      for (const phrase of entry.normPhrases) {
+        if (phrase === qNorm) totalScore += 140;
+        else if (phrase.includes(qNorm)) totalScore += 85;
+      }
+
+      // Coincidencia palabra por palabra (exacta, prefijo, fonética y difusa por typos)
+      for (const qw of qWords) {
+        if (qw.length < 2) continue;
+        const qPhon = phoneticEs(qw);
+        let bestWordScore = 0;
+
+        for (const tok of entry.tokens) {
+          if (tok === qw) {
+            bestWordScore = Math.max(bestWordScore, 90);
+            break;
+          }
+          if (tok.startsWith(qw) || (qw.length >= 4 && qw.startsWith(tok))) {
+            bestWordScore = Math.max(bestWordScore, 70);
+          }
+        }
+
+        if (bestWordScore < 80 && qPhon.length >= 3) {
+          for (const ph of entry.phonetics) {
+            if (ph === qPhon) {
+              bestWordScore = Math.max(bestWordScore, 78); // Error ortográfico fonético exacto (ej: aberia, umedad, bano)
+              break;
+            }
+            if (ph.startsWith(qPhon) && qPhon.length >= 4) {
+              bestWordScore = Math.max(bestWordScore, 60);
+            }
+          }
+        }
+
+        // Tolerancia difusa a teclas cruzadas o comidas (ej: "auga", "refroma", "pintrura")
+        if (bestWordScore < 60 && qw.length >= 4) {
+          const maxDist = qw.length >= 7 ? 2 : 1;
+          for (const tok of entry.tokens) {
+            if (Math.abs(tok.length - qw.length) > maxDist) continue;
+            const d = editDistance(qw, tok);
+            if (d <= maxDist) {
+              bestWordScore = Math.max(bestWordScore, d === 1 ? 58 : 42);
+            } else {
+              const dPhon = editDistance(qPhon, phoneticEs(tok));
+              if (dPhon <= 1) {
+                bestWordScore = Math.max(bestWordScore, 52);
+              }
+            }
+          }
+        }
+
+        totalScore += bestWordScore;
+      }
+
+      return totalScore;
+    }
+
+    function jumpToServiceTab(slug) {
+      const targetTab = document.querySelector(`[data-service-tab="${slug}"]`);
+      const section = document.getElementById('servicios');
+      if (targetTab instanceof HTMLElement) targetTab.click();
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function jumpToBudgetWithContext(serviceTitle, userQuery) {
+      const select = document.getElementById('serviceCategory');
+      const desc = document.getElementById('projectDescription');
+      if (select && serviceTitle) {
+        select.value = serviceTitle;
+      }
+      if (desc && !desc.value && userQuery && userQuery.length >= 3) {
+        desc.value = `Consulta sobre: ${userQuery}. `;
+      }
+      document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderDefaultSuggestions() {
+      if (!resultsBox) return;
+      resultsBox.innerHTML = `
+        <div class="p-3">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-1 mb-2">
+            Consultas más habituales (toca una):
+          </p>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${POPULAR_QUICK_SUGGESTIONS.map(
+              (s) => `
+              <button type="button" data-fill-query="${s.query}" class="text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200/80 text-xs font-bold text-slate-800 cursor-pointer transition-colors">
+                ${s.label}
+              </button>
+            `
+            ).join('')}
+          </div>
+        </div>
+      `;
+      resultsBox.classList.remove('hidden');
+
+      resultsBox.querySelectorAll('[data-fill-query]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-fill-query') || '';
+          if (searchInput) {
+            searchInput.value = q;
+            runSearch(q);
+          }
+        });
+      });
+    }
+
+    function runSearch(raw) {
+      if (!resultsBox) return;
+      const q = String(raw || '').trim();
+      clearBtn?.classList.toggle('hidden', q.length === 0);
+      clearBtn?.classList.toggle('flex', q.length > 0);
+
+      if (q.length === 0) {
+        renderDefaultSuggestions();
+        return;
+      }
+
+      // Deduplicar por título priorizando las entradas más relevantes
+      const seenIds = new Set();
+      const scored = indexedCorpus
+        .map((item) => ({ item, score: scoreEntry(item, q) }))
+        .filter((r) => r.score >= 42)
+        .sort((a, b) => b.score - a.score)
+        .filter((r) => {
+          const key = `${r.item.serviceSlug}:${r.item.title}`;
+          if (seenIds.has(key)) return false;
+          seenIds.add(key);
+          return true;
+        })
+        .slice(0, 5);
+
+      if (scored.length === 0) {
+        resultsBox.innerHTML = `
+          <div class="p-4 text-center space-y-2.5">
+            <p class="text-xs text-slate-600">
+              No encontramos una ficha exacta para <strong>"${q.replace(/[<>&"]/g, '')}"</strong>, ¡pero nuestro equipo multioficio sí puede ayudarte!
+            </p>
+            <div class="flex gap-2 justify-center">
+              <button type="button" id="fallback-budget-btn" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold cursor-pointer">
+                Pedir Presupuesto de esto →
+              </button>
+              <a href="#urgencias" class="px-3.5 py-2 rounded-xl bg-red-50 text-emergency-700 border border-red-200 text-xs font-bold">
+                Es una Avería
+              </a>
+            </div>
+          </div>
+        `;
+        resultsBox.classList.remove('hidden');
+        document.getElementById('fallback-budget-btn')?.addEventListener('click', () => {
+          resultsBox.classList.add('hidden');
+          jumpToBudgetWithContext('Mantenimiento y Reparaciones Generales', q);
+        });
+        return;
+      }
+
+      resultsBox.innerHTML = `
+        <div class="divide-y divide-slate-100">
+          ${scored
+            .map(
+              ({ item }) => `
+            <div class="p-3 hover:bg-slate-50 transition-colors flex items-center justify-between gap-2.5">
+              <button type="button" data-result-slug="${item.serviceSlug}" class="flex-1 text-left cursor-pointer">
+                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                  ${
+                    item.isEmergency
+                      ? '<span class="px-1.5 py-0.5 rounded bg-red-100 text-emergency-700 text-[9px] font-extrabold uppercase">🚨 Avería / Urgente</span>'
+                      : '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[9px] font-extrabold uppercase">🔧 Servicio</span>'
+                  }
+                  <span class="text-xs font-extrabold text-slate-900">${item.title}</span>
+                </div>
+                <span class="block text-[11px] text-slate-500">${item.subtitle}</span>
+              </button>
+
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                ${
+                  item.isEmergency
+                    ? `<a href="#urgencias" data-close-results class="px-2.5 py-1.5 rounded-lg bg-emergency-600 hover:bg-emergency-700 text-white text-[11px] font-bold">Urgencia</a>`
+                    : ''
+                }
+                <button
+                  type="button"
+                  data-quick-budget="${item.serviceTitle}"
+                  class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-brand-600 text-white text-[11px] font-bold cursor-pointer transition-colors"
+                >
+                  Cotizar →
+                </button>
+              </div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+      resultsBox.classList.remove('hidden');
+
+      resultsBox.querySelectorAll('[data-result-slug]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const slug = el.getAttribute('data-result-slug');
+          resultsBox.classList.add('hidden');
+          if (slug) jumpToServiceTab(slug);
+        });
+      });
+
+      resultsBox.querySelectorAll('[data-quick-budget]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const serviceTitle = el.getAttribute('data-quick-budget') || '';
+          resultsBox.classList.add('hidden');
+          jumpToBudgetWithContext(serviceTitle, q);
+        });
+      });
+
+      resultsBox.querySelectorAll('[data-close-results]').forEach((el) => {
+        el.addEventListener('click', () => {
+          resultsBox.classList.add('hidden');
+        });
+      });
+    }
+
+    searchInput?.addEventListener('focus', () => {
+      runSearch(searchInput.value);
+    });
+
+    searchInput?.addEventListener('input', () => {
+      runSearch(searchInput.value);
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+        runSearch('');
+      }
+    });
+
+    document.querySelectorAll('[data-quick-suggest]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-quick-suggest') || '';
+        if (searchInput) {
+          searchInput.value = q;
+          runSearch(q);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-jump-service]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slug = btn.getAttribute('data-jump-service');
+        if (slug) jumpToServiceTab(slug);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrapper?.contains(e.target)) {
+        resultsBox?.classList.add('hidden');
+      }
+    });
+  </script>
+</section>

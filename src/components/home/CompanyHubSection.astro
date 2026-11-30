@@ -1,0 +1,354 @@
+---
+import { getSiteSettings } from '@/lib/store';
+import Icon from '@/components/common/Icon.astro';
+
+const settings = await getSiteSettings();
+
+const processSteps = [
+  { num: '01', title: 'Contacto o Fotos', desc: 'WhatsApp, llamada o formulario con hasta 3 fotos del espacio o avería.' },
+  { num: '02', title: 'Visita y Medición', desc: 'Evaluación técnica rápida y asesoramiento en materiales en Barcelona.' },
+  { num: '03', title: 'Presupuesto Cerrado', desc: 'Partidas detalladas por escrito con un único interlocutor responsable.' },
+  { num: '04', title: 'Ejecución y Garantía', desc: 'Entrega limpia en plazo respaldada por Seguro RC y garantía legal.' },
+];
+
+const bcnDistricts = [
+  'Eixample',
+  'Gràcia',
+  'Sants-Montjuïc',
+  'Sarrià-Sant Gervasi',
+  'Les Corts',
+  'Sant Martí / Poblenou',
+  'Horta-Guinardó',
+  'Sant Andreu',
+  'Ciutat Vella',
+  'Nou Barris',
+];
+---
+
+<section id="conoce-meleria" class="py-10 sm:py-14 bg-slate-50 border-b border-slate-200 scroll-mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-5">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-brand-600 block mb-1">
+          Respaldo Legal, Fincas, Método y Zonas
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          POR QUÉ ELEGIR A {settings.branding.commercialName.toUpperCase()}
+        </h2>
+      </div>
+
+      <div
+        class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm"
+        role="tablist"
+      >
+        <button
+          type="button"
+          data-hub-tab="garantias"
+          class="hub-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm cursor-pointer transition-all text-center"
+        >
+          🛡️ Seguro RC y Garantía
+        </button>
+        <button
+          type="button"
+          data-hub-tab="empresas"
+          class="hub-tab-btn px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer transition-all text-center"
+        >
+          🏢 Fincas y Empresas
+        </button>
+        <button
+          type="button"
+          data-hub-tab="proceso"
+          class="hub-tab-btn px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer transition-all text-center"
+        >
+          📐 Método 4 Pasos
+        </button>
+        <button
+          type="button"
+          data-hub-tab="zonas"
+          class="hub-tab-btn px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer transition-all text-center"
+        >
+          📍 Zonas Barcelona
+        </button>
+        <button
+          type="button"
+          data-hub-tab="nosotros"
+          class="hub-tab-btn col-span-2 sm:col-span-1 px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer transition-all text-center"
+        >
+          👷 Quiénes Somos
+        </button>
+      </div>
+    </div>
+
+    <!-- PANEL 1: SEGURO RC Y GARANTÍAS -->
+    <div id="garantias" data-hub-panel="garantias" class="hub-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0">
+                <Icon name="shield-check" class="w-5 h-5" />
+              </div>
+              <h3 class="text-base font-black text-slate-900">
+                Seguro de Responsabilidad Civil
+              </h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              «{settings.trustAndLegal.insuranceStatement}»
+            </p>
+          </div>
+          <span class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-bold text-emerald-700">
+            ✓ Póliza activa para viviendas, comunidades y locales
+          </span>
+        </div>
+
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
+                <Icon name="check-circle" class="w-5 h-5" />
+              </div>
+              <h3 class="text-base font-black text-slate-900">
+                Garantía Legal Normativa
+              </h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              «{settings.trustAndLegal.warrantyStatement}»
+            </p>
+          </div>
+          <span class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-bold text-brand-700">
+            ✓ Facturación reglamentaria y cumplimiento LOE / Consumo
+          </span>
+        </div>
+
+        <div class="lg:col-span-2 grid grid-cols-3 lg:grid-cols-1 gap-2">
+          <div class="p-3 rounded-xl bg-slate-900 text-white flex flex-col justify-center text-center">
+            <strong class="text-xs sm:text-sm font-black text-brand-400">7 Gremios</strong>
+            <span class="text-[10px] text-slate-300">1 solo contacto</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900 text-white flex flex-col justify-center text-center">
+            <strong class="text-xs sm:text-sm font-black text-emerald-400">Cerrado</strong>
+            <span class="text-[10px] text-slate-300">Sin sobrecostes</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900 text-white flex flex-col justify-center text-center">
+            <strong class="text-xs sm:text-sm font-black text-amber-400">Local BCN</strong>
+            <span class="text-[10px] text-slate-300">Área Metrop.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: COMUNIDADES Y EMPRESAS -->
+    <div id="empresas-comunidades" data-hub-panel="empresas" class="hub-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">Administradores y Juntas</span>
+            <h3 class="text-base font-black text-slate-900 mt-0.5 mb-2">Comunidades de Propietarios</h3>
+            <ul class="space-y-1 text-xs text-slate-600 mb-4">
+              <li>✓ Bajantes, montantes y humedades</li>
+              <li>✓ Cuadros comunitarios y LED en escaleras</li>
+              <li>✓ Pintura de porterías y mantenimiento</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-b2b-client="comunidad"
+            class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition-colors cursor-pointer"
+          >
+            Cotizar para Comunidad →
+          </button>
+        </div>
+
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">Negocios y Retail</span>
+            <h3 class="text-base font-black text-slate-900 mt-0.5 mb-2">Locales Comerciales</h3>
+            <ul class="space-y-1 text-xs text-slate-600 mb-4">
+              <li>✓ Averías prioritarias sin frenar ventas</li>
+              <li>✓ Adecuación y reformas de apertura</li>
+              <li>✓ Climatización e iluminación comercial</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-b2b-client="empresa"
+            class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition-colors cursor-pointer"
+          >
+            Cotizar para Local →
+          </button>
+        </div>
+
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-600">Sedes y Despachos</span>
+            <h3 class="text-base font-black text-slate-900 mt-0.5 mb-2">Oficinas y Empresas</h3>
+            <ul class="space-y-1 text-xs text-slate-600 mb-4">
+              <li>✓ Redistribución en Pladur y tarimas</li>
+              <li>✓ Climatización Inverter por conductos</li>
+              <li>✓ Planes de mantenimiento preventivo</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-b2b-client="empresa"
+            class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition-colors cursor-pointer"
+          >
+            Cotizar para Oficina →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: MÉTODO EN 4 PASOS -->
+    <div data-hub-panel="proceso" class="hub-panel hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {processSteps.map((step) => (
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <span class="inline-block text-xs font-black px-2 py-0.5 rounded bg-brand-50 text-brand-700 mb-2 tabular-nums">
+              PASO {step.num}
+            </span>
+            <h3 class="text-sm font-black text-slate-900 mb-1">{step.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- PANEL 4: MAPA INTERACTIVO DE ZONAS EN BARCELONA Y ÁREA METROPOLITANA -->
+    <div data-hub-panel="zonas" class="hub-panel hidden">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-600 mb-2">
+            Barcelona Capital — 10 Distritos (Toca tu barrio para cotizar):
+          </span>
+          <div class="flex flex-wrap gap-1.5">
+            {bcnDistricts.map((dist) => (
+              <button
+                type="button"
+                data-pick-city="Barcelona"
+                data-pick-district={dist}
+                class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-brand-600 hover:text-white border border-slate-200 text-xs font-bold text-slate-800 transition-colors cursor-pointer"
+              >
+                📍 {dist}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 mb-2">
+            Área Metropolitana — Desplazamiento directo:
+          </span>
+          <div class="flex flex-wrap gap-1.5">
+            {settings.contact.coverageCities
+              .filter((c) => c !== 'Barcelona')
+              .map((city) => (
+                <button
+                  type="button"
+                  data-pick-city={city}
+                  class="px-3 py-1.5 rounded-xl bg-emerald-50/60 hover:bg-emerald-600 hover:text-white border border-emerald-200 text-xs font-bold text-slate-800 transition-colors cursor-pointer"
+                >
+                  ✓ {city}
+                </button>
+              ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 5: QUIÉNES SOMOS -->
+    <div id="quienes-somos" data-hub-panel="nosotros" class="hub-panel hidden">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <h3 class="text-base sm:text-lg font-black text-slate-900">
+            «{settings.branding.slogan}» — {settings.branding.serviceArea}
+          </h3>
+          <p>
+            Somos una marca especializada en <strong>reformas, instalaciones, reparaciones y mantenimiento integral</strong>. Nuestro propósito es simplificarte cualquier intervención en tu vivienda, comunidad o negocio centralizando todos los oficios en un único equipo organizado.
+          </p>
+          <p>
+            Operamos con atención cercana, seguro de responsabilidad civil activo y estricto cumplimiento de plazos y garantías legales.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-col gap-2">
+          <a
+            href={`https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.general)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold text-center"
+          >
+            Hablar por WhatsApp
+          </a>
+          <a
+            href="#presupuesto"
+            class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold text-center"
+          >
+            Pedir Presupuesto Online
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const hubBtns = document.querySelectorAll<HTMLButtonElement>('[data-hub-tab]');
+  const hubPanels = document.querySelectorAll<HTMLElement>('[data-hub-panel]');
+
+  function activateHubTab(tabId: string) {
+    hubBtns.forEach((b) => {
+      const active = b.dataset.hubTab === tabId;
+      const spanTwo = b.dataset.hubTab === 'nosotros' ? ' col-span-2 sm:col-span-1' : '';
+      b.className =
+        (active
+          ? 'hub-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm cursor-pointer transition-all text-center'
+          : 'hub-tab-btn px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer transition-all text-center') +
+        spanTwo;
+    });
+    hubPanels.forEach((p) => {
+      p.classList.toggle('hidden', p.dataset.hubPanel !== tabId);
+    });
+  }
+
+  hubBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.hubTab) activateHubTab(btn.dataset.hubTab);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-b2b-client]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const clientVal = btn.dataset.b2bClient || 'empresa';
+      const clientSel = document.getElementById('clientType') as HTMLSelectElement | null;
+      const servSel = document.getElementById('serviceCategory') as HTMLSelectElement | null;
+      if (clientSel) clientSel.value = clientVal;
+      if (servSel && !servSel.value) {
+        servSel.value = 'Mantenimiento y Reparaciones Generales';
+      }
+      document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-pick-city]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const city = btn.dataset.pickCity || 'Barcelona';
+      const dist = btn.dataset.pickDistrict || '';
+      const citySel = document.getElementById('locationCity') as HTMLSelectElement | null;
+      const desc = document.getElementById('projectDescription') as HTMLTextAreaElement | null;
+      if (citySel) citySel.value = city;
+      if (dist && desc && !desc.value) {
+        desc.value = `Zona: Distrito de ${dist} (Barcelona). `;
+      }
+      document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function checkHashForHub() {
+    const h = window.location.hash;
+    if (h === '#empresas-comunidades') activateHubTab('empresas');
+    if (h === '#quienes-somos') activateHubTab('nosotros');
+    if (h === '#garantias') activateHubTab('garantias');
+  }
+  window.addEventListener('hashchange', checkHashForHub);
+  checkHashForHub();
+</script>

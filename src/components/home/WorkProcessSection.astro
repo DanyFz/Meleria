@@ -1,0 +1,47 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Contacto o Envío de Fotos',
+    desc: 'Escríbenos por WhatsApp, llámanos o completa el formulario adjuntando fotos de tu avería, estancia o local en Barcelona.',
+  },
+  {
+    num: '02',
+    title: 'Valoración y Visita Técnica',
+    desc: 'Analizamos tu necesidad con rapidez y, en reformas o instalaciones, agendamos visita para medir y asesorarte en materiales.',
+  },
+  {
+    num: '03',
+    title: 'Presupuesto Claro y Cerrado',
+    desc: 'Recibes un presupuesto desglosado por partidas sin sorpresas. Coordinamos todos los gremios desde un único interlocutor.',
+  },
+  {
+    num: '04',
+    title: 'Ejecución Limpia y Garantía',
+    desc: 'Realizamos el trabajo cumpliendo plazos, respaldados por Seguro de Responsabilidad Civil y garantía legal vigente.',
+  },
+];
+---
+
+<section class="py-16 bg-slate-50 border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-600 block mb-2">
+        Método Organizado
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        CÓMO TRABAJAMOS CONTIGO PASO A PASO
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {steps.map((step) => (
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+          <span class="text-3xl font-black text-brand-600/20 block mb-3">{step.num}</span>
+          <h3 class="text-base font-bold text-slate-900 mb-2">{step.title}</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">{step.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

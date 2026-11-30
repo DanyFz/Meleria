@@ -1,0 +1,29 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Hero from '@/components/home/Hero.astro';
+import EmergencySection from '@/components/home/EmergencySection.astro';
+import ServicesSection from '@/components/home/ServicesSection.astro';
+import PortfolioSection from '@/components/home/PortfolioSection.astro';
+import CompanyHubSection from '@/components/home/CompanyHubSection.astro';
+import BudgetForm from '@/components/home/BudgetForm.astro';
+---
+
+<Layout>
+  <!-- 1. Hero Condensado + Buscador Inteligente con Corrección Fonética/Difusa -->
+  <Hero />
+
+  <!-- 2. Consola Interactiva de Urgencias y Averías Prioritarias (6 síntomas -> WhatsApp dinámico) -->
+  <EmergencySection />
+
+  <!-- 3. Matriz Técnica Interactiva de las 7 Especialidades (Todas visibles de un vistazo) -->
+  <ServicesSection />
+
+  <!-- 4. Visor Maestro de Trabajos Realizados y Antes / Después (Cero solapamientos ni conflictos táctiles) -->
+  <PortfolioSection limit={4} />
+
+  <!-- 5. Hub Corporativo en 4 Pestañas: Seguro RC y Garantía, Fincas y Empresas, Método 4 Pasos y Nosotros -->
+  <CompanyHubSection />
+
+  <!-- 6. Centro Dual de Conversión: Asistente de Presupuesto en 2 Pasos + Preguntas Frecuentes Lado a Lado -->
+  <BudgetForm includeFaqs={true} />
+</Layout>

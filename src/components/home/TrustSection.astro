@@ -1,0 +1,81 @@
+---
+import { getSiteSettings } from '@/lib/store';
+import Icon from '@/components/common/Icon.astro';
+
+const settings = await getSiteSettings();
+---
+
+<section id="garantias" class="py-20 bg-white scroll-mt-20 border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center mb-14">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-600 block mb-2">
+        Seguridad y Tranquilidad
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
+        GARANTÍA Y COMPROMISO DE CALIDAD
+      </h2>
+      <p class="text-slate-600 text-base">
+        Tu propiedad está en manos profesionales. Respaldamos cada reforma, instalación o reparación con total cobertura legal y póliza aseguradora.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <div class="bg-gradient-to-br from-slate-50 to-brand-50/50 p-8 rounded-2xl border border-brand-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-6">
+            <Icon name="shield-check" class="w-7 h-7" size={28} />
+          </div>
+
+          <h3 class="text-xl font-bold text-slate-900 mb-3">
+            Seguro de Responsabilidad Civil
+          </h3>
+
+          <p class="text-slate-700 text-sm leading-relaxed mb-6">
+            «{settings.trustAndLegal.insuranceStatement}»
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-brand-100 text-xs text-slate-500 flex items-center gap-2">
+          <Icon name="check-circle" class="w-4 h-4 text-emerald-500" />
+          <span>Protección ante imprevistos para viviendas particulares y comunidades.</span>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-slate-50 to-emerald-50/40 p-8 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-6">
+            <Icon name="check-circle" class="w-7 h-7" size={28} />
+          </div>
+
+          <h3 class="text-xl font-bold text-slate-900 mb-3">
+            Garantía Legal en Todos los Trabajos
+          </h3>
+
+          <p class="text-slate-700 text-sm leading-relaxed mb-6">
+            «{settings.trustAndLegal.warrantyStatement}»
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-emerald-100 text-xs text-slate-500 flex items-center gap-2">
+          <Icon name="check-circle" class="w-4 h-4 text-emerald-500" />
+          <span>Plazos y condiciones conforme a la normativa vigente en edificación y consumo.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+      <div class="p-4">
+        <div class="text-2xl font-black text-slate-900 mb-1">1 Solo Equipo</div>
+        <p class="text-xs text-slate-600">Coordinamos todos los oficios sin intermediarios ni descontrol.</p>
+      </div>
+      <div class="p-4">
+        <div class="text-2xl font-black text-slate-900 mb-1">Presupuestos Claros</div>
+        <p class="text-xs text-slate-600">Detalle de partidas y materiales sin costes ocultos ni sorpresas.</p>
+      </div>
+      <div class="p-4">
+        <div class="text-2xl font-black text-slate-900 mb-1">Cercanía Local</div>
+        <p class="text-xs text-slate-600">Respuesta ágil en {settings.branding.serviceArea}.</p>
+      </div>
+    </div>
+  </div>
+</section>

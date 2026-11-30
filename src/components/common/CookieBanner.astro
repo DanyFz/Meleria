@@ -1,0 +1,56 @@
+---
+---
+
+<div
+  id="cookie-banner"
+  class="fixed bottom-16 lg:bottom-0 inset-x-0 z-50 p-3.5 sm:p-4 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-700 shadow-2xl hidden"
+  role="dialog"
+  aria-live="polite"
+  aria-label="Aviso de cookies"
+>
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="text-xs text-slate-300 max-w-4xl leading-relaxed">
+      <p class="font-semibold text-white mb-1">Tu privacidad es importante para nosotros</p>
+      Utilizamos cookies técnicas necesarias para el funcionamiento del sitio web y, si lo consientes, cookies analíticas para medir las visitas y mejorar nuestros servicios en Barcelona. Puedes consultar los detalles en nuestra <a href="/legal/cookies" class="underline text-brand-400 hover:text-brand-300">Política de Cookies</a>.
+    </div>
+
+    <div class="flex items-center gap-3 flex-shrink-0 w-full md:w-auto justify-end">
+      <button
+        id="reject-cookies"
+        type="button"
+        class="text-xs font-semibold px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 transition-colors"
+      >
+        Rechazar no esenciales
+      </button>
+      <button
+        id="accept-cookies"
+        type="button"
+        class="text-xs font-semibold px-5 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white shadow-sm transition-colors"
+      >
+        Aceptar todas
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const banner = document.getElementById('cookie-banner');
+  const acceptBtn = document.getElementById('accept-cookies');
+  const rejectBtn = document.getElementById('reject-cookies');
+
+  const CONSENT_KEY = 'meleria_cookie_consent';
+
+  if (!localStorage.getItem(CONSENT_KEY)) {
+    banner?.classList.remove('hidden');
+  }
+
+  acceptBtn?.addEventListener('click', () => {
+    localStorage.setItem(CONSENT_KEY, 'all');
+    banner?.classList.add('hidden');
+  });
+
+  rejectBtn?.addEventListener('click', () => {
+    localStorage.setItem(CONSENT_KEY, 'essential');
+    banner?.classList.add('hidden');
+  });
+</script>

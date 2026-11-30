@@ -1,0 +1,829 @@
+---
+import '@/styles/design-tokens.css';
+import { getLeads, getProjects, getSiteSettings } from '@/lib/store';
+import { SERVICES_CATALOG } from '@/data/servicesData';
+
+const session = Astro.locals.adminSession;
+if (!session) {
+  return Astro.redirect('/admin/login');
+}
+
+const settings = await getSiteSettings();
+const projects = await getProjects(false);
+const leads = await getLeads();
+
+const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel de Administración | {settings.branding.commercialName}</title>
+  </head>
+  <body
+    class="min-h-screen bg-slate-100 text-slate-900 font-sans"
+    data-csrf={session.csrf}
+  >
+    <!-- Barra Superior Admin -->
+    <header class="bg-slate-900 text-white sticky top-0 z-40 border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded bg-sky-600 text-[11px] font-black uppercase tracking-wider">
+            CMS Admin
+          </span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">
+            {settings.branding.commercialName}
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="/"
+            target="_blank"
+            class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
+          >
+            Ver Web Pública ↗
+          </a>
+          <form action="/api/auth/logout" method="POST">
+            <button
+              type="submit"
+              class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/30 transition-colors cursor-pointer"
+            >
+              Cerrar Sesión
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <!-- Tarjetas Resumen -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <span class="text-xs text-slate-500 font-semibold">Solicitudes Nuevas</span>
+          <div class="text-2xl font-black text-sky-600 mt-1">{newLeadsCount}</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <span class="text-xs text-slate-500 font-semibold">Total Presupuestos</span>
+          <div class="text-2xl font-black text-slate-900 mt-1">{leads.length}</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <span class="text-xs text-slate-500 font-semibold">Proyectos en Galería</span>
+          <div class="text-2xl font-black text-emerald-600 mt-1">{projects.length}</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <span class="text-xs text-slate-500 font-semibold">Forma Jurídica Activa</span>
+          <div class="text-sm font-bold text-slate-900 mt-2">{settings.branding.legalEntity}</div>
+        </div>
+      </div>
+
+      <!-- Pestañas de Navegación Interna -->
+      <div class="flex flex-wrap gap-2 border-b border-slate-300 pb-3" role="tablist">
+        <button
+          type="button"
+          data-tab="tab-projects"
+          class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer"
+        >
+          📸 Subir Fotos y Galería ({projects.length})
+        </button>
+        <button
+          type="button"
+          data-tab="tab-leads"
+          class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer"
+        >
+          📋 Solicitudes de Presupuesto ({leads.length})
+        </button>
+        <button
+          type="button"
+          data-tab="tab-settings"
+          class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer"
+        >
+          ⚙️ Datos del Negocio, 24h y S.L.
+        </button>
+        <button
+          type="button"
+          data-tab="tab-design"
+          class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer"
+        >
+          🎨 Estudio de Diseño y Temas
+        </button>
+      </div>
+
+      <!-- Notificación Flotante -->
+      <div
+        id="admin-toast"
+        class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700"
+      ></div>
+
+      <!-- TAB 1: SUBIR FOTOS Y PROYECTOS REALIZADOS -->
+      <section id="tab-projects" class="admin-tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Formulario Subir Nuevo Proyecto -->
+        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-black text-slate-900 mb-1">
+            Subir Nuevo Trabajo Realizado
+          </h2>
+          <p class="text-xs text-slate-500 mb-6">
+            Las fotografías se verifican, limpian metadatos EXIF y se optimizan automáticamente a formato WebP ligero. Si subes foto del "Antes", se activará el comparador interactivo Antes/Después.
+          </p>
+
+          <form id="project-upload-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">
+                Título del trabajo *
+              </label>
+              <input
+                type="text"
+                name="title"
+                required
+                placeholder="Ej. Reforma integral de baño en Sants"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Categoría *</label>
+                <select
+                  name="categorySlug"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                >
+                  {SERVICES_CATALOG.map((s) => (
+                    <option value={s.slug}>{s.title}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">
+                  Barrio / Municipio *
+                </label>
+                <input
+                  type="text"
+                  name="city"
+                  required
+                  placeholder="Ej. Eixample, Barcelona"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">
+                  Duración aproximada
+                </label>
+                <input
+                  type="text"
+                  name="duration"
+                  placeholder="Ej. 10 días"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">
+                  Gremios (separados por coma)
+                </label>
+                <input
+                  type="text"
+                  name="servicesIncluded"
+                  placeholder="Fontanería, Alicatado, LED"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">
+                Descripción breve del trabajo *
+              </label>
+              <textarea
+                name="description"
+                rows="3"
+                required
+                placeholder="Explica qué solución se aplicó y los acabados instalados..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              ></textarea>
+            </div>
+
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <label class="block text-xs font-bold text-emerald-950 mb-1">
+                📷 Foto Principal — Resultado Final ("Después") *
+              </label>
+              <input
+                type="file"
+                name="imageAfter"
+                accept="image/jpeg,image/png,image/webp"
+                required
+                class="w-full text-xs text-slate-700"
+              />
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="block text-xs font-bold text-slate-800 mb-1">
+                🔄 Foto Estado Previo ("Antes") — Opcional
+              </label>
+              <p class="text-[11px] text-slate-500 mb-2">
+                Si adjuntas esta imagen, la web mostrará automáticamente el deslizador interactivo Antes / Después.
+              </p>
+              <input
+                type="file"
+                name="imageBefore"
+                accept="image/jpeg,image/png,image/webp"
+                class="w-full text-xs text-slate-700"
+              />
+            </div>
+
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+              <input type="checkbox" name="featured" checked class="rounded text-sky-600" />
+              Destacar en la Página de Inicio
+            </label>
+
+            <button
+              id="upload-project-btn"
+              type="submit"
+              class="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition-colors cursor-pointer"
+            >
+              Subir Foto y Publicar Proyecto
+            </button>
+          </form>
+        </div>
+
+        <!-- Lista de Proyectos Actuales -->
+        <div class="lg:col-span-7 space-y-4">
+          <h2 class="text-lg font-black text-slate-900">
+            Catálogo de Trabajos Publicados
+          </h2>
+
+          {projects.map((proj) => (
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+              <div class="flex items-center gap-4">
+                <img
+                  src={proj.imageAfterUrl}
+                  alt={proj.title}
+                  class="w-20 h-16 object-cover rounded-xl border border-slate-200 bg-slate-100 flex-shrink-0"
+                />
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                      {proj.categoryLabel}
+                    </span>
+                    {proj.imageBeforeUrl && (
+                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-100 text-sky-800">
+                        Antes / Después
+                      </span>
+                    )}
+                    {!proj.published && (
+                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">
+                        Oculto
+                      </span>
+                    )}
+                  </div>
+                  <h3 class="text-sm font-bold text-slate-900">{proj.title}</h3>
+                  <p class="text-xs text-slate-500">{proj.city} • {proj.duration}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 self-end sm:self-center">
+                <button
+                  type="button"
+                  data-toggle-project={proj.id}
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-50 cursor-pointer"
+                >
+                  {proj.published ? 'Ocultar' : 'Publicar'}
+                </button>
+                <button
+                  type="button"
+                  data-delete-project={proj.id}
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 cursor-pointer"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- TAB 2: SOLICITUDES DE PRESUPUESTO RECIBIDAS -->
+      <section id="tab-leads" class="admin-tab-panel hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-black text-slate-900">
+            Bandeja de Solicitudes de Presupuesto y Averías
+          </h2>
+        </div>
+
+        {leads.length === 0 ? (
+          <div class="bg-white p-12 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">
+            Aún no se han recibido solicitudes desde el formulario web. Cuando un cliente envíe una consulta o adjunte fotos de su avería, aparecerán aquí automáticamente.
+          </div>
+        ) : (
+          <div class="space-y-4">
+            {leads.map((lead) => (
+              <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="text-xs font-black px-2.5 py-0.5 rounded bg-slate-900 text-white">
+                        {lead.referenceCode}
+                      </span>
+                      <span class="text-xs font-semibold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">
+                        {lead.serviceCategory}
+                      </span>
+                      <span class="text-xs text-slate-500">
+                        {new Date(lead.createdAt).toLocaleString('es-ES')}
+                      </span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">
+                      {lead.fullName} — <span class="text-slate-600 font-medium">{lead.locationCity}</span>
+                    </h3>
+                    <p class="text-xs text-slate-500">
+                      Tel: <strong>{lead.phoneNumber}</strong>
+                      {lead.email ? ` • Email: ${lead.email}` : ''} • Perfil: {lead.clientType}
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <select
+                      data-lead-status={lead.id}
+                      class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white"
+                    >
+                      <option value="nuevo" selected={lead.status === 'nuevo'}>🔵 Nuevo</option>
+                      <option value="contactado" selected={lead.status === 'contactado'}>🟡 Contactado</option>
+                      <option value="presupuestado" selected={lead.status === 'presupuestado'}>🟣 Presupuestado</option>
+                      <option value="cerrado" selected={lead.status === 'cerrado'}>🟢 Cerrado</option>
+                    </select>
+
+                    <a
+                      href={`https://wa.me/${lead.phoneNumber.replace(/[^0-9]/g, '').replace(/^(?=[6789]\d{8}$)/, '34')}?text=${encodeURIComponent(
+                        `Hola ${lead.fullName}, te escribimos de ${settings.branding.commercialName} en relación a tu solicitud ${lead.referenceCode} (${lead.serviceCategory}).`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                    >
+                      Responder WhatsApp
+                    </a>
+                  </div>
+                </div>
+
+                <p class="text-sm text-slate-700 whitespace-pre-line bg-slate-50 p-4 rounded-xl border border-slate-100">
+                  {lead.projectDescription}
+                </p>
+
+                {lead.attachments.length > 0 && (
+                  <div>
+                    <span class="block text-xs font-bold text-slate-600 mb-2">
+                      Archivos privados adjuntados por el cliente ({lead.attachments.length}):
+                    </span>
+                    <div class="flex flex-wrap gap-3">
+                      {lead.attachments.map((att) => (
+                        <a
+                          href={`/api/admin/lead-file/${att.savedFileName}`}
+                          target="_blank"
+                          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800"
+                        >
+                          📎 {att.originalName} ({Math.round(att.sizeBytes / 1024)} KB)
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <!-- TAB 3: CONFIGURACIÓN DEL NEGOCIO, TRANSICIÓN A S.L. Y URGENCIAS 24H -->
+      <section id="tab-settings" class="admin-tab-panel hidden">
+        <form
+          id="business-settings-form"
+          class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm max-w-4xl space-y-6"
+        >
+          <div>
+            <h2 class="text-lg font-black text-slate-900">
+              Identidad Comercial, Transición a Sociedad Limitada y Contacto
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Cualquier cambio guardado aquí actualiza automáticamente la cabecera, los botones de llamada/WhatsApp, el pie de página y todas las páginas legales (Aviso Legal y Privacidad).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nombre Comercial</label>
+              <input
+                type="text"
+                name="commercialName"
+                value={settings.branding.commercialName}
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Forma Jurídica</label>
+              <select
+                name="legalEntity"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+              >
+                <option value="Autónomo" selected={settings.branding.legalEntity === 'Autónomo'}>
+                  Autónomo (Persona Física)
+                </option>
+                <option
+                  value="Sociedad Limitada"
+                  selected={settings.branding.legalEntity === 'Sociedad Limitada'}
+                >
+                  Sociedad Limitada (S.L.)
+                </option>
+                <option
+                  value="Comunidad de Bienes"
+                  selected={settings.branding.legalEntity === 'Comunidad de Bienes'}
+                >
+                  Comunidad de Bienes
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">
+                Razón Social / Nombre del Titular
+              </label>
+              <input
+                type="text"
+                name="legalName"
+                value={settings.branding.legalName}
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">NIF / CIF Fiscal</label>
+              <input
+                type="text"
+                name="taxId"
+                value={settings.branding.taxId}
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">
+                Teléfono (formato enlace +34...)
+              </label>
+              <input
+                type="text"
+                name="phone"
+                value={settings.contact.phone}
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">
+                Teléfono visible en pantalla
+              </label>
+              <input
+                type="text"
+                name="phoneDisplay"
+                value={settings.contact.phoneDisplay}
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">
+                Número WhatsApp (solo dígitos con prefijo 34)
+              </label>
+              <input
+                type="text"
+                name="whatsappNumber"
+                value={settings.contact.whatsappNumber}
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Correo Electrónico</label>
+              <input
+                type="email"
+                name="email"
+                value={settings.contact.email}
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Horario Habitual</label>
+              <input
+                type="text"
+                name="regularHours"
+                value={settings.contact.operatingHours.regular}
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Zona Geográfica</label>
+              <input
+                type="text"
+                name="serviceArea"
+                value={settings.branding.serviceArea}
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+            <input
+              type="checkbox"
+              id="is24HoursActive"
+              name="is24HoursActive"
+              checked={settings.contact.operatingHours.is24HoursActive}
+              class="mt-1 w-4 h-4 rounded text-amber-600"
+            />
+            <label for="is24HoursActive" class="text-xs text-amber-950 leading-relaxed">
+              <strong>Activar Servicio de Urgencias 24 Horas / 7 Días</strong><br />
+              Mantener desmarcado mientras se atienda únicamente en horario laboral. Al marcarlo cuando la empresa cuente con guardia nocturna, la web actualizará automáticamente los avisos de urgencias a cobertura 24/7.
+            </label>
+          </div>
+
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm cursor-pointer"
+          >
+            Guardar Configuración del Negocio
+          </button>
+        </form>
+      </section>
+
+      <!-- TAB 4: ESTUDIO DE DISEÑO Y TEMAS -->
+      <section id="tab-design" class="admin-tab-panel hidden">
+        <form
+          id="design-settings-form"
+          class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm max-w-4xl space-y-6"
+        >
+          <div>
+            <h2 class="text-lg font-black text-slate-900">
+              Sistema de Design Tokens y Paletas Visuales
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Prepara y previsualiza al instante distintas direcciones estéticas para mostrar al cliente sin tocar ni una sola línea funcional.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              {
+                id: 'corporate-slate',
+                name: 'Corporate Slate & Sky (Actual)',
+                desc: 'Azul técnico corporativo, pizarra oscura y acentos limpios. Transmite máxima seriedad e ingeniería.',
+                swatches: ['#0f172a', '#0284c7', '#10b981'],
+              },
+              {
+                id: 'mediterranean-navy',
+                name: 'Mediterranean Navy & Brass',
+                desc: 'Azul marino profundo estilo Barcelona con acentos cálidos dorados/latón para reformas de alto standing.',
+                swatches: ['#0a192f', '#1d4ed8', '#d97706'],
+              },
+              {
+                id: 'warm-architect',
+                name: 'Warm Architect & Terracotta',
+                desc: 'Tonos piedra arquitectónicos, grafito cálido y terracota moderna enfocados en interiorismo y hogar.',
+                swatches: ['#1c1917', '#c2410c', '#0d9488'],
+              },
+              {
+                id: 'industrial-amber',
+                name: 'Technical Emerald & Amber',
+                desc: 'Estética de instalaciones técnicas, mantenimiento industrial y eficiencia energética.',
+                swatches: ['#064e3b', '#059669', '#f59e0b'],
+              },
+            ].map((preset) => (
+              <label class="relative flex flex-col justify-between p-5 rounded-2xl border-2 border-slate-200 hover:border-sky-500 cursor-pointer transition-all">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name="themePreset"
+                        value={preset.id}
+                        checked={settings.design.themePreset === preset.id}
+                        class="text-sky-600"
+                      />
+                      <span class="text-sm font-bold text-slate-900">{preset.name}</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      {preset.swatches.map((hex) => (
+                        <span
+                          class="w-4 h-4 rounded-full border border-black/10"
+                          style={`background:${hex}`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed">{preset.desc}</p>
+                </div>
+              </label>
+            ))}
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-2">
+              Geometría de Bordes (Border Radius Global)
+            </label>
+            <select
+              name="roundedStyle"
+              class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+            >
+              <option value="sharp" selected={settings.design.roundedStyle === 'sharp'}>
+                Arquitectónico Recto (Sharp)
+              </option>
+              <option value="modern" selected={settings.design.roundedStyle === 'modern'}>
+                Equilibrado Moderno (Recomendado)
+              </option>
+              <option value="soft" selected={settings.design.roundedStyle === 'soft'}>
+                Orgánico Suave (Soft)
+              </option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer"
+          >
+            Aplicar Tema Visual en Vivo
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const csrf = document.body.dataset.csrf || '';
+      const toast = document.getElementById('admin-toast') as HTMLDivElement;
+
+      function showToast(msg: string, isError = false) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.className = `fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl text-white text-xs font-bold shadow-xl ${
+          isError ? 'bg-red-700' : 'bg-slate-900'
+        }`;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3200);
+      }
+
+      // Tabs
+      const tabBtns = document.querySelectorAll<HTMLButtonElement>('.admin-tab-btn');
+      const tabPanels = document.querySelectorAll<HTMLElement>('.admin-tab-panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => {
+            b.className =
+              b === btn
+                ? 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer'
+                : 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer';
+          });
+          tabPanels.forEach((p) => {
+            p.classList.toggle('hidden', p.id !== target);
+          });
+        });
+      });
+
+      // Subir Proyecto
+      const uploadForm = document.getElementById('project-upload-form') as HTMLFormElement;
+      uploadForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('upload-project-btn') as HTMLButtonElement;
+        btn.disabled = true;
+        btn.textContent = 'Optimizando y subiendo fotos...';
+
+        try {
+          const res = await fetch('/api/admin/projects', {
+            method: 'POST',
+            headers: { 'x-csrf-token': csrf },
+            body: new FormData(uploadForm),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            showToast(data.error || 'Error al subir proyecto', true);
+            btn.disabled = false;
+            btn.textContent = 'Subir Foto y Publicar Proyecto';
+            return;
+          }
+          showToast('Proyecto optimizado y publicado correctamente');
+          setTimeout(() => window.location.reload(), 700);
+        } catch {
+          showToast('Error de red al subir las imágenes', true);
+          btn.disabled = false;
+          btn.textContent = 'Subir Foto y Publicar Proyecto';
+        }
+      });
+
+      // Ocultar / Publicar proyecto
+      document.querySelectorAll<HTMLButtonElement>('[data-toggle-project]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.toggleProject;
+          const res = await fetch('/api/admin/projects', {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-csrf-token': csrf,
+            },
+            body: JSON.stringify({ id }),
+          });
+          if (res.ok) window.location.reload();
+        });
+      });
+
+      // Eliminar proyecto
+      document.querySelectorAll<HTMLButtonElement>('[data-delete-project]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('¿Seguro que deseas eliminar este proyecto y sus fotografías?')) return;
+          const id = btn.dataset.deleteProject;
+          const res = await fetch('/api/admin/projects', {
+            method: 'DELETE',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-csrf-token': csrf,
+            },
+            body: JSON.stringify({ id }),
+          });
+          if (res.ok) window.location.reload();
+        });
+      });
+
+      // Actualizar estado de Lead
+      document.querySelectorAll<HTMLSelectElement>('[data-lead-status]').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          const id = sel.dataset.leadStatus;
+          const res = await fetch('/api/admin/leads', {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-csrf-token': csrf,
+            },
+            body: JSON.stringify({ id, status: sel.value }),
+          });
+          if (res.ok) {
+            showToast('Estado de solicitud actualizado');
+          } else {
+            showToast('No se pudo actualizar el estado', true);
+          }
+        });
+      });
+
+      // Guardar Configuración del Negocio
+      const settingsForm = document.getElementById('business-settings-form') as HTMLFormElement;
+      settingsForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(settingsForm);
+        const payload = {
+          commercialName: fd.get('commercialName'),
+          legalEntity: fd.get('legalEntity'),
+          legalName: fd.get('legalName'),
+          taxId: fd.get('taxId'),
+          phone: fd.get('phone'),
+          phoneDisplay: fd.get('phoneDisplay'),
+          whatsappNumber: fd.get('whatsappNumber'),
+          email: fd.get('email'),
+          regularHours: fd.get('regularHours'),
+          serviceArea: fd.get('serviceArea'),
+          is24HoursActive: fd.get('is24HoursActive') === 'on',
+        };
+        const res = await fetch('/api/admin/settings', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-csrf-token': csrf,
+          },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          showToast('Configuración del negocio actualizada en toda la web');
+        } else {
+          showToast('Error al guardar la configuración', true);
+        }
+      });
+
+      // Guardar Tema Visual
+      const designForm = document.getElementById('design-settings-form') as HTMLFormElement;
+      designForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(designForm);
+        const res = await fetch('/api/admin/settings', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-csrf-token': csrf,
+          },
+          body: JSON.stringify({
+            themePreset: fd.get('themePreset'),
+            roundedStyle: fd.get('roundedStyle'),
+          }),
+        });
+        if (res.ok) {
+          showToast('Tema visual aplicado en toda la web');
+        } else {
+          showToast('Error al aplicar el tema', true);
+        }
+      });
+    </script>
+  </body>
+</html>

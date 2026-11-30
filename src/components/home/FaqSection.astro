@@ -1,0 +1,50 @@
+---
+import { FAQ_ITEMS } from '@/data/faqData';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<section id="preguntas-frecuentes" class="py-10 sm:py-14 bg-white scroll-mt-16">
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-brand-600 block mb-1">
+          Respuestas Rápidas
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          DUDAS FRECUENTES
+        </h2>
+      </div>
+      <p class="text-xs text-slate-500">Toca cualquier pregunta para desplegar la respuesta.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3 items-start">
+      {FAQ_ITEMS.map((faq) => (
+        <details class="group bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 open:bg-white open:shadow-sm transition-all">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs sm:text-sm text-slate-900">
+            <span>{faq.question}</span>
+            <span class="text-brand-600 font-black text-base transition-transform group-open:rotate-45 flex-shrink-0">
+              +
+            </span>
+          </summary>
+          <p class="mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+            {faq.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

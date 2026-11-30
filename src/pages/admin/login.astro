@@ -1,0 +1,121 @@
+---
+import '@/styles/design-tokens.css';
+import { getSiteSettings } from '@/lib/store';
+
+if (Astro.locals.adminSession) {
+  return Astro.redirect('/admin');
+}
+
+const settings = await getSiteSettings();
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Acceso Administración | {settings.branding.commercialName}</title>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+      <div class="text-center mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-bold uppercase tracking-wider mb-3">
+          Panel Privado Seguro
+        </span>
+        <h1 class="text-2xl font-black text-white tracking-tight">
+          {settings.branding.commercialName.toUpperCase()} — Admin
+        </h1>
+        <p class="text-xs text-slate-400 mt-1">
+          Gestión de fotografías, proyectos, presupuestos y datos legales.
+        </p>
+      </div>
+
+      <form id="login-form" class="space-y-5">
+        <div>
+          <label for="username" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+            Usuario Administrador
+          </label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            autocomplete="username"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
+            placeholder="admin"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+            Contraseña
+          </label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            autocomplete="current-password"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
+            placeholder="••••••••••••"
+          />
+        </div>
+
+        <div id="login-error" class="hidden p-3 rounded-lg bg-red-950/80 border border-red-800 text-red-200 text-xs"></div>
+
+        <button
+          id="login-btn"
+          type="submit"
+          class="w-full py-3.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition-colors cursor-pointer"
+        >
+          Iniciar Sesión Segura
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500">
+        <a href="/" class="hover:text-slate-300 transition-colors">← Volver a la web pública</a>
+        <span>Sesión protegida HMAC + HttpOnly</span>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById('login-form') as HTMLFormElement;
+      const errorBox = document.getElementById('login-error') as HTMLDivElement;
+      const btn = document.getElementById('login-btn') as HTMLButtonElement;
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBox.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = 'Verificando credenciales...';
+
+        const formData = new FormData(form);
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: formData.get('username'),
+              password: formData.get('password'),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            errorBox.textContent = data.error || 'Acceso denegado.';
+            errorBox.classList.remove('hidden');
+            btn.disabled = false;
+            btn.textContent = 'Iniciar Sesión Segura';
+            return;
+          }
+          window.location.href = '/admin';
+        } catch {
+          errorBox.textContent = 'Error de conexión con el servidor.';
+          errorBox.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = 'Iniciar Sesión Segura';
+        }
+      });
+    </script>
+  </body>
+</html>
