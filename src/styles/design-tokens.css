@@ -110,3 +110,96 @@ html[data-rounded='soft'] .rounded-2xl {
 .safe-bottom-dock {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
+
+/* ==========================================================================
+   MEJORAS MODERN WEB GUIDANCE (mejora progresiva, sin dependencias)
+   ========================================================================== */
+
+/* Tipografía: titulares equilibrados y párrafos sin palabras huérfanas */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p, li, blockquote {
+  text-wrap: pretty;
+}
+
+/* UI nativa del navegador con el color de marca del tema activo */
+:root {
+  color-scheme: light;
+  accent-color: rgb(var(--brand-600));
+  interpolate-size: allow-keywords;
+}
+::selection {
+  background: rgb(var(--brand-600));
+  color: #ffffff;
+}
+
+/* Formularios: errores solo tras interacción del usuario (no al cargar) */
+input:not([type='range']):not([type='checkbox']):user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 0.15);
+}
+input:not([type='range']):not([type='checkbox']):user-valid,
+select:user-valid,
+textarea:user-valid {
+  border-color: #10b981;
+}
+textarea {
+  resize: vertical;
+  field-sizing: content;
+  min-block-size: 5.5rem;
+}
+input[type='file']::file-selector-button {
+  cursor: pointer;
+}
+
+/* Acordeones (FAQ, footer) que se despliegan con animación suave */
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+
+/* Foco visible y accesible por teclado en toda la interfaz */
+:where(a, button, select, input, textarea, summary):focus-visible {
+  outline: 2px solid rgb(var(--brand-500));
+  outline-offset: 2px;
+}
+
+/* Transiciones suaves entre páginas (Inicio → Servicio → Trabajos) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: 0.22s ease-in both mel-fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 0.28s ease-out both mel-fade-in;
+  }
+}
+@keyframes mel-fade-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes mel-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* Respeto total a usuarios con sensibilidad al movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  details::details-content {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
