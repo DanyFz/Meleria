@@ -62,10 +62,10 @@ export const BUSINESS_CONFIG: BusinessConfig = {
     serviceArea: "Barcelona y alrededores",
   },
   contact: {
-    phone: "+34600000000",
-    phoneDisplay: "+34 600 000 000",
-    whatsappNumber: "34600000000",
-    email: "info@meleria.com",
+    phone: "+34631385976",
+    phoneDisplay: "+34 631 38 59 76",
+    whatsappNumber: "34631385976",
+    email: "meleriahomeservices@gmail.com",
     registeredAddress: "Barcelona, España",
     coverageCities: [
       "Barcelona",
