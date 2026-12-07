@@ -38,43 +38,46 @@ const breadcrumbSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <section
-    class="text-white py-16 lg:py-24"
-    style="background: var(--surface-hero, #0f172a);"
+    class="relative text-slate-50 py-14 sm:py-20 lg:py-24 overflow-hidden border-b border-slate-800"
+    style="background: var(--surface-hero, #141414);"
   >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav class="text-xs text-slate-400 mb-6 flex items-center gap-2">
-        <a href="/" class="hover:text-white">Inicio</a>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="text-sm text-slate-400 mb-6 flex items-center gap-2">
+        <a href="/" class="hover:text-slate-50">Inicio</a>
         <span>/</span>
-        <a href="/#servicios" class="hover:text-white">Servicios</a>
+        <a href="/#servicios" class="hover:text-slate-50">Servicios</a>
         <span>/</span>
-        <span class="text-brand-400 font-semibold">{service.title}</span>
+        <span class="text-brand-400 font-medium">{service.title}</span>
       </nav>
 
       <div class="max-w-3xl">
-        <div class="w-14 h-14 rounded-2xl bg-brand-500/20 border border-brand-400/30 text-brand-300 flex items-center justify-center mb-6">
-          <Icon name={service.iconName} class="w-7 h-7" size={28} />
+        <div class="inline-flex items-center gap-3 mb-4">
+          <span class="w-8 h-[2px] bg-brand-500"></span>
+          <span class="text-xs font-medium uppercase tracking-[0.24em] text-slate-300">
+            Especialidad Técnica • {settings.branding.serviceArea}
+          </span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-4 uppercase">
-          {service.title} EN BARCELONA Y ALREDEDORES
+        <h1 class="meleria-h1 text-slate-50 uppercase mb-5">
+          {service.title} EN BARCELONA
         </h1>
 
-        <p class="text-lg text-slate-300 leading-relaxed mb-8">
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
           {service.shortDescription}
         </p>
 
         <div class="flex flex-wrap gap-4">
           <a
             href="#presupuesto"
-            class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-lg transition-colors"
+            class="px-7 py-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm sm:text-base transition-colors"
           >
-            Pedir Presupuesto de {service.title}
+            Pedir presupuesto de {service.title.toLowerCase()}
           </a>
           <a
             href={`tel:${settings.contact.phone}`}
-            class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition-colors inline-flex items-center gap-2"
+            class="px-7 py-4 border border-slate-50/35 hover:border-brand-500 text-slate-50 font-semibold text-sm sm:text-base tabular-nums transition-colors inline-flex items-center gap-2"
           >
-            <Icon name="phone" class="w-4 h-4 text-emerald-400" />
+            <Icon name="phone" class="w-4 h-4 text-brand-400" />
             Llamar {settings.contact.phoneDisplay}
           </a>
         </div>
@@ -83,22 +86,21 @@ const breadcrumbSchema = {
   </section>
 
   <!-- Desglose detallado de partidas de la especialidad -->
-  <section class="py-16 bg-white border-b border-slate-200">
+  <section class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl font-black text-slate-900 mb-8">
-        ¿Qué incluye nuestro servicio de {service.title.toLowerCase()}?
+      <span class="meleria-eyebrow mb-2">Alcance Técnico</span>
+      <h2 class="meleria-h2 text-slate-900 uppercase mb-8">
+        PARTIDAS DE {service.title}
       </h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {service.subservices.map((sub) => (
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-            <Icon name="check-circle" class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" />
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">{sub}</h3>
-              <p class="text-xs text-slate-600 mt-1">
-                Ejecución profesional conforme a normativa técnica vigente en {settings.branding.serviceArea}.
-              </p>
-            </div>
+        {service.subservices.map((sub, idx) => (
+          <div class="p-6 meleria-panel border-t-4 border-t-brand-500">
+            <span class="text-xs font-bold text-brand-600 tabular-nums block mb-2">0{idx + 1}</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">{sub}</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Ejecución conforme a normativa técnica vigente en {settings.branding.serviceArea}.
+            </p>
           </div>
         ))}
       </div>

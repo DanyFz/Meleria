@@ -3,10 +3,10 @@ import { z } from 'zod';
 import {
   checkRateLimit,
   getClientIp,
-  processAndStoreUpload,
+  processUploadInMemory,
   sanitizeText,
 } from '@/lib/security';
-import { addLead, LEADS_UPLOAD_DIR, type LeadAttachment } from '@/lib/store';
+import { sendBudgetEmail, type EmailAttachmentPayload } from '@/lib/mailer';
 
 const BudgetRequestSchema = z.object({
   fullName: z.string().min(2, 'Introduce tu nombre completo.').max(120),
@@ -50,14 +50,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const honeypot = String(formData.get('honeypot_url') || '').trim();
     const startedAt = Number(formData.get('form_started_at') || 0);
     if (honeypot !== '' || (startedAt > 0 && Date.now() - startedAt < 1200)) {
-      // Respuesta silenciosa para no dar pistas a bots
       return new Response(
         JSON.stringify({ ok: true, referenceCode: 'MEL-OK' }),
         { status: 200, headers: { 'Content-Type': 'application/json' } }
       );
     }
 
-    // 2. Parsear y validar datos con Zod
+    // 2. Validar datos con Zod
     const rawPayload = {
       fullName: sanitizeText(String(formData.get('fullName') || ''), 120),
       phoneNumber: sanitizeText(String(formData.get('phoneNumber') || ''), 25),
@@ -80,7 +79,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       });
     }
 
-    // 3. Procesar fotografías o PDFs adjuntos (máx 3 archivos, máx 5MB c/u)
+    // 3. Procesar y desinfectar archivos adjuntos 100% en memoria (sin guardar en disco ni en admin)
     const rawFiles = formData
       .getAll('attachedPhotos')
       .filter((entry): entry is File => entry instanceof File && entry.size > 0);
@@ -92,25 +91,22 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       );
     }
 
-    const attachments: LeadAttachment[] = [];
-    for (const file of rawFiles) {
-      const stored = await processAndStoreUpload({
-        file,
-        targetDir: LEADS_UPLOAD_DIR,
+    const attachments: EmailAttachmentPayload[] = [];
+    for (let i = 0; i < rawFiles.length; i++) {
+      const clean = await processUploadInMemory({
+        file: rawFiles[i],
+        index: i,
         maxBytes: 5 * 1024 * 1024,
-        allowPdf: true,
         maxWidth: 1600,
       });
-      attachments.push({
-        originalName: sanitizeText(file.name, 100),
-        savedFileName: stored.savedFileName,
-        mimeType: stored.mimeType,
-        sizeBytes: stored.sizeBytes,
-      });
+      attachments.push(clean);
     }
 
-    // 4. Guardar solicitud en el almacén seguro
-    const lead = await addLead({
+    const referenceCode = `MEL-${Date.now().toString(36).toUpperCase().slice(-5)}`;
+
+    // 4. Enviar directamente a felipezapata5130@gmail.com sin almacenar solicitudes en el servidor
+    await sendBudgetEmail({
+      referenceCode,
       fullName: parsed.data.fullName,
       phoneNumber: parsed.data.phoneNumber,
       email: parsed.data.email || undefined,
@@ -120,19 +116,18 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       isUrgent: parsed.data.isUrgent,
       projectDescription: parsed.data.projectDescription,
       attachments,
-      consentTimestamp: new Date().toISOString(),
     });
 
     return new Response(
       JSON.stringify({
         ok: true,
-        referenceCode: lead.referenceCode,
+        referenceCode,
       }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
   } catch (err) {
     const message =
-      err instanceof Error ? err.message : 'No se pudo procesar la solicitud en este momento.';
+      err instanceof Error ? err.message : 'No se pudo enviar la solicitud en este momento.';
     return new Response(JSON.stringify({ ok: false, error: message }), {
       status: 400,
       headers: { 'Content-Type': 'application/json' },

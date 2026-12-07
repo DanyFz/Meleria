@@ -28,63 +28,60 @@ const faqSchema = includeFaqs
   : null;
 ---
 
-<section id="presupuesto" class="py-10 sm:py-16 bg-white scroll-mt-16">
+<section id="presupuesto" class="py-14 sm:py-20 bg-slate-100 border-t border-slate-300 scroll-mt-20">
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Cabecera Superior Compacta -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+    <!-- Cabecera Editorial -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
       <div>
-        <span class="text-[11px] font-extrabold uppercase tracking-widest text-brand-600 block mb-1">
+        <span class="meleria-eyebrow mb-2">
           Estudio Técnico Sin Compromiso • {settings.branding.serviceArea}
         </span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        <h2 class="meleria-h2 text-slate-900 uppercase">
           SOLICITA PRESUPUESTO O RESUELVE TUS DUDAS
         </h2>
       </div>
 
-      <!-- Barra de Canales Directos Siempre a Mano -->
-      <div class="grid grid-cols-2 sm:flex items-center gap-2">
+      <div class="grid grid-cols-1 sm:flex items-center gap-3">
         <a
           href={`tel:${settings.contact.phone}`}
-          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-extrabold transition-colors"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 border border-slate-400 hover:border-slate-950 bg-white text-slate-950 text-sm font-semibold tabular-nums transition-colors"
         >
-          <Icon name="phone" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
-          <span class="truncate">{settings.contact.phoneDisplay}</span>
+          <Icon name="phone" class="w-4 h-4 text-brand-600 flex-shrink-0" />
+          <span>{settings.contact.phoneDisplay}</span>
         </a>
 
         <a
           href={`https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.budget)}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-950 hover:bg-slate-800 text-slate-50 text-sm font-semibold transition-colors"
         >
-          <Icon name="whatsapp" class="w-3.5 h-3.5 text-white flex-shrink-0" />
-          <span>WhatsApp Directo</span>
+          <Icon name="whatsapp" class="w-4 h-4 text-brand-400 flex-shrink-0" />
+          <span>WhatsApp directo</span>
         </a>
       </div>
     </div>
 
-    <!-- Layout Dual Lado a Lado en PC (7 cols Formulario + 5 cols FAQs y Cobertura) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-      <!-- Columna Principal: Asistente de Presupuesto en 2 Pasos -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <!-- Columna Principal: Formulario en 2 Pasos sobre panel blanco nítido -->
       <div class="lg:col-span-7">
-        <div class="bg-slate-50 p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-sm">
-          <!-- Indicador de Progreso -->
-          <div id="wizard-progress" class="flex items-center gap-2 mb-5">
+        <div class="meleria-panel p-6 sm:p-8 border-t-4 border-t-brand-500">
+          <div id="wizard-progress" class="grid grid-cols-2 gap-2 mb-6 bg-slate-100 p-1.5 border border-slate-300">
             <button
               type="button"
               id="step-pill-1"
-              class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-900 text-white text-center transition-all cursor-pointer"
+              class="py-3 px-4 text-sm font-semibold bg-slate-950 text-slate-50 text-center transition-colors cursor-pointer"
             >
-              1. Detalles del trabajo
+              01. Detalles del trabajo
             </button>
             <button
               type="button"
               id="step-pill-2"
-              class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-slate-500 border border-slate-200 text-center transition-all cursor-pointer"
+              class="py-3 px-4 text-sm font-medium bg-transparent text-slate-700 hover:bg-white text-center transition-colors cursor-pointer"
             >
-              2. Datos de contacto
+              02. Datos de contacto
             </button>
           </div>
 
@@ -96,17 +93,17 @@ const faqSchema = includeFaqs
             <input type="hidden" id="form_started_at" name="form_started_at" value="" />
 
             <!-- PASO 1 -->
-            <div id="wizard-step-1" class="space-y-3.5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="wizard-step-1" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="serviceCategory" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
-                    Especialidad <span class="text-red-500">*</span>
+                  <label for="serviceCategory" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Especialidad <span class="text-brand-600">*</span>
                   </label>
                   <select
                     id="serviceCategory"
                     name="serviceCategory"
                     required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-white"
+                    class="w-full px-4 py-3 border border-slate-400 text-sm sm:text-base focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-50 focus:bg-white text-slate-950"
                   >
                     <option value="" disabled selected={!preselectedService}>
                       Elige el servicio...
@@ -117,20 +114,20 @@ const faqSchema = includeFaqs
                       </option>
                     ))}
                     <option value="Avería urgente / Reparación prioritaria">
-                      🚨 Avería urgente / Reparación
+                      Avería urgente / Reparación prioritaria
                     </option>
                   </select>
                 </div>
 
                 <div>
-                  <label for="locationCity" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
-                    Municipio / Zona <span class="text-red-500">*</span>
+                  <label for="locationCity" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Municipio / Zona <span class="text-brand-600">*</span>
                   </label>
                   <select
                     id="locationCity"
                     name="locationCity"
                     required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-white"
+                    class="w-full px-4 py-3 border border-slate-400 text-sm sm:text-base focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-50 focus:bg-white text-slate-950"
                   >
                     <option value="" disabled selected>Selecciona zona...</option>
                     {settings.contact.coverageCities.map((city) => (
@@ -142,8 +139,8 @@ const faqSchema = includeFaqs
               </div>
 
               <div>
-                <label for="projectDescription" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
-                  Descripción del trabajo o avería <span class="text-red-500">*</span>
+                <label for="projectDescription" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Descripción del trabajo o avería <span class="text-brand-600">*</span>
                 </label>
                 <textarea
                   id="projectDescription"
@@ -151,14 +148,13 @@ const faqSchema = includeFaqs
                   rows="3"
                   required
                   minlength="10"
-                  placeholder="Ej: Quiero reformar baño completo / Tengo una fuga debajo del fregadero..."
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-white"
+                  placeholder="Ej: Reforma completa de baño, cambio de cuadro eléctrico o reparación de fuga..."
+                  class="w-full px-4 py-3 border border-slate-400 text-sm sm:text-base focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-50 focus:bg-white text-slate-950"
                 ></textarea>
               </div>
 
-              <!-- Subida compacta -->
               <div>
-                <div class="relative border border-dashed border-slate-300 hover:border-brand-500 rounded-xl p-3 bg-white flex items-center justify-between gap-3 transition-colors">
+                <div class="relative border border-dashed border-slate-400 hover:border-brand-500 p-4 bg-slate-50 flex items-center justify-between gap-3 transition-colors">
                   <input
                     type="file"
                     id="attachedPhotos"
@@ -167,40 +163,49 @@ const faqSchema = includeFaqs
                     accept="image/jpeg,image/png,image/webp,application/pdf"
                     class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                   />
-                  <div class="flex items-center gap-2.5 pointer-events-none">
-                    <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-brand-600 flex-shrink-0">
-                      <Icon name="upload" class="w-4 h-4" />
+                  <div class="flex items-center gap-3 pointer-events-none">
+                    <div class="w-10 h-10 bg-slate-100 flex items-center justify-center text-brand-600 flex-shrink-0">
+                      <Icon name="upload" class="w-5 h-5" />
                     </div>
                     <div>
-                      <p class="text-xs font-bold text-slate-800">
-                        Adjuntar fotos o plano (Opcional)
+                      <p class="text-sm font-semibold text-slate-900">
+                        Adjuntar fotografías o plano (opcional)
                       </p>
-                      <p class="text-[10px] text-slate-500">Máx. 3 archivos (&lt;5 MB) • Custodia privada</p>
+                      <p class="text-xs text-slate-500">Hasta 3 archivos (máx. 5 MB) • Custodia privada</p>
                     </div>
                   </div>
-                  <span class="text-xs font-extrabold text-brand-600 pointer-events-none whitespace-nowrap">
-                    Subir +
+                  <span class="text-sm font-semibold text-brand-600 pointer-events-none whitespace-nowrap">
+                    Seleccionar +
                   </span>
                 </div>
-                <div id="file-list" class="mt-1.5 text-xs text-slate-600 space-y-1"></div>
+                <div id="file-list" class="mt-2 text-sm text-slate-700 space-y-1"></div>
               </div>
 
               <button
                 type="button"
                 id="next-step-btn"
-                class="w-full py-3.5 px-5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                class="w-full py-4 px-6 text-sm sm:text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Siguiente: Datos de contacto</span>
+                <span>Continuar a datos de contacto</span>
                 <Icon name="chevron-right" class="w-4 h-4" />
               </button>
             </div>
 
             <!-- PASO 2 -->
-            <div id="wizard-step-2" class="hidden space-y-3.5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="wizard-step-2" class="hidden space-y-4">
+              <div class="px-4 py-3 bg-slate-50 border border-slate-300 border-l-4 border-l-brand-500 flex items-center justify-between gap-3 text-sm">
+                <div class="min-w-0">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block">Resumen seleccionado</span>
+                  <strong id="step-2-context-label" class="text-slate-950 font-semibold truncate block">—</strong>
+                </div>
+                <button type="button" id="edit-step-1-btn" class="text-xs font-semibold text-brand-700 hover:underline flex-shrink-0 cursor-pointer">
+                  Editar
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="fullName" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
-                    Nombre completo <span class="text-red-500">*</span>
+                  <label for="fullName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Nombre y apellidos <span class="text-brand-600">*</span>
                   </label>
                   <input
                     type="text"
@@ -208,13 +213,13 @@ const faqSchema = includeFaqs
                     name="fullName"
                     required
                     placeholder="Ej. Carmen Rodríguez"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-brand-500 outline-none"
+                    class="w-full px-4 py-3 border border-slate-400 text-sm sm:text-base bg-slate-50 focus:bg-white text-slate-950 focus:ring-2 focus:ring-brand-500 outline-none"
                   />
                 </div>
 
                 <div>
-                  <label for="phoneNumber" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
-                    Teléfono / WhatsApp <span class="text-red-500">*</span>
+                  <label for="phoneNumber" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Teléfono / WhatsApp <span class="text-brand-600">*</span>
                   </label>
                   <input
                     type="tel"
@@ -223,20 +228,20 @@ const faqSchema = includeFaqs
                     required
                     placeholder="600 000 000"
                     pattern="[0-9+ ()-]{9,18}"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-brand-500 outline-none"
+                    class="w-full px-4 py-3 border border-slate-400 text-sm sm:text-base bg-slate-50 focus:bg-white text-slate-950 focus:ring-2 focus:ring-brand-500 outline-none tabular-nums"
                   />
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="clientType" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
-                    Tipo de inmueble / cliente
+                  <label for="clientType" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Tipo de cliente
                   </label>
                   <select
                     id="clientType"
                     name="clientType"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"
+                    class="w-full px-4 py-3 border border-slate-400 text-sm sm:text-base bg-slate-50 focus:bg-white text-slate-950"
                   >
                     <option value="particular">Particular / Vivienda</option>
                     <option value="comunidad">Comunidad / Administrador</option>
@@ -245,7 +250,7 @@ const faqSchema = includeFaqs
                 </div>
 
                 <div>
-                  <label for="email" class="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
+                  <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">
                     Correo electrónico (opcional)
                   </label>
                   <input
@@ -253,38 +258,38 @@ const faqSchema = includeFaqs
                     id="email"
                     name="email"
                     placeholder="tu@correo.com"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"
+                    class="w-full px-4 py-3 border border-slate-400 text-sm sm:text-base bg-slate-50 focus:bg-white text-slate-950"
                   />
                 </div>
               </div>
 
-              <div class="flex items-start gap-2.5 pt-1">
+              <div class="flex items-start gap-3 pt-1">
                 <input
                   type="checkbox"
                   id="rgpdConsent"
                   name="rgpdConsent"
                   required
-                  class="mt-0.5 w-4 h-4 text-brand-600 rounded border-slate-300"
+                  class="mt-1 w-4 h-4 text-brand-600 border-slate-400"
                 />
-                <label for="rgpdConsent" class="text-xs text-slate-600 leading-snug">
-                  He leído y acepto la <a href="/legal/privacidad" class="underline text-brand-600">Política de Privacidad</a> para gestionar mi solicitud. <span class="text-red-500">*</span>
+                <label for="rgpdConsent" class="text-sm text-slate-700 leading-snug">
+                  He leído y acepto la <a href="/legal/privacidad" class="underline text-slate-900 hover:text-brand-600 font-medium">Política de Privacidad</a> para tramitar mi solicitud. <span class="text-brand-600">*</span>
                 </label>
               </div>
 
-              <div class="flex items-center gap-2.5 pt-1">
+              <div class="flex items-center gap-3 pt-2">
                 <button
                   type="button"
                   id="prev-step-btn"
-                  class="px-4 py-3 rounded-xl text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition-colors cursor-pointer"
+                  class="px-5 py-3.5 text-sm font-semibold text-slate-800 bg-white border border-slate-300 hover:border-slate-900 transition-colors cursor-pointer"
                 >
                   ← Volver
                 </button>
                 <button
                   id="submit-btn"
                   type="submit"
-                  class="flex-1 py-3 px-5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-brand-600 hover:bg-brand-700 shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  class="flex-1 py-3.5 px-6 text-sm sm:text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>Enviar Solicitud de Presupuesto</span>
+                  <span>Enviar solicitud</span>
                   <Icon name="chevron-right" class="w-4 h-4" />
                 </button>
               </div>
@@ -292,25 +297,25 @@ const faqSchema = includeFaqs
 
             <div
               id="form-error"
-              class="hidden mt-3.5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"
+              class="hidden mt-4 p-4 bg-slate-900 border-l-4 border-brand-500 text-slate-50 text-sm font-medium"
             ></div>
           </form>
 
-          <div id="form-success" class="hidden text-center py-8 space-y-3">
-            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-              <Icon name="check-circle" class="w-8 h-8" size={32} />
+          <div id="form-success" class="hidden text-center py-10 space-y-4">
+            <div class="w-14 h-14 bg-slate-900 text-brand-500 flex items-center justify-center mx-auto">
+              <Icon name="check-circle" class="w-7 h-7" size={28} />
             </div>
-            <h3 class="text-xl font-bold text-slate-900">¡Solicitud registrada!</h3>
-            <p class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 inline-block px-3 py-1 rounded-full">
+            <h3 class="text-2xl font-bold text-slate-900">Solicitud recibida</h3>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-900 bg-white border border-slate-300 inline-block px-4 py-1.5 tabular-nums">
               Referencia: <span id="reference-code">MEL-OK</span>
             </p>
-            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-              Nuestro equipo técnico revisará tu caso y te contactará a la mayor brevedad.
+            <p class="text-sm sm:text-base text-slate-700 max-w-md mx-auto">
+              Nuestro equipo técnico revisará los datos y se pondrá en contacto contigo a la mayor brevedad.
             </p>
             <button
               type="button"
               id="reset-form-btn"
-              class="text-xs font-bold text-brand-600 hover:underline cursor-pointer pt-2"
+              class="text-sm font-semibold text-brand-600 hover:underline cursor-pointer pt-2"
             >
               Enviar otra solicitud
             </button>
@@ -318,30 +323,30 @@ const faqSchema = includeFaqs
         </div>
       </div>
 
-      <!-- Columna Derecha: Preguntas Frecuentes Integradas Lado a Lado (o Resumen Técnico) -->
-      <div id="preguntas-frecuentes" class="lg:col-span-5 scroll-mt-20 space-y-3">
+      <!-- Columna Derecha: Preguntas Frecuentes sobre paneles blancos nítidos -->
+      <div id="preguntas-frecuentes" class="lg:col-span-5 scroll-mt-20 space-y-4">
         {includeFaqs ? (
           <>
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-black uppercase tracking-wider text-slate-900">
-                Preguntas Frecuentes
+            <div class="flex items-center justify-between border-b border-slate-300 pb-3">
+              <h3 class="text-base font-bold uppercase tracking-[0.12em] text-slate-950">
+                Preguntas frecuentes
               </h3>
-              <span class="text-[11px] text-slate-400">Toca para desplegar</span>
+              <span class="text-xs text-slate-600">Pulsa para desplegar</span>
             </div>
 
-            <div class="space-y-2">
+            <div class="space-y-3">
               {FAQ_ITEMS.map((faq, idx) => (
                 <details
-                  class="group bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 open:bg-white open:shadow-sm transition-all"
+                  class="group meleria-panel px-5 py-4 open:border-slate-950 open:border-l-4 open:border-l-brand-500 transition-colors"
                   open={idx === 0}
                 >
-                  <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-xs text-slate-900">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-slate-900">
                     <span>{faq.question}</span>
-                    <span class="text-brand-600 font-black text-sm transition-transform group-open:rotate-45 flex-shrink-0">
+                    <span class="text-brand-600 font-bold text-lg transition-transform group-open:rotate-45 flex-shrink-0">
                       +
                     </span>
                   </summary>
-                  <p class="mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+                  <p class="mt-3 pt-3 border-t border-slate-200 text-sm sm:text-base text-slate-700 leading-relaxed">
                     {faq.answer}
                   </p>
                 </details>
@@ -349,15 +354,14 @@ const faqSchema = includeFaqs
             </div>
           </>
         ) : (
-          <div class="p-6 rounded-2xl bg-slate-900 text-white space-y-3">
-            <div class="flex items-center gap-2 text-xs font-bold text-emerald-400">
-              <Icon name="shield-check" class="w-4 h-4" />
-              <span>Garantía Legal y Seguro RC Activo</span>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">
+          <div class="p-7 bg-slate-950 text-slate-50 border-t-4 border-brand-500 space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-400 block">
+              Garantía Legal y Seguro RC Activo
+            </span>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
               {settings.trustAndLegal.insuranceStatement}
             </p>
-            <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            <div class="pt-4 border-t border-white/15 text-sm text-slate-400">
               Horario de atención: {settings.contact.operatingHours.regular}
             </div>
           </div>
@@ -375,6 +379,8 @@ const faqSchema = includeFaqs
   const pill2 = document.getElementById('step-pill-2') as HTMLButtonElement;
   const nextBtn = document.getElementById('next-step-btn') as HTMLButtonElement;
   const prevBtn = document.getElementById('prev-step-btn') as HTMLButtonElement;
+  const editStep1Btn = document.getElementById('edit-step-1-btn') as HTMLButtonElement;
+  const step2ContextLabel = document.getElementById('step-2-context-label') as HTMLElement;
   const progressBox = document.getElementById('wizard-progress') as HTMLDivElement;
 
   const startedInput = document.getElementById('form_started_at') as HTMLInputElement;
@@ -397,19 +403,22 @@ const faqSchema = includeFaqs
       step2?.classList.add('hidden');
       if (pill1)
         pill1.className =
-          'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-900 text-white text-center transition-all cursor-pointer';
+          'py-3 px-4 text-sm font-semibold bg-slate-950 text-slate-50 text-center transition-colors cursor-pointer';
       if (pill2)
         pill2.className =
-          'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-slate-500 border border-slate-200 text-center transition-all cursor-pointer';
+          'py-3 px-4 text-sm font-medium bg-transparent text-slate-700 hover:bg-white text-center transition-colors cursor-pointer';
     } else {
       step1?.classList.add('hidden');
       step2?.classList.remove('hidden');
+      if (step2ContextLabel) {
+        step2ContextLabel.textContent = `${serviceSelect?.value || ''} • ${citySelect?.value || ''}`;
+      }
       if (pill1)
         pill1.className =
-          'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 text-center transition-all cursor-pointer';
+          'py-3 px-4 text-sm font-medium bg-white text-slate-900 border border-slate-300 text-center transition-colors cursor-pointer';
       if (pill2)
         pill2.className =
-          'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-900 text-white text-center transition-all cursor-pointer';
+          'py-3 px-4 text-sm font-semibold bg-slate-950 text-slate-50 text-center transition-colors cursor-pointer';
     }
   }
 
@@ -439,6 +448,7 @@ const faqSchema = includeFaqs
     if (validateStep1()) showStep(2);
   });
   prevBtn?.addEventListener('click', () => showStep(1));
+  editStep1Btn?.addEventListener('click', () => showStep(1));
   pill1?.addEventListener('click', () => showStep(1));
   pill2?.addEventListener('click', () => {
     if (validateStep1()) showStep(2);
@@ -476,8 +486,8 @@ const faqSchema = includeFaqs
         return;
       }
       const p = document.createElement('p');
-      p.className = 'flex items-center gap-1.5 text-slate-700';
-      p.textContent = `✓ ${file.name} (${Math.round(file.size / 1024)} KB)`;
+      p.className = 'flex items-center gap-2 text-slate-800';
+      p.textContent = `— ${file.name} (${Math.round(file.size / 1024)} KB)`;
       fileList.appendChild(p);
     }
   });
@@ -504,7 +514,7 @@ const faqSchema = includeFaqs
         errorBox.classList.remove('hidden');
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Enviar Solicitud de Presupuesto';
+          submitBtn.textContent = 'Enviar solicitud';
         }
         return;
       }
@@ -521,7 +531,7 @@ const faqSchema = includeFaqs
       errorBox.classList.remove('hidden');
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Enviar Solicitud de Presupuesto';
+        submitBtn.textContent = 'Enviar solicitud';
       }
     }
   });
@@ -537,7 +547,7 @@ const faqSchema = includeFaqs
     const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Enviar Solicitud de Presupuesto';
+      submitBtn.textContent = 'Enviar solicitud';
     }
   });
 </script>

@@ -255,6 +255,67 @@ export async function processAndStoreUpload(options: {
 }
 
 /**
+ * Procesa y desinfecta en memoria (sin tocar disco) fotografías o PDFs adjuntos
+ * para su envío directo por correo electrónico.
+ */
+export async function processUploadInMemory(options: {
+  file: File;
+  index: number;
+  maxBytes?: number;
+  maxWidth?: number;
+}): Promise<{ filename: string; mimeType: string; buffer: Buffer }> {
+  const { file, index, maxBytes = 5 * 1024 * 1024, maxWidth = 1600 } = options;
+
+  if (file.size <= 0) {
+    throw new Error('Uno de los archivos adjuntos está vacío.');
+  }
+  if (file.size > maxBytes) {
+    throw new Error(
+      `El archivo "${file.name}" supera el tamaño máximo permitido (${Math.round(
+        maxBytes / (1024 * 1024)
+      )} MB).`
+    );
+  }
+
+  const arrayBuf = await file.arrayBuffer();
+  const rawBuffer = Buffer.from(arrayBuf);
+  const kind = detectSafeFileKind(rawBuffer);
+
+  if (!kind) {
+    throw new Error(
+      `Formato de archivo no válido en "${file.name}". Solo se admiten JPG, PNG, WebP o PDF.`
+    );
+  }
+
+  const safeBase =
+    file.name
+      .replace(/\.[^.]+$/, '')
+      .replace(/[^a-zA-Z0-9_-]/g, '_')
+      .slice(0, 40) || `adjunto_${index + 1}`;
+
+  if (kind === 'pdf') {
+    return {
+      filename: `${safeBase}.pdf`,
+      mimeType: 'application/pdf',
+      buffer: rawBuffer,
+    };
+  }
+
+  // Re-codificación en memoria con Sharp: limpia EXIF/GPS y optimiza peso WebP
+  const cleanWebp = await sharp(rawBuffer)
+    .rotate()
+    .resize({ width: maxWidth, withoutEnlargement: true })
+    .webp({ quality: 82 })
+    .toBuffer();
+
+  return {
+    filename: `${safeBase}.webp`,
+    mimeType: 'image/webp',
+    buffer: cleanWebp,
+  };
+}
+
+/**
  * Valida un nombre de archivo UUID seguro para evitar Path Traversal (../).
  */
 export function isSafeStoredFilename(name: string): boolean {

@@ -5,11 +5,9 @@ import { BUSINESS_CONFIG, type BusinessConfig } from '@/config/businessInfo';
 
 export const STORAGE_ROOT = path.join(process.cwd(), 'storage');
 export const PROJECTS_UPLOAD_DIR = path.join(STORAGE_ROOT, 'uploads', 'projects');
-export const LEADS_UPLOAD_DIR = path.join(STORAGE_ROOT, 'uploads', 'leads');
 
 const SETTINGS_FILE = path.join(STORAGE_ROOT, 'settings.json');
 const PROJECTS_FILE = path.join(STORAGE_ROOT, 'projects.json');
-const LEADS_FILE = path.join(STORAGE_ROOT, 'leads.json');
 
 export type ThemePreset =
   | 'corporate-slate'
@@ -38,33 +36,6 @@ export interface PortfolioProject {
   featured: boolean;
   published: boolean;
   createdAt: string;
-}
-
-export interface LeadAttachment {
-  originalName: string;
-  savedFileName: string;
-  mimeType: string;
-  sizeBytes: number;
-}
-
-export type LeadStatus = 'nuevo' | 'contactado' | 'presupuestado' | 'cerrado';
-
-export interface BudgetLead {
-  id: string;
-  referenceCode: string;
-  createdAt: string;
-  fullName: string;
-  phoneNumber: string;
-  email?: string;
-  clientType: 'particular' | 'comunidad' | 'empresa';
-  locationCity: string;
-  serviceCategory: string;
-  isUrgent: boolean;
-  projectDescription: string;
-  attachments: LeadAttachment[];
-  status: LeadStatus;
-  adminNotes?: string;
-  consentTimestamp: string;
 }
 
 const DEFAULT_PROJECTS: PortfolioProject[] = [
@@ -236,7 +207,6 @@ export async function deleteProject(id: string): Promise<boolean> {
   const target = projects.find((p) => p.id === id);
   if (!target) return false;
 
-  // Eliminar archivos físicos propios si estaban en /media/projects/
   for (const url of [target.imageAfterUrl, target.imageBeforeUrl]) {
     if (url && url.startsWith('/media/projects/')) {
       const filename = url.replace('/media/projects/', '');
@@ -248,42 +218,4 @@ export async function deleteProject(id: string): Promise<boolean> {
   const remaining = projects.filter((p) => p.id !== id);
   await atomicWriteJson(PROJECTS_FILE, remaining);
   return true;
-}
-
-export async function getLeads(): Promise<BudgetLead[]> {
-  const leads = await readJsonOrDefault<BudgetLead[]>(LEADS_FILE, []);
-  return leads.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
-}
-
-export async function addLead(
-  input: Omit<BudgetLead, 'id' | 'referenceCode' | 'createdAt' | 'status'>
-): Promise<BudgetLead> {
-  const leads = await getLeads();
-  const shortCode = `MEL-${Date.now().toString(36).toUpperCase().slice(-5)}`;
-  const created: BudgetLead = {
-    ...input,
-    id: crypto.randomUUID(),
-    referenceCode: shortCode,
-    createdAt: new Date().toISOString(),
-    status: 'nuevo',
-  };
-  leads.unshift(created);
-  await atomicWriteJson(LEADS_FILE, leads);
-  return created;
-}
-
-export async function updateLeadStatus(
-  id: string,
-  status: LeadStatus,
-  adminNotes?: string
-): Promise<BudgetLead | null> {
-  const leads = await getLeads();
-  const idx = leads.findIndex((l) => l.id === id);
-  if (idx === -1) return null;
-  leads[idx].status = status;
-  if (typeof adminNotes === 'string') {
-    leads[idx].adminNotes = adminNotes;
-  }
-  await atomicWriteJson(LEADS_FILE, leads);
-  return leads[idx];
 }

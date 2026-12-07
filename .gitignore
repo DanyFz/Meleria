@@ -7,8 +7,9 @@ dist/
 .env
 .env.production
 
-# Almacenamiento dinámico local (leads privados, sesiones)
+# Almacenamiento dinámico local (leads privados, sesiones, tokens de notificación)
 storage/leads.json
+storage/notifications.json
 storage/uploads/leads/
 
 # Sistema operativo

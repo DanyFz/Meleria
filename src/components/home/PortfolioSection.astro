@@ -10,10 +10,20 @@ interface Props {
 
 const { limit, filterCategory, showViewAllLink = true } = Astro.props;
 
-let projects = await getProjects(true);
+const allPublished = await getProjects(true);
+let projects = allPublished;
+let isGeneralFallback = false;
+
 if (filterCategory) {
-  projects = projects.filter((p) => p.categorySlug === filterCategory);
+  const matching = allPublished.filter((p) => p.categorySlug === filterCategory);
+  if (matching.length > 0) {
+    projects = matching;
+  } else {
+    projects = allPublished.slice(0, 3);
+    isGeneralFallback = true;
+  }
 }
+
 const displayedProjects = typeof limit === 'number' ? projects.slice(0, limit) : projects;
 
 const uniqueCategories = Array.from(
@@ -21,38 +31,40 @@ const uniqueCategories = Array.from(
 );
 ---
 
-<section id="trabajos" class="py-10 sm:py-14 bg-white border-b border-slate-200 scroll-mt-16">
+<section id="trabajos" class="py-14 sm:py-20 bg-slate-100 border-b border-slate-300 scroll-mt-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-portfolio-root>
-    <!-- Cabecera Compacta + Navegación -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+    <!-- Cabecera Editorial + Navegación -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
-        <span class="text-[11px] font-extrabold uppercase tracking-widest text-brand-600 block mb-1">
-          Casos Reales • Comparativa Antes y Después
+        <span class="meleria-eyebrow mb-2">
+          {isGeneralFallback
+            ? 'Muestra General del Equipo • Antes y Después'
+            : 'Obras Ejecutadas • Comparativa Antes y Después'}
         </span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        <h2 class="meleria-h2 text-slate-950 uppercase">
           TRABAJOS REALIZADOS EN BARCELONA
         </h2>
       </div>
 
-      <div class="flex items-center gap-2 self-start sm:self-auto">
+      <div class="flex items-center gap-3 self-start sm:self-auto">
         {showViewAllLink && displayedProjects.length > 1 && (
-          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <div class="flex items-center border border-slate-400 bg-white">
             <button
               type="button"
               data-proj-prev
               aria-label="Proyecto anterior"
-              class="w-8 h-8 rounded-lg bg-white hover:bg-slate-50 text-slate-800 font-black text-sm shadow-sm flex items-center justify-center cursor-pointer"
+              class="w-10 h-10 hover:bg-slate-100 text-slate-950 font-bold text-base flex items-center justify-center cursor-pointer"
             >
               ←
             </button>
-            <span data-proj-counter class="text-xs font-extrabold text-slate-700 px-2">
+            <span data-proj-counter class="text-sm font-semibold text-slate-900 px-3 tabular-nums border-x border-slate-300">
               1 / {displayedProjects.length}
             </span>
             <button
               type="button"
               data-proj-next
               aria-label="Siguiente proyecto"
-              class="w-8 h-8 rounded-lg bg-white hover:bg-slate-50 text-slate-800 font-black text-sm shadow-sm flex items-center justify-center cursor-pointer"
+              class="w-10 h-10 hover:bg-slate-100 text-slate-950 font-bold text-base flex items-center justify-center cursor-pointer"
             >
               →
             </button>
@@ -62,26 +74,24 @@ const uniqueCategories = Array.from(
         {showViewAllLink && (
           <a
             href="/trabajos"
-            class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition-colors"
+            class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-slate-950 hover:bg-slate-800 text-slate-50 transition-colors"
           >
-            <span>Ver todos</span>
-            <Icon name="chevron-right" class="w-3.5 h-3.5" />
+            <span>Ver galería</span>
+            <Icon name="chevron-right" class="w-4 h-4" />
           </a>
         )}
       </div>
     </div>
 
     {displayedProjects.length === 0 ? (
-      <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm text-slate-500">
-        Próximamente publicaremos nuevas fotografías de trabajos en esta categoría.
+      <div class="p-10 meleria-panel text-center text-base text-slate-700">
+        Próximamente publicaremos nuevas fotografías de nuestros trabajos.
       </div>
     ) : showViewAllLink ? (
-      <!-- MODO SPOTLIGHT MAESTRO (Home y páginas de servicio): Cero conflicto táctil en móvil y ficha ejecutiva en PC -->
-      <div class="space-y-4">
-        <!-- Selector Rápido de Casos (Pestañas numeradas compactas) -->
+      <div class="space-y-5">
         {displayedProjects.length > 1 && (
           <div
-            class="grid grid-cols-2 lg:grid-cols-4 gap-2"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"
             role="tablist"
             aria-label="Seleccionar trabajo realizado"
           >
@@ -92,23 +102,23 @@ const uniqueCategories = Array.from(
                 data-spotlight-tab={idx}
                 aria-selected={idx === 0 ? 'true' : 'false'}
                 class:list={[
-                  'spotlight-tab text-left p-2.5 sm:p-3 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5',
+                  'spotlight-tab text-left p-4 border transition-colors cursor-pointer flex items-start gap-3',
                   idx === 0
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100',
+                    ? 'bg-slate-950 text-slate-50 border-slate-950 shadow-md'
+                    : 'bg-white text-slate-900 border-slate-300 hover:border-slate-950 shadow-sm',
                 ]}
               >
                 <span
                   class:list={[
-                    'text-[11px] font-black px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5',
-                    idx === 0 ? 'bg-brand-500 text-white' : 'bg-slate-200 text-slate-700',
+                    'text-xs font-bold px-2 py-0.5 flex-shrink-0 mt-0.5 tabular-nums',
+                    idx === 0 ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-900 border border-slate-300',
                   ]}
                 >
                   0{idx + 1}
                 </span>
                 <div class="min-w-0">
-                  <span class="block text-xs font-bold truncate">{proj.title}</span>
-                  <span class="block text-[10px] opacity-75 truncate">
+                  <span class="block text-sm font-semibold truncate">{proj.title}</span>
+                  <span class="block text-xs opacity-75 truncate mt-0.5">
                     {proj.city} • {proj.duration}
                   </span>
                 </div>
@@ -117,16 +127,15 @@ const uniqueCategories = Array.from(
           </div>
         )}
 
-        <!-- Escenario Principal Dividido (Visor Izquierda + Ficha Técnica Derecha) -->
         {displayedProjects.map((project, idx) => (
           <article
             data-spotlight-panel={idx}
             class:list={[
-              'spotlight-panel bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm',
+              'spotlight-panel meleria-panel overflow-hidden',
               idx === 0 ? 'grid grid-cols-1 lg:grid-cols-12' : 'hidden',
             ]}
           >
-            <!-- Columna Izquierda: Visor Interactivo Libre de Solapamientos -->
+            <!-- Visor Izquierda -->
             <div class="lg:col-span-7 flex flex-col bg-slate-950">
               {project.imageBeforeUrl ? (
                 <>
@@ -150,25 +159,22 @@ const uniqueCategories = Array.from(
                       />
                     </div>
 
-                    <!-- Etiquetas superiores discretas -->
-                    <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-slate-950/85 text-slate-200 text-[10px] font-extrabold uppercase tracking-wider border border-white/15 pointer-events-none">
+                    <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-slate-950/90 text-slate-50 text-xs font-semibold uppercase tracking-wider border border-white/25 pointer-events-none">
                       Antes
                     </span>
-                    <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md bg-emerald-600/95 text-white text-[10px] font-extrabold uppercase tracking-wider shadow pointer-events-none">
+                    <span class="absolute top-4 right-4 z-10 px-3 py-1 bg-brand-600 text-white text-xs font-semibold uppercase tracking-wider pointer-events-none">
                       Después
                     </span>
 
-                    <!-- Línea divisoria central -->
                     <div
-                      class="slider-divider absolute inset-y-0 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.8)] pointer-events-none z-10"
+                      class="slider-divider absolute inset-y-0 w-0.5 bg-slate-50 pointer-events-none z-10"
                       style="left: 50%;"
                     >
-                      <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-slate-900 shadow-xl border-2 border-brand-600 flex items-center justify-center text-xs font-black">
+                      <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 bg-slate-50 text-slate-950 shadow-lg border-2 border-brand-600 flex items-center justify-center text-xs font-bold">
                         ↔
                       </div>
                     </div>
 
-                    <!-- Control táctil y ratón sin conflicto -->
                     <input
                       type="range"
                       min="0"
@@ -179,32 +185,31 @@ const uniqueCategories = Array.from(
                     />
                   </div>
 
-                  <!-- Barra de control dedicada FUERA de la imagen (cero textos pisados en celular) -->
-                  <div class="bg-slate-900 border-t border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
-                    <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">
-                      Arrastra la flecha ↔ o pulsa vista rápida:
+                  <div class="bg-slate-900 border-t border-white/15 px-4 py-3 flex items-center justify-between gap-3">
+                    <span class="text-xs sm:text-sm text-slate-300 hidden sm:inline">
+                      Desliza el comparador o alterna la vista:
                     </span>
-                    <div class="grid grid-cols-3 sm:flex items-center gap-1.5 w-full sm:w-auto">
+                    <div class="grid grid-cols-3 sm:flex items-center gap-2 w-full sm:w-auto">
                       <button
                         type="button"
                         data-ba-set="96"
-                        class="py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition-colors cursor-pointer text-center"
+                        class="py-2 px-3.5 border border-white/25 hover:border-white text-slate-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer text-center"
                       >
-                        Ver Antes
+                        Ver antes
                       </button>
                       <button
                         type="button"
                         data-ba-set="50"
-                        class="py-1.5 px-3 rounded-lg bg-brand-600 text-white text-[11px] font-extrabold transition-colors cursor-pointer text-center"
+                        class="py-2 px-3.5 bg-brand-600 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-center"
                       >
                         50 / 50
                       </button>
                       <button
                         type="button"
                         data-ba-set="4"
-                        class="py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-colors cursor-pointer text-center"
+                        class="py-2 px-3.5 border border-white/25 hover:border-white text-slate-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer text-center"
                       >
-                        Ver Después
+                        Ver después
                       </button>
                     </div>
                   </div>
@@ -218,87 +223,80 @@ const uniqueCategories = Array.from(
                       loading="lazy"
                       class="w-full h-full object-cover"
                     />
-                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-emerald-600/95 text-white text-[10px] font-extrabold uppercase tracking-wider shadow">
-                      Proyecto Finalizado
+                    <span class="absolute top-4 right-4 px-3 py-1 bg-slate-950/90 text-slate-50 border border-brand-500 text-xs font-semibold uppercase tracking-wider">
+                      Obra entregada
                     </span>
                   </div>
-                  <div class="bg-slate-900 border-t border-slate-800 px-4 py-2.5 text-[11px] text-slate-300 font-semibold flex items-center justify-between">
-                    <span>Ejecución verificada por equipo propio</span>
-                    <span class="text-emerald-400">✓ Entregado en plazo</span>
+                  <div class="bg-slate-900 border-t border-white/15 px-4 py-3 text-xs sm:text-sm text-slate-300 flex items-center justify-between">
+                    <span>Intervención ejecutada por equipo propio</span>
+                    <span class="text-brand-400 font-semibold">Entregado en plazo</span>
                   </div>
                 </>
               )}
             </div>
 
-            <!-- Columna Derecha: Ficha Técnica Estructurada del Caso -->
-            <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-5 bg-white">
-              <div class="space-y-4">
+            <!-- Ficha Técnica Derecha en Blanco Puro -->
+            <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-white border-t lg:border-t-0 lg:border-l border-slate-200">
+              <div class="space-y-5">
                 <div>
-                  <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-100 mb-2">
+                  <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 block mb-2">
                     {project.categoryLabel}
                   </span>
-                  <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 leading-snug">
                     {project.title}
                   </h3>
                 </div>
 
-                <!-- Rejilla 2x2 de Metadatos Precisos -->
-                <div class="grid grid-cols-2 gap-2.5">
-                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                    <span class="block text-[10px] font-bold uppercase text-slate-400">Ubicación</span>
-                    <strong class="text-xs font-extrabold text-slate-900 flex items-center gap-1 mt-0.5">
-                      <Icon name="map-pin" class="w-3.5 h-3.5 text-brand-600 flex-shrink-0" />
-                      <span class="truncate">{project.city}</span>
+                <div class="grid grid-cols-2 gap-3 bg-slate-50 border border-slate-200 p-4">
+                  <div>
+                    <span class="block text-xs font-medium uppercase tracking-wider text-slate-500">Ubicación</span>
+                    <strong class="text-sm sm:text-base font-bold text-slate-950 block mt-0.5">
+                      {project.city}
                     </strong>
                   </div>
-                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                    <span class="block text-[10px] font-bold uppercase text-slate-400">Plazo Ejecución</span>
-                    <strong class="text-xs font-extrabold text-slate-900 flex items-center gap-1 mt-0.5">
-                      <Icon name="clock" class="w-3.5 h-3.5 text-brand-600 flex-shrink-0" />
-                      <span>{project.duration}</span>
+                  <div class="border-l border-slate-300 pl-4">
+                    <span class="block text-xs font-medium uppercase tracking-wider text-slate-500">Duración</span>
+                    <strong class="text-sm sm:text-base font-bold text-slate-950 block mt-0.5">
+                      {project.duration}
                     </strong>
                   </div>
                 </div>
 
-                <!-- Descripción Técnica -->
                 <div>
-                  <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-                    Alcance y solución aplicada:
+                  <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 mb-1.5">
+                    Memoria de intervención
                   </span>
-                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
                     {project.description}
                   </p>
                 </div>
 
-                <!-- Gremios Coordinados -->
                 <div>
-                  <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">
-                    Oficios coordinados en esta intervención:
+                  <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 mb-2">
+                    Oficios coordinados
                   </span>
-                  <div class="flex flex-wrap gap-1.5">
+                  <div class="flex flex-wrap gap-2">
                     {project.servicesIncluded.map((tag) => (
-                      <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
-                        ✓ {tag}
+                      <span class="text-xs sm:text-sm font-medium px-3 py-1 bg-slate-50 border border-slate-300 text-slate-900">
+                        {tag}
                       </span>
                     ))}
                   </div>
                 </div>
               </div>
 
-              <!-- CTA Contextual -->
-              <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                <span class="text-[11px] text-slate-500 flex items-center gap-1">
-                  <Icon name="shield-check" class="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                  Garantía legal + RC
+              <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <span class="text-xs sm:text-sm text-slate-600">
+                  Garantía legal y Seguro RC
                 </span>
                 <button
                   type="button"
                   data-quote-project-category={project.categoryLabel}
                   data-quote-project-title={project.title}
-                  class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                  class="px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  <span>Cotizar un trabajo así</span>
-                  <Icon name="chevron-right" class="w-3.5 h-3.5" />
+                  <span>Solicitar proyecto similar</span>
+                  <Icon name="chevron-right" class="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -306,14 +304,14 @@ const uniqueCategories = Array.from(
         ))}
       </div>
     ) : (
-      <!-- MODO GALERÍA COMPLETA (/trabajos): Filtros + Rejilla Limpia -->
+      <!-- MODO GALERÍA COMPLETA (/trabajos) -->
       <div>
         {uniqueCategories.length > 1 && (
-          <div class="flex flex-wrap gap-2 mb-6" id="portfolio-filters">
+          <div class="flex flex-wrap gap-2 mb-8" id="portfolio-filters">
             <button
               type="button"
               data-filter="all"
-              class="portfolio-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer"
+              class="portfolio-filter-btn px-4 py-2 text-sm font-semibold bg-slate-950 text-slate-50 cursor-pointer"
             >
               Todos ({displayedProjects.length})
             </button>
@@ -321,7 +319,7 @@ const uniqueCategories = Array.from(
               <button
                 type="button"
                 data-filter={slug}
-                class="portfolio-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
+                class="portfolio-filter-btn px-4 py-2 text-sm font-medium bg-white border border-slate-300 text-slate-900 hover:border-slate-950 cursor-pointer"
               >
                 {label}
               </button>
@@ -329,11 +327,11 @@ const uniqueCategories = Array.from(
           </div>
         )}
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           {displayedProjects.map((project) => (
             <article
               data-category={project.categorySlug}
-              class="portfolio-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col"
+              class="portfolio-card meleria-panel overflow-hidden flex flex-col"
             >
               {project.imageBeforeUrl ? (
                 <div class="bg-slate-950">
@@ -355,17 +353,17 @@ const uniqueCategories = Array.from(
                         class="absolute inset-0 w-full h-full object-cover"
                       />
                     </div>
-                    <span class="absolute top-3 left-3 z-10 px-2 py-0.5 rounded bg-slate-950/85 text-white text-[10px] font-bold uppercase pointer-events-none">
+                    <span class="absolute top-3 left-3 z-10 px-2.5 py-1 bg-slate-950/90 text-slate-50 text-xs font-semibold uppercase pointer-events-none">
                       Antes
                     </span>
-                    <span class="absolute top-3 right-3 z-10 px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold uppercase pointer-events-none">
+                    <span class="absolute top-3 right-3 z-10 px-2.5 py-1 bg-brand-600 text-white text-xs font-semibold uppercase pointer-events-none">
                       Después
                     </span>
                     <div
-                      class="slider-divider absolute inset-y-0 w-0.5 bg-white pointer-events-none z-10"
+                      class="slider-divider absolute inset-y-0 w-0.5 bg-slate-50 pointer-events-none z-10"
                       style="left: 50%;"
                     >
-                      <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-slate-900 shadow border-2 border-brand-600 flex items-center justify-center text-xs font-black">
+                      <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 bg-slate-50 text-slate-950 shadow border-2 border-brand-600 flex items-center justify-center text-xs font-bold">
                         ↔
                       </div>
                     </div>
@@ -378,20 +376,20 @@ const uniqueCategories = Array.from(
                       class="ba-range absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20 m-0"
                     />
                   </div>
-                  <div class="bg-slate-900 px-3 py-2 grid grid-cols-3 gap-1.5">
-                    <button type="button" data-ba-set="96" class="py-1 rounded bg-slate-800 text-slate-200 text-[10px] font-bold cursor-pointer">
+                  <div class="bg-slate-900 border-t border-white/15 px-3 py-2.5 grid grid-cols-3 gap-2">
+                    <button type="button" data-ba-set="96" class="py-1.5 border border-white/25 text-slate-200 text-xs font-medium cursor-pointer">
                       Antes
                     </button>
-                    <button type="button" data-ba-set="50" class="py-1 rounded bg-brand-600 text-white text-[10px] font-bold cursor-pointer">
+                    <button type="button" data-ba-set="50" class="py-1.5 bg-brand-600 text-white text-xs font-semibold cursor-pointer">
                       50 / 50
                     </button>
-                    <button type="button" data-ba-set="4" class="py-1 rounded bg-emerald-600 text-white text-[10px] font-bold cursor-pointer">
+                    <button type="button" data-ba-set="4" class="py-1.5 border border-white/25 text-slate-200 text-xs font-medium cursor-pointer">
                       Después
                     </button>
                   </div>
                 </div>
               ) : (
-                <div class="relative aspect-[16/10] bg-slate-900 overflow-hidden">
+                <div class="relative aspect-[16/10] bg-slate-950 overflow-hidden">
                   <img
                     src={project.imageAfterUrl}
                     alt={project.title}
@@ -401,27 +399,27 @@ const uniqueCategories = Array.from(
                 </div>
               )}
 
-              <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+              <div class="p-6 flex-grow flex flex-col justify-between gap-5 bg-white">
                 <div>
-                  <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
-                    <span class="font-extrabold text-brand-600 uppercase text-[11px]">
+                  <div class="flex items-center justify-between text-xs text-slate-600 mb-2">
+                    <span class="font-semibold text-brand-600 uppercase tracking-wider">
                       {project.categoryLabel}
                     </span>
                     <span>{project.city} • {project.duration}</span>
                   </div>
-                  <h3 class="text-base font-black text-slate-900 mb-1.5">{project.title}</h3>
-                  <p class="text-xs text-slate-600 leading-relaxed">{project.description}</p>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-950 mb-2">{project.title}</h3>
+                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed">{project.description}</p>
                 </div>
 
-                <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap gap-1">
+                <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-wrap gap-1.5">
                     {project.servicesIncluded.map((tag) => (
-                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                      <span class="text-xs font-medium px-2.5 py-1 bg-slate-50 border border-slate-300 text-slate-900">
                         {tag}
                       </span>
                     ))}
                   </div>
-                  <a href="#presupuesto" class="text-xs font-bold text-brand-600 hover:underline">
+                  <a href="#presupuesto" class="text-sm font-semibold text-brand-600 hover:text-brand-700">
                     Solicitar similar →
                   </a>
                 </div>
@@ -436,7 +434,6 @@ const uniqueCategories = Array.from(
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-portfolio-root]').forEach((root) => {
-    // 1. Navegación del Visor Spotlight
     const tabs = root.querySelectorAll<HTMLButtonElement>('[data-spotlight-tab]');
     const panels = root.querySelectorAll<HTMLElement>('[data-spotlight-panel]');
     const counter = root.querySelector<HTMLElement>('[data-proj-counter]');
@@ -462,13 +459,13 @@ const uniqueCategories = Array.from(
         const active = i === activeIdx;
         tab.setAttribute('aria-selected', active ? 'true' : 'false');
         tab.className = active
-          ? 'spotlight-tab text-left p-2.5 sm:p-3 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 bg-slate-900 text-white border-slate-900 shadow-sm'
-          : 'spotlight-tab text-left p-2.5 sm:p-3 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+          ? 'spotlight-tab text-left p-4 border transition-colors cursor-pointer flex items-start gap-3 bg-slate-950 text-slate-50 border-slate-950 shadow-md'
+          : 'spotlight-tab text-left p-4 border transition-colors cursor-pointer flex items-start gap-3 bg-white text-slate-900 border-slate-300 hover:border-slate-950 shadow-sm';
         const badge = tab.querySelector('span');
         if (badge) {
           badge.className = active
-            ? 'text-[11px] font-black px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5 bg-brand-500 text-white'
-            : 'text-[11px] font-black px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5 bg-slate-200 text-slate-700';
+            ? 'text-xs font-bold px-2 py-0.5 flex-shrink-0 mt-0.5 tabular-nums bg-brand-600 text-white'
+            : 'text-xs font-bold px-2 py-0.5 flex-shrink-0 mt-0.5 tabular-nums bg-slate-100 text-slate-900 border border-slate-300';
         }
       });
 
@@ -485,7 +482,6 @@ const uniqueCategories = Array.from(
     prevBtn?.addEventListener('click', () => showProject(activeIdx - 1));
     nextBtn?.addEventListener('click', () => showProject(activeIdx + 1));
 
-    // 2. Comparadores Antes / Después (Rango + Botones dedicados debajo de la imagen)
     root.querySelectorAll<HTMLElement>('article').forEach((card) => {
       const range = card.querySelector<HTMLInputElement>('.ba-range');
       const beforeOverlay = card.querySelector<HTMLElement>('.before-overlay');
@@ -506,7 +502,6 @@ const uniqueCategories = Array.from(
       });
     });
 
-    // 3. Conectar "Cotizar un trabajo así" directamente con el formulario de presupuesto
     root.querySelectorAll<HTMLButtonElement>('[data-quote-project-category]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const category = btn.dataset.quoteProjectCategory || '';
@@ -527,7 +522,6 @@ const uniqueCategories = Array.from(
       });
     });
 
-    // 4. Filtro en página /trabajos
     const filterBtns = root.querySelectorAll<HTMLButtonElement>('.portfolio-filter-btn');
     const gridCards = root.querySelectorAll<HTMLElement>('.portfolio-card');
     filterBtns.forEach((btn) => {
@@ -536,8 +530,8 @@ const uniqueCategories = Array.from(
         filterBtns.forEach((b) => {
           b.className =
             b === btn
-              ? 'portfolio-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer'
-              : 'portfolio-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+              ? 'portfolio-filter-btn px-4 py-2 text-sm font-semibold bg-slate-950 text-slate-50 cursor-pointer'
+              : 'portfolio-filter-btn px-4 py-2 text-sm font-medium bg-white border border-slate-300 text-slate-900 hover:border-slate-950 cursor-pointer';
         });
         gridCards.forEach((card) => {
           const match = selected === 'all' || card.dataset.category === selected;

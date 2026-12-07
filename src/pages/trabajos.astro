@@ -11,18 +11,27 @@ const settings = await getSiteSettings();
   title={`Trabajos Realizados y Reformas Antes y Después | ${settings.branding.commercialName}`}
   description={`Galería real de reformas, instalaciones eléctricas, fontanería, pintura y climatización en ${settings.branding.serviceArea}.`}
 >
-  <div class="bg-slate-900 text-white py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav class="text-xs text-slate-400 mb-4 flex items-center gap-2">
-        <a href="/" class="hover:text-white">Inicio</a>
+  <div
+    class="relative text-slate-50 py-14 sm:py-20 overflow-hidden border-b border-slate-800"
+    style="background: var(--surface-hero, #141414);"
+  >
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="text-sm text-slate-400 mb-5 flex items-center gap-2">
+        <a href="/" class="hover:text-slate-50">Inicio</a>
         <span>/</span>
-        <span class="text-brand-400 font-semibold">Trabajos Realizados</span>
+        <span class="text-brand-400 font-medium">Trabajos realizados</span>
       </nav>
-      <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-4">
+      <div class="inline-flex items-center gap-3 mb-4">
+        <span class="w-8 h-[2px] bg-brand-500"></span>
+        <span class="text-xs font-medium uppercase tracking-[0.24em] text-slate-300">
+          Portafolio Real • Antes y Después
+        </span>
+      </div>
+      <h1 class="meleria-h1 text-slate-50 uppercase mb-4">
         GALERÍA DE PROYECTOS Y OBRAS EN BARCELONA
       </h1>
-      <p class="text-slate-300 max-w-2xl text-base leading-relaxed">
-        Muestra de intervenciones integrales y parciales para particulares, comunidades de vecinos y locales comerciales. Explora los comparadores interactivos de antes y después.
+      <p class="text-slate-300 max-w-2xl text-base sm:text-lg leading-relaxed">
+        Muestra de intervenciones integrales y parciales para particulares, comunidades de vecinos y locales comerciales.
       </p>
     </div>
   </div>

@@ -1,8 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
-  <rect width="960" height="600" fill="#3f3f46"/>
-  <rect x="250" y="85" width="460" height="430" rx="10" fill="#27272a" stroke="#a1a1aa" stroke-width="3"/>
-  <path d="M320 140 C360 240, 290 330, 370 460" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
-  <path d="M450 140 C410 260, 510 310, 460 460" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
-  <path d="M580 140 C630 240, 540 350, 610 460" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
-  <rect x="300" y="210" width="360" height="75" rx="4" fill="#3f3f46" stroke="#71717a" stroke-width="2" stroke-dasharray="8 6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none" font-family="Poppins, system-ui, sans-serif">
+  <rect width="960" height="600" fill="#2b2825"/>
+  <rect x="230" y="80" width="500" height="405" fill="#201e1c" stroke="#9e958a" stroke-width="2.5"/>
+  <path d="M310 135 C355 235, 285 320, 365 440" stroke="#c8bfb3" stroke-width="4" stroke-dasharray="8 6"/>
+  <path d="M475 135 C430 255, 525 305, 475 440" stroke="#9e958a" stroke-width="4" stroke-dasharray="8 6"/>
+  <path d="M635 135 C675 235, 585 340, 645 440" stroke="#c8bfb3" stroke-width="4" stroke-dasharray="8 6"/>
+  <rect x="285" y="215" width="390" height="80" fill="#2b2825" stroke="#756e65" stroke-width="2"/>
+  <text x="315" y="260" fill="#f6f3ee" font-size="14" font-weight="600" letter-spacing="1.4">CABLEADO OBSOLETO SIN REBT</text>
+  <rect x="230" y="505" width="500" height="42" fill="#181615" stroke="#5c564f" stroke-width="1"/>
+  <text x="250" y="531" fill="#c8bfb3" font-size="12" font-weight="600" letter-spacing="1.8">ESTADO PREVIO — CENTRALIZACIÓN ANTIGUA</text>
 </svg>

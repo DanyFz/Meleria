@@ -7,44 +7,50 @@ const settings = await getSiteSettings();
 const emergencyCases = [
   {
     id: 'fuga',
-    label: '💧 Fuga de agua',
+    num: '01',
+    label: 'Fuga de agua',
     service: 'Fontanería',
-    tip: 'Cierra la llave de paso general para evitar daños mayores mientras te atendemos.',
+    tip: 'Cierra la llave de paso general para contener el agua mientras coordinamos la visita.',
     waText: 'Hola Meleria, tengo una FUGA DE AGUA en Barcelona/alrededores y necesito asistencia prioritaria.',
   },
   {
     id: 'luz',
-    label: '⚡ Sin luz / Plomos',
+    num: '02',
+    label: 'Sin luz / Cuadro',
     service: 'Electricidad',
-    tip: 'Desconecta electrodomésticos de gran consumo antes de rearmar el diferencial.',
+    tip: 'Desconecta los aparatos de mayor consumo antes de volver a subir el diferencial.',
     waText: 'Hola Meleria, tengo una AVERÍA ELÉCTRICA (sin luz / saltan plomos) y necesito asistencia prioritaria.',
   },
   {
     id: 'atasco',
-    label: '🚿 Atasco / Bajante',
+    num: '03',
+    label: 'Atasco / Bajante',
     service: 'Fontanería',
-    tip: 'Evita verter químicos abrasivos en la tubería; intervenimos en desagües y bajantes.',
+    tip: 'Evita verter desatascadores químicos abrasivos; intervenimos directamente en sifones y bajantes.',
     waText: 'Hola Meleria, tengo un ATASCO o problema en bajante/desagüe y necesito asistencia.',
   },
   {
     id: 'humedad',
-    label: '🧱 Filtración / Techo',
+    num: '04',
+    label: 'Filtración / Techo',
     service: 'Fontanería',
-    tip: 'Localizamos el origen de la humedad o gotera y reparamos tanto tubería como techo.',
+    tip: 'Localizamos el origen de la filtración y reparamos tanto la conducción como el falso techo o pintura.',
     waText: 'Hola Meleria, tengo una FILTRACIÓN / HUMEDAD activa y necesito valoración prioritaria.',
   },
   {
     id: 'local',
-    label: '🏪 Avería en Local',
+    num: '05',
+    label: 'Avería en local',
     service: 'Mantenimiento y Reparaciones Generales',
-    tip: 'Prioridad para comercios y oficinas para no interrumpir tu apertura al público.',
+    tip: 'Atención prioritaria a comercios y despachos para no frenar la actividad.',
     waText: 'Hola Meleria, tenemos una AVERÍA EN LOCAL COMERCIAL / OFICINA y necesitamos atención prioritaria.',
   },
   {
     id: 'comunidad',
-    label: '🏢 Avería en Finca',
+    num: '06',
+    label: 'Avería en finca',
     service: 'Mantenimiento y Reparaciones Generales',
-    tip: 'Atención a presidentes y administradores de fincas con Seguro RC y facturación formal.',
+    tip: 'Intervención directa para comunidades y administradores con Seguro RC y factura.',
     waText: 'Hola Meleria, tenemos una INCIDENCIA EN COMUNIDAD DE PROPIETARIOS y necesitamos asistencia.',
   },
 ];
@@ -52,42 +58,41 @@ const emergencyCases = [
 const baseWaNumber = settings.contact.whatsappNumber;
 ---
 
-<section id="urgencias" class="py-6 sm:py-8 bg-red-50/70 border-b border-red-200 scroll-mt-16">
+<section id="urgencias" class="py-12 sm:py-16 bg-slate-100 border-b border-slate-300 scroll-mt-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div
-      class="bg-white rounded-2xl border border-red-200 p-4 sm:p-6 shadow-sm"
+      class="meleria-panel border-l-4 border-l-brand-500 p-6 sm:p-8"
       data-emergency-module
       data-wa-number={baseWaNumber}
     >
-      <!-- Cabecera + Condición Horaria Transparente + Acción Directa -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-4 border-b border-slate-100">
-        <div class="space-y-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emergency-600 text-white text-[10px] font-extrabold uppercase tracking-wider">
-              <Icon name="alert-triangle" class="w-3 h-3" />
+      <!-- Cabecera sobria y directa en Carbón + Naranja + Crema -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-slate-200">
+        <div>
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <span class="meleria-eyebrow">
               {settings.contact.operatingHours.is24HoursActive
                 ? 'Urgencias 24/7 Activo'
-                : 'Urgencias y Reparaciones'}
+                : 'Asistencia Prioritaria'}
             </span>
-            <span class="text-[11px] font-bold text-amber-900 bg-amber-100/90 px-2.5 py-0.5 rounded-full">
+            <span class="text-xs sm:text-sm font-medium text-slate-600">
               {settings.contact.operatingHours.is24HoursActive
-                ? 'Guardia permanente activa'
-                : `Horario: ${settings.contact.operatingHours.regular} • Sin guardia nocturna 24h`}
+                ? '— Guardia permanente activa'
+                : `— ${settings.contact.operatingHours.regular} (sin guardia nocturna 24h)`}
             </span>
           </div>
 
-          <h2 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
-            SELECCIONA TU INCIDENCIA PARA ATENCIÓN PRIORITARIA
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 uppercase tracking-tight">
+            AVERÍAS Y REPARACIONES URGENTES
           </h2>
         </div>
 
-        <div class="grid grid-cols-2 sm:flex items-center gap-2 flex-shrink-0">
+        <div class="grid grid-cols-1 sm:flex items-center gap-3 flex-shrink-0">
           <a
             href={`tel:${settings.contact.phone}`}
-            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition-colors"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-950 hover:bg-slate-800 text-slate-50 text-sm font-semibold tabular-nums transition-colors"
           >
-            <Icon name="phone" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
-            <span class="truncate">{settings.contact.phoneDisplay}</span>
+            <Icon name="phone" class="w-4 h-4 text-brand-400 flex-shrink-0" />
+            <span>{settings.contact.phoneDisplay}</span>
           </a>
 
           <a
@@ -95,16 +100,16 @@ const baseWaNumber = settings.contact.whatsappNumber;
             href={`https://wa.me/${baseWaNumber}?text=${encodeURIComponent(emergencyCases[0].waText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors"
           >
-            <Icon name="whatsapp" class="w-3.5 h-3.5 text-white flex-shrink-0" />
-            <span>WhatsApp Urgente</span>
+            <Icon name="whatsapp" class="w-4 h-4 text-white flex-shrink-0" />
+            <span>Escribir por WhatsApp</span>
           </a>
         </div>
       </div>
 
-      <!-- Rejilla de 6 Síntomas Visibles de un Vistazo (2x3 en celular, 6 cols en PC — Cero scroll lateral cortado) -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-3.5">
+      <!-- Selector de 6 incidencias sin emojis ni colores discordantes -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-6">
         {emergencyCases.map((item, idx) => (
           <button
             type="button"
@@ -114,21 +119,22 @@ const baseWaNumber = settings.contact.whatsappNumber;
             data-service={item.service}
             data-label={item.label}
             class:list={[
-              'symptom-pill px-3 py-2 rounded-xl text-left text-xs font-bold border transition-all cursor-pointer truncate',
+              'symptom-pill px-3.5 py-3 text-left text-sm font-semibold border transition-colors cursor-pointer flex flex-col gap-1',
               idx === 0
-                ? 'bg-red-600 text-white border-red-600 shadow-sm'
-                : 'bg-slate-50 hover:bg-red-50 text-slate-800 border-slate-200',
+                ? 'bg-slate-950 text-slate-50 border-slate-950 shadow-sm'
+                : 'bg-slate-50 hover:bg-white hover:border-slate-950 text-slate-900 border-slate-300',
             ]}
           >
-            {item.label}
+            <span class="text-xs font-medium text-brand-500 tabular-nums">{item.num}</span>
+            <span>{item.label}</span>
           </button>
         ))}
       </div>
 
-      <!-- Barra Contextual Dinámica del Síntoma Seleccionado -->
-      <div class="mt-3 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <p class="text-slate-700">
-          <strong class="font-extrabold text-slate-900">Recomendación rápida:</strong>{' '}
+      <!-- Indicación técnica en barra Carbón de alto contraste -->
+      <div class="mt-5 px-5 py-4 bg-slate-950 text-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+        <p class="text-slate-200">
+          <strong class="font-semibold text-white">Qué hacer mientras llegamos:</strong>{' '}
           <span data-emergency-tip>{emergencyCases[0].tip}</span>
         </p>
         <button
@@ -136,7 +142,7 @@ const baseWaNumber = settings.contact.whatsappNumber;
           data-emergency-to-form
           data-current-service={emergencyCases[0].service}
           data-current-label={emergencyCases[0].label}
-          class="text-xs font-extrabold text-emergency-700 hover:underline whitespace-nowrap self-start sm:self-auto cursor-pointer"
+          class="text-sm font-semibold text-brand-400 hover:text-brand-300 underline underline-offset-4 whitespace-nowrap self-start sm:self-auto cursor-pointer"
         >
           Adjuntar foto de la avería →
         </button>
@@ -159,8 +165,8 @@ const baseWaNumber = settings.contact.whatsappNumber;
         pills.forEach((p) => {
           p.className =
             p === btn
-              ? 'symptom-pill px-3 py-2 rounded-xl text-left text-xs font-bold border transition-all cursor-pointer truncate bg-red-600 text-white border-red-600 shadow-sm'
-              : 'symptom-pill px-3 py-2 rounded-xl text-left text-xs font-bold border transition-all cursor-pointer truncate bg-slate-50 hover:bg-red-50 text-slate-800 border-slate-200';
+              ? 'symptom-pill px-3.5 py-3 text-left text-sm font-semibold border transition-colors cursor-pointer flex flex-col gap-1 bg-slate-950 text-slate-50 border-slate-950 shadow-sm'
+              : 'symptom-pill px-3.5 py-3 text-left text-sm font-semibold border transition-colors cursor-pointer flex flex-col gap-1 bg-slate-50 hover:bg-white hover:border-slate-950 text-slate-900 border-slate-300';
         });
 
         const tip = btn.dataset.tip || '';
@@ -184,7 +190,7 @@ const baseWaNumber = settings.contact.whatsappNumber;
       const desc = document.getElementById('projectDescription') as HTMLTextAreaElement | null;
       if (select && serv) select.value = serv;
       if (desc && !desc.value) {
-        desc.value = `Avería prioritaria (${label.replace(/^[^\wÁÉÍÓÚáéíóú]+/, '')}): `;
+        desc.value = `Avería prioritaria (${label}): `;
       }
       document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => desc?.focus(), 450);

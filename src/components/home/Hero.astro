@@ -9,7 +9,6 @@ import Icon from '@/components/common/Icon.astro';
 
 const settings = await getSiteSettings();
 
-// Combinar el diccionario semántico amplio con todos los servicios y subservicios del catálogo
 const catalogEntries = SERVICES_CATALOG.map((s) => ({
   id: `cat-${s.slug}`,
   title: s.title,
@@ -24,133 +23,164 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
 ---
 
 <section
-  class="relative text-white overflow-hidden pt-8 pb-10 sm:py-16 lg:py-22"
-  style="background: var(--surface-hero, #0f172a);"
+  class="relative text-slate-50 overflow-hidden py-12 sm:py-16 lg:py-24 border-b border-slate-800"
+  style="background: var(--surface-hero, #141414);"
 >
-  <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:18px_18px] pointer-events-none"></div>
-  <div class="absolute -top-24 -right-24 w-80 h-80 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- Trazo arquitectónico sutil del isotipo de marca -->
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    aria-hidden="true"
+    class="hidden lg:block absolute -bottom-16 left-[42%] w-[420px] h-[420px] text-white/[0.03] pointer-events-none select-none"
+  >
+    <path
+      d="M50 13 L13 40 V86 H26 V44 L50 66 L74 44 V86 H87 V40 Z M76.5 32 V19"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-miterlimit="10"
+    />
+  </svg>
 
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-      <!-- Columna Principal Compacta -->
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/15 border border-brand-400/30 text-brand-300 text-[11px] font-bold mb-4">
-          <Icon name="check-circle" class="w-3.5 h-3.5 text-brand-400" />
-          <span>«{settings.branding.slogan.toUpperCase()}»</span>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Columna Principal Editorial -->
+      <div class="lg:col-span-7 pt-1">
+        <div class="inline-flex items-center gap-3.5 mb-6">
+          <span class="w-8 h-[2px] bg-brand-500"></span>
+          <span class="text-xs sm:text-sm font-medium uppercase tracking-[0.26em] text-slate-300">
+            Home Services • {settings.branding.serviceArea}
+          </span>
+          <span class="w-8 h-[2px] bg-brand-500 hidden sm:inline-block"></span>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.12] mb-3 sm:mb-4">
-          REFORMAS, AVERÍAS Y MANTENIMIENTO EN <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-sky-200">BARCELONA</span>
+        <h1 class="meleria-h1 text-slate-50 uppercase mb-5">
+          REFORMAS, INSTALACIONES Y MANTENIMIENTO EN <span class="text-brand-500">BARCELONA.</span>
         </h1>
 
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 max-w-2xl">
-          Hogar, comunidades y locales comerciales. <strong class="text-white">Un único equipo multioficio</strong> para resolver desde una avería urgente hasta una reforma integral.
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl font-normal">
+          Viviendas particulares, comunidades de propietarios y locales comerciales. Coordinamos todos los oficios en <strong class="text-slate-50 font-semibold">un solo equipo técnico</strong>, con presupuesto detallado por escrito y garantía legal.
         </p>
 
-        <!-- Doble CTA compacto lado a lado incluso en móvil -->
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3.5 mb-6">
+        <!-- Doble acción limpia sin colores chillones -->
+        <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-3 sm:gap-4 mb-10">
           <a
-            href="#urgencias"
-            class="flex items-center justify-center gap-2 px-3.5 sm:px-6 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-emergency-600 hover:bg-emergency-500 shadow-lg shadow-red-950/40 transition-all border border-red-400/30 text-center"
+            href="#presupuesto"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm sm:text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 transition-colors"
           >
-            <Icon name="alert-triangle" class="w-4 h-4 text-red-100 flex-shrink-0" />
-            <span>Tengo una Avería</span>
+            <span>Solicitar presupuesto</span>
+            <Icon name="chevron-right" class="w-4 h-4 text-white flex-shrink-0" />
           </a>
 
           <a
-            href="#presupuesto"
-            class="flex items-center justify-center gap-1.5 px-3.5 sm:px-6 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-950 bg-white hover:bg-slate-100 shadow-lg transition-all text-center"
+            href="#urgencias"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm sm:text-base font-semibold text-slate-50 border border-slate-50/35 hover:border-brand-500 hover:text-brand-400 transition-colors"
           >
-            <span>Pedir Presupuesto</span>
-            <Icon name="chevron-right" class="w-4 h-4 text-slate-700 flex-shrink-0" />
+            <span>Asistencia por avería</span>
           </a>
         </div>
 
-        <!-- Cinta horizontal deslizable de confianza -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 text-[11px] text-slate-200">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 whitespace-nowrap">
-            <Icon name="shield-check" class="w-3.5 h-3.5 text-emerald-400" />
-            Seguro RC Activo
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 whitespace-nowrap">
-            <Icon name="check-circle" class="w-3.5 h-3.5 text-brand-400" />
-            Garantía Legal
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 whitespace-nowrap">
-            <Icon name="building" class="w-3.5 h-3.5 text-sky-300" />
-            Hogar y Empresas
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 whitespace-nowrap">
-            <Icon name="map-pin" class="w-3.5 h-3.5 text-amber-400" />
-            {settings.branding.serviceArea}
-          </span>
+        <!-- Ficha técnica resumida con líneas arquitectónicas limpias -->
+        <div class="pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+          <div>
+            <span class="block text-sm font-bold text-slate-50">Seguro RC activo</span>
+            <span class="block text-xs text-slate-400 mt-0.5">Cobertura profesional</span>
+          </div>
+          <div class="sm:border-l sm:border-white/15 sm:pl-5">
+            <span class="block text-sm font-bold text-slate-50">Garantía legal</span>
+            <span class="block text-xs text-slate-400 mt-0.5">Facturación formal</span>
+          </div>
+          <div class="sm:border-l sm:border-white/15 sm:pl-5">
+            <span class="block text-sm font-bold text-slate-50">7 oficios propios</span>
+            <span class="block text-xs text-slate-400 mt-0.5">Un único interlocutor</span>
+          </div>
+          <div class="sm:border-l sm:border-white/15 sm:pl-5">
+            <span class="block text-sm font-bold text-slate-50">Barcelona</span>
+            <span class="block text-xs text-slate-400 mt-0.5">Y Área Metropolitana</span>
+          </div>
         </div>
       </div>
 
-      <!-- Tarjeta Interactiva Derecha: Acceso Rápido Inteligente con Tolerancia a Errores -->
+      <!-- Panel Derecho de Alto Contraste sobre el Hero Carbón -->
       <div class="lg:col-span-5">
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 shadow-2xl">
-          <label
-            for="quick-service-search"
-            class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-brand-300 mb-2"
-          >
-            <span>⚡ Acceso Rápido: ¿Qué necesitas solucionar?</span>
-          </label>
-
-          <!-- Buscador Inteligente con Autocompletado y Corrección Ortográfica -->
-          <div class="relative mb-3.5" id="quick-search-wrapper">
-            <input
-              id="quick-service-search"
-              type="text"
-              inputmode="search"
-              placeholder="Escribe ej: agua, sin luz, baño, gotelé, aire, humedad..."
-              autocomplete="off"
-              class="w-full pl-4 pr-9 py-3 rounded-xl bg-slate-950/85 border border-white/25 text-white placeholder-slate-400 text-xs sm:text-sm focus:ring-2 focus:ring-brand-400 focus:border-brand-400 outline-none"
-            />
-            <button
-              type="button"
-              id="quick-search-clear"
-              aria-label="Limpiar búsqueda"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold items-center justify-center cursor-pointer"
+        <div class="bg-white text-slate-900 border border-slate-300 border-t-4 border-t-brand-500 shadow-2xl">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 sm:px-7 py-4 flex items-center justify-between gap-3">
+            <label
+              for="quick-service-search"
+              class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-700"
             >
-              ✕
-            </button>
-
-            <!-- Panel Desplegable de Resultados / Sugerencias -->
-            <div
-              id="quick-search-results"
-              class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 max-h-72 overflow-y-auto z-30"
-            ></div>
+              Diagnóstico y acceso rápido
+            </label>
+            <img
+              src="/brand/icon-orange.webp"
+              alt="Isotipo Meleria"
+              width="24"
+              height="24"
+              class="w-6 h-6 object-contain"
+            />
           </div>
 
-          <!-- Sugerencias frecuentes de 1 toque -->
-          <p class="text-[11px] text-slate-300 mb-2 font-medium">
-            Búsquedas rápidas o elige especialidad:
-          </p>
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            {POPULAR_QUICK_SUGGESTIONS.slice(0, 4).map((sug) => (
-              <button
-                type="button"
-                data-quick-suggest={sug.query}
-                class="px-2.5 py-1 rounded-lg bg-slate-950/55 hover:bg-slate-950 text-slate-200 hover:text-white text-[11px] font-semibold border border-white/10 transition-colors cursor-pointer"
-              >
-                {sug.label}
-              </button>
-            ))}
-          </div>
+          <div class="p-6 sm:p-7">
+            <p class="text-lg sm:text-xl font-bold text-slate-950 mb-4">
+              ¿Qué trabajo o avería necesitas resolver?
+            </p>
 
-          <!-- Chips Táctiles de las 7 Especialidades -->
-          <div class="flex lg:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-white/10">
-            {SERVICES_CATALOG.map((serv) => (
+            <!-- Buscador con borde estructural firme -->
+            <div class="relative mb-5" id="quick-search-wrapper">
+              <input
+                id="quick-service-search"
+                type="text"
+                inputmode="search"
+                placeholder="Ej: fuga de agua, reformar baño, cuadro eléctrico..."
+                autocomplete="off"
+                class="w-full pl-4 pr-10 py-3.5 bg-slate-50 focus:bg-white border border-slate-400 text-slate-950 placeholder-slate-500 text-sm sm:text-base focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
+              />
               <button
                 type="button"
-                data-jump-service={serv.slug}
-                class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-brand-600 active:scale-95 text-white text-[11px] font-bold border border-white/15 transition-all whitespace-nowrap cursor-pointer"
+                id="quick-search-clear"
+                aria-label="Limpiar búsqueda"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-bold items-center justify-center cursor-pointer"
               >
-                <Icon name={serv.iconName} class="w-3.5 h-3.5 text-brand-300" />
-                <span>{serv.title.split(' ')[0]}</span>
+                ✕
               </button>
-            ))}
+
+              <div
+                id="quick-search-results"
+                class="hidden absolute left-0 right-0 top-full mt-1 bg-white text-slate-900 shadow-2xl border border-slate-400 max-h-80 overflow-y-auto z-30"
+              ></div>
+            </div>
+
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2.5">
+              Consultas habituales
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              {POPULAR_QUICK_SUGGESTIONS.slice(0, 4).map((sug) => (
+                <button
+                  type="button"
+                  data-quick-suggest={sug.query}
+                  class="px-3 py-2 bg-slate-50 hover:bg-slate-950 text-slate-900 hover:text-slate-50 text-xs sm:text-sm font-medium border border-slate-300 hover:border-slate-950 transition-colors cursor-pointer"
+                >
+                  {sug.label}
+                </button>
+              ))}
+            </div>
+
+            <!-- Especialidades directas -->
+            <div class="pt-4 border-t border-slate-200">
+              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 mb-2.5">
+                Ir a especialidad
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                {SERVICES_CATALOG.map((serv) => (
+                  <button
+                    type="button"
+                    data-jump-service={serv.slug}
+                    class="px-3 py-1.5 bg-slate-100 hover:bg-brand-600 border border-slate-300 hover:border-brand-600 text-slate-900 hover:text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                  >
+                    {serv.title.split(' y ')[0]}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -163,7 +193,6 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
     const clearBtn = document.getElementById('quick-search-clear');
     const resultsBox = document.getElementById('quick-search-results');
 
-    // 1. Normalización sin tildes ni caracteres especiales (ñ -> n)
     function normBase(str) {
       return String(str || '')
         .toLowerCase()
@@ -174,22 +203,20 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
         .trim();
     }
 
-    // 2. Clave fonética española tolerante a errores comunes (b/v, c/s/z, ll/y, h muda, qu/k, letras dobles)
     function phoneticEs(word) {
       return normBase(word)
-        .replace(/\bh/g, '') // h muda inicial (umedad -> humedad, aberia)
-        .replace(/h/g, '') // h intercalada
-        .replace(/v/g, 'b') // v <-> b (aberia, lababo, bater)
+        .replace(/\bh/g, '')
+        .replace(/h/g, '')
+        .replace(/v/g, 'b')
         .replace(/qu/g, 'k')
-        .replace(/c([ei])/g, 's$1') // ce, ci -> se, si
-        .replace(/c/g, 'k') // ca, co, cu -> ka, ko, ku
-        .replace(/z/g, 's') // z -> s (lus, asulejo, climatisasion)
-        .replace(/ll/g, 'y') // ll -> y (yabe -> llave)
-        .replace(/g([ei])/g, 'j$1') // ge, gi -> je, ji
-        .replace(/([a-z])\1+/g, '$1'); // colapsar letras repetidas
+        .replace(/c([ei])/g, 's$1')
+        .replace(/c/g, 'k')
+        .replace(/z/g, 's')
+        .replace(/ll/g, 'y')
+        .replace(/g([ei])/g, 'j$1')
+        .replace(/([a-z])\1+/g, '$1');
     }
 
-    // 3. Distancia Damerau-Levenshtein (soporta letras cambiadas de orden: "auga" -> "agua", "refroma" -> "reforma")
     function editDistance(a, b) {
       if (a === b) return 0;
       const la = a.length;
@@ -223,7 +250,6 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
       return dp[la][lb];
     }
 
-    // Pre-indexar todo el corpus al cargar para respuesta en <2ms
     const indexedCorpus = searchCorpus.map((entry) => {
       const rawPhrases = [entry.title, entry.subtitle, ...(entry.keywords || [])];
       const normPhrases = rawPhrases.map(normBase).filter(Boolean);
@@ -257,14 +283,12 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
 
       let totalScore = 0;
 
-      // Coincidencia de frase completa
       if (entry.normTitle.includes(qNorm)) totalScore += 120;
       for (const phrase of entry.normPhrases) {
         if (phrase === qNorm) totalScore += 140;
         else if (phrase.includes(qNorm)) totalScore += 85;
       }
 
-      // Coincidencia palabra por palabra (exacta, prefijo, fonética y difusa por typos)
       for (const qw of qWords) {
         if (qw.length < 2) continue;
         const qPhon = phoneticEs(qw);
@@ -283,7 +307,7 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
         if (bestWordScore < 80 && qPhon.length >= 3) {
           for (const ph of entry.phonetics) {
             if (ph === qPhon) {
-              bestWordScore = Math.max(bestWordScore, 78); // Error ortográfico fonético exacto (ej: aberia, umedad, bano)
+              bestWordScore = Math.max(bestWordScore, 78);
               break;
             }
             if (ph.startsWith(qPhon) && qPhon.length >= 4) {
@@ -292,7 +316,6 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
           }
         }
 
-        // Tolerancia difusa a teclas cruzadas o comidas (ej: "auga", "refroma", "pintrura")
         if (bestWordScore < 60 && qw.length >= 4) {
           const maxDist = qw.length >= 7 ? 2 : 1;
           for (const tok of entry.tokens) {
@@ -337,14 +360,14 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
     function renderDefaultSuggestions() {
       if (!resultsBox) return;
       resultsBox.innerHTML = `
-        <div class="p-3">
-          <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-1 mb-2">
-            Consultas más habituales (toca una):
+        <div class="p-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 mb-2.5">
+            Selecciona una consulta rápida
           </p>
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="grid grid-cols-2 gap-2">
             ${POPULAR_QUICK_SUGGESTIONS.map(
               (s) => `
-              <button type="button" data-fill-query="${s.query}" class="text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200/80 text-xs font-bold text-slate-800 cursor-pointer transition-colors">
+              <button type="button" data-fill-query="${s.query}" class="text-left px-3 py-2.5 bg-slate-50 hover:bg-brand-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-900 cursor-pointer transition-colors">
                 ${s.label}
               </button>
             `
@@ -376,7 +399,6 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
         return;
       }
 
-      // Deduplicar por título priorizando las entradas más relevantes
       const seenIds = new Set();
       const scored = indexedCorpus
         .map((item) => ({ item, score: scoreEntry(item, q) }))
@@ -392,16 +414,16 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
 
       if (scored.length === 0) {
         resultsBox.innerHTML = `
-          <div class="p-4 text-center space-y-2.5">
-            <p class="text-xs text-slate-600">
-              No encontramos una ficha exacta para <strong>"${q.replace(/[<>&"]/g, '')}"</strong>, ¡pero nuestro equipo multioficio sí puede ayudarte!
+          <div class="p-5 space-y-3">
+            <p class="text-sm text-slate-700">
+              No hay una ficha exacta para <strong>"${q.replace(/[<>&"]/g, '')}"</strong>, pero podemos valorarlo directamente contigo.
             </p>
-            <div class="flex gap-2 justify-center">
-              <button type="button" id="fallback-budget-btn" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold cursor-pointer">
-                Pedir Presupuesto de esto →
+            <div class="flex gap-2.5">
+              <button type="button" id="fallback-budget-btn" class="px-4 py-2.5 bg-brand-600 text-white text-sm font-semibold cursor-pointer">
+                Pedir presupuesto →
               </button>
-              <a href="#urgencias" class="px-3.5 py-2 rounded-xl bg-red-50 text-emergency-700 border border-red-200 text-xs font-bold">
-                Es una Avería
+              <a href="#urgencias" class="px-4 py-2.5 bg-slate-900 text-slate-50 text-sm font-semibold">
+                Es una avería
               </a>
             </div>
           </div>
@@ -415,33 +437,33 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
       }
 
       resultsBox.innerHTML = `
-        <div class="divide-y divide-slate-100">
+        <div class="divide-y divide-slate-200">
           ${scored
             .map(
               ({ item }) => `
-            <div class="p-3 hover:bg-slate-50 transition-colors flex items-center justify-between gap-2.5">
+            <div class="p-3.5 hover:bg-slate-50 transition-colors flex items-center justify-between gap-3">
               <button type="button" data-result-slug="${item.serviceSlug}" class="flex-1 text-left cursor-pointer">
-                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                <div class="flex flex-wrap items-center gap-2 mb-0.5">
                   ${
                     item.isEmergency
-                      ? '<span class="px-1.5 py-0.5 rounded bg-red-100 text-emergency-700 text-[9px] font-extrabold uppercase">🚨 Avería / Urgente</span>'
-                      : '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[9px] font-extrabold uppercase">🔧 Servicio</span>'
+                      ? '<span class="px-2 py-0.5 bg-slate-900 text-slate-50 text-[11px] font-semibold uppercase tracking-wider">Avería</span>'
+                      : '<span class="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold uppercase tracking-wider">Servicio</span>'
                   }
-                  <span class="text-xs font-extrabold text-slate-900">${item.title}</span>
+                  <span class="text-sm font-bold text-slate-900">${item.title}</span>
                 </div>
-                <span class="block text-[11px] text-slate-500">${item.subtitle}</span>
+                <span class="block text-xs text-slate-600">${item.subtitle}</span>
               </button>
 
-              <div class="flex items-center gap-1.5 flex-shrink-0">
+              <div class="flex items-center gap-2 flex-shrink-0">
                 ${
                   item.isEmergency
-                    ? `<a href="#urgencias" data-close-results class="px-2.5 py-1.5 rounded-lg bg-emergency-600 hover:bg-emergency-700 text-white text-[11px] font-bold">Urgencia</a>`
+                    ? `<a href="#urgencias" data-close-results class="px-3 py-2 border border-slate-300 hover:border-slate-900 text-slate-900 text-xs font-semibold">Avería</a>`
                     : ''
                 }
                 <button
                   type="button"
                   data-quick-budget="${item.serviceTitle}"
-                  class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-brand-600 text-white text-[11px] font-bold cursor-pointer transition-colors"
+                  class="px-3 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer transition-colors"
                 >
                   Cotizar →
                 </button>

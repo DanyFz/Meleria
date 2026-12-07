@@ -6,24 +6,27 @@ const settings = await getSiteSettings();
 ---
 
 <Layout title={`Política de Privacidad | ${settings.branding.commercialName}`}>
-  <div class="py-16 bg-slate-50">
+  <div class="py-16 bg-slate-100">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 shadow-sm space-y-6 text-sm text-slate-700 leading-relaxed">
-        <h1 class="text-3xl font-black text-slate-900 tracking-tight pb-4 border-b border-slate-100">
-          Política de Privacidad y Protección de Datos (RGPD)
-        </h1>
+      <div class="meleria-panel border-t-4 border-t-brand-500 p-8 sm:p-12 space-y-6 text-base text-slate-700 leading-relaxed">
+        <div>
+          <span class="meleria-eyebrow mb-2">Protección de Datos</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight pb-4 border-b border-slate-200">
+            Política de Privacidad (RGPD)
+          </h1>
+        </div>
 
         <section class="space-y-3">
-          <h2 class="text-lg font-bold text-slate-900">1. Responsable del Tratamiento</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-950">1. Responsable del Tratamiento</h2>
           <p>
             El responsable del tratamiento de los datos recabados a través de este sitio web es <strong>{settings.branding.legalName}</strong> ({settings.branding.legalEntity}), con NIF/CIF {settings.branding.taxId} y correo electrónico de contacto: <em>{settings.contact.email}</em>.
           </p>
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-lg font-bold text-slate-900">2. Finalidad del Tratamiento</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-950">2. Finalidad del Tratamiento</h2>
           <p>Los datos personales y fotografías facilitados a través del formulario de presupuesto o canales de mensajería (WhatsApp, teléfono) serán tratados con las siguientes finalidades:</p>
-          <ul class="list-disc pl-5 space-y-1.5 text-xs">
+          <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
             <li>Elaborar y remitir el presupuesto solicitado por el usuario.</li>
             <li>Gestionar la atención prioritaria de averías e incidencias urgentes.</li>
             <li>Coordinar las visitas técnicas y el desarrollo de las obras o reparaciones acordadas.</li>
@@ -32,14 +35,14 @@ const settings = await getSiteSettings();
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-lg font-bold text-slate-900">3. Almacenamiento Seguro de Archivos Adjuntos</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-950">3. Transmisión Segura y No Persistencia en Base de Datos Web</h2>
           <p>
-            Las fotografías de espacios o averías remitidas mediante el formulario web se validan contra código malicioso, se limpian de metadatos sensibles de geolocalización (EXIF) y se custodian en un repositorio privado fuera del acceso público, accesible únicamente por el personal autorizado de {settings.branding.commercialName}.
+            Los datos del formulario y las fotografías o planos adjuntos se validan en memoria contra archivos no permitidos, se limpian automáticamente de metadatos sensibles de geolocalización (EXIF) y se remiten directamente de forma cifrada al correo electrónico profesional de {settings.branding.commercialName}, sin almacenarse en bases de datos públicas del servidor web.
           </p>
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-lg font-bold text-slate-900">4. Derechos del Usuario (ARCO-POL)</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-950">4. Derechos del Usuario (ARCO-POL)</h2>
           <p>
             Cualquier usuario puede ejercer sus derechos de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición dirigiéndose por escrito al correo electrónico <em>{settings.contact.email}</em> acreditando su identidad.
           </p>

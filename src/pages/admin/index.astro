@@ -1,6 +1,6 @@
 ---
 import '@/styles/design-tokens.css';
-import { getLeads, getProjects, getSiteSettings } from '@/lib/store';
+import { getProjects, getSiteSettings } from '@/lib/store';
 import { SERVICES_CATALOG } from '@/data/servicesData';
 
 const session = Astro.locals.adminSession;
@@ -10,9 +10,10 @@ if (!session) {
 
 const settings = await getSiteSettings();
 const projects = await getProjects(false);
-const leads = await getLeads();
-
-const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
+const recipientEmail =
+  import.meta.env.SMTP_RECIPIENT_EMAIL ||
+  process.env.SMTP_RECIPIENT_EMAIL ||
+  'felipezapata5130@gmail.com';
 ---
 
 <!doctype html>
@@ -21,22 +22,30 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Panel de Administración | {settings.branding.commercialName}</title>
   </head>
   <body
-    class="min-h-screen bg-slate-100 text-slate-900 font-sans"
+    class="min-h-screen bg-slate-50 text-slate-900 font-sans"
     data-csrf={session.csrf}
   >
     <!-- Barra Superior Admin -->
-    <header class="bg-slate-900 text-white sticky top-0 z-40 border-b border-slate-800">
+    <header class="bg-slate-950 text-white sticky top-0 z-40 border-b-2 border-brand-500">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <span class="px-2.5 py-1 rounded bg-sky-600 text-[11px] font-black uppercase tracking-wider">
+          <picture>
+            <source srcset="/brand/logo-horizontal-dark.webp" type="image/webp" />
+            <img
+              src="/brand/logo-horizontal-dark.png"
+              alt={`${settings.branding.commercialName} — Home Services`}
+              width="160"
+              height="40"
+              class="h-8 sm:h-9 w-auto object-contain"
+            />
+          </picture>
+          <span class="px-2.5 py-1 rounded bg-brand-600 text-[10px] font-black uppercase tracking-wider">
             CMS Admin
           </span>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight">
-            {settings.branding.commercialName}
-          </h1>
         </div>
 
         <div class="flex items-center gap-3">
@@ -61,20 +70,16 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <!-- Tarjetas Resumen -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <span class="text-xs text-slate-500 font-semibold">Solicitudes Nuevas</span>
-          <div class="text-2xl font-black text-sky-600 mt-1">{newLeadsCount}</div>
-        </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <span class="text-xs text-slate-500 font-semibold">Total Presupuestos</span>
-          <div class="text-2xl font-black text-slate-900 mt-1">{leads.length}</div>
-        </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm">
           <span class="text-xs text-slate-500 font-semibold">Proyectos en Galería</span>
-          <div class="text-2xl font-black text-emerald-600 mt-1">{projects.length}</div>
+          <div class="text-2xl font-black text-slate-950 mt-1">{projects.length}</div>
         </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm">
+          <span class="text-xs text-slate-500 font-semibold">Correo de Recepción de Presupuestos</span>
+          <div class="text-sm font-bold text-brand-600 mt-2 truncate">{recipientEmail}</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm">
           <span class="text-xs text-slate-500 font-semibold">Forma Jurídica Activa</span>
           <div class="text-sm font-bold text-slate-900 mt-2">{settings.branding.legalEntity}</div>
         </div>
@@ -87,28 +92,21 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
           data-tab="tab-projects"
           class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer"
         >
-          📸 Subir Fotos y Galería ({projects.length})
-        </button>
-        <button
-          type="button"
-          data-tab="tab-leads"
-          class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer"
-        >
-          📋 Solicitudes de Presupuesto ({leads.length})
+          Subir Fotos y Galería ({projects.length})
         </button>
         <button
           type="button"
           data-tab="tab-settings"
           class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer"
         >
-          ⚙️ Datos del Negocio, 24h y S.L.
+          Datos del Negocio, 24h y S.L.
         </button>
         <button
           type="button"
           data-tab="tab-design"
           class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer"
         >
-          🎨 Estudio de Diseño y Temas
+          Estudio de Diseño y Temas
         </button>
       </div>
 
@@ -237,14 +235,14 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
             </div>
 
             <label class="flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <input type="checkbox" name="featured" checked class="rounded text-sky-600" />
+              <input type="checkbox" name="featured" checked class="rounded text-brand-600" />
               Destacar en la Página de Inicio
             </label>
 
             <button
               id="upload-project-btn"
               type="submit"
-              class="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition-colors cursor-pointer"
+              class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition-colors cursor-pointer"
             >
               Subir Foto y Publicar Proyecto
             </button>
@@ -271,7 +269,7 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
                       {proj.categoryLabel}
                     </span>
                     {proj.imageBeforeUrl && (
-                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-100 text-sky-800">
+                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200">
                         Antes / Después
                       </span>
                     )}
@@ -305,96 +303,6 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
             </div>
           ))}
         </div>
-      </section>
-
-      <!-- TAB 2: SOLICITUDES DE PRESUPUESTO RECIBIDAS -->
-      <section id="tab-leads" class="admin-tab-panel hidden space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-black text-slate-900">
-            Bandeja de Solicitudes de Presupuesto y Averías
-          </h2>
-        </div>
-
-        {leads.length === 0 ? (
-          <div class="bg-white p-12 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">
-            Aún no se han recibido solicitudes desde el formulario web. Cuando un cliente envíe una consulta o adjunte fotos de su avería, aparecerán aquí automáticamente.
-          </div>
-        ) : (
-          <div class="space-y-4">
-            {leads.map((lead) => (
-              <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
-                  <div>
-                    <div class="flex items-center gap-2 mb-1">
-                      <span class="text-xs font-black px-2.5 py-0.5 rounded bg-slate-900 text-white">
-                        {lead.referenceCode}
-                      </span>
-                      <span class="text-xs font-semibold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">
-                        {lead.serviceCategory}
-                      </span>
-                      <span class="text-xs text-slate-500">
-                        {new Date(lead.createdAt).toLocaleString('es-ES')}
-                      </span>
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900">
-                      {lead.fullName} — <span class="text-slate-600 font-medium">{lead.locationCity}</span>
-                    </h3>
-                    <p class="text-xs text-slate-500">
-                      Tel: <strong>{lead.phoneNumber}</strong>
-                      {lead.email ? ` • Email: ${lead.email}` : ''} • Perfil: {lead.clientType}
-                    </p>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-2">
-                    <select
-                      data-lead-status={lead.id}
-                      class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white"
-                    >
-                      <option value="nuevo" selected={lead.status === 'nuevo'}>🔵 Nuevo</option>
-                      <option value="contactado" selected={lead.status === 'contactado'}>🟡 Contactado</option>
-                      <option value="presupuestado" selected={lead.status === 'presupuestado'}>🟣 Presupuestado</option>
-                      <option value="cerrado" selected={lead.status === 'cerrado'}>🟢 Cerrado</option>
-                    </select>
-
-                    <a
-                      href={`https://wa.me/${lead.phoneNumber.replace(/[^0-9]/g, '').replace(/^(?=[6789]\d{8}$)/, '34')}?text=${encodeURIComponent(
-                        `Hola ${lead.fullName}, te escribimos de ${settings.branding.commercialName} en relación a tu solicitud ${lead.referenceCode} (${lead.serviceCategory}).`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
-                    >
-                      Responder WhatsApp
-                    </a>
-                  </div>
-                </div>
-
-                <p class="text-sm text-slate-700 whitespace-pre-line bg-slate-50 p-4 rounded-xl border border-slate-100">
-                  {lead.projectDescription}
-                </p>
-
-                {lead.attachments.length > 0 && (
-                  <div>
-                    <span class="block text-xs font-bold text-slate-600 mb-2">
-                      Archivos privados adjuntados por el cliente ({lead.attachments.length}):
-                    </span>
-                    <div class="flex flex-wrap gap-3">
-                      {lead.attachments.map((att) => (
-                        <a
-                          href={`/api/admin/lead-file/${att.savedFileName}`}
-                          target="_blank"
-                          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800"
-                        >
-                          📎 {att.originalName} ({Math.round(att.sizeBytes / 1024)} KB)
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
       </section>
 
       <!-- TAB 3: CONFIGURACIÓN DEL NEGOCIO, TRANSICIÓN A S.L. Y URGENCIAS 24H -->
@@ -573,9 +481,9 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
             {[
               {
                 id: 'corporate-slate',
-                name: 'Corporate Slate & Sky (Actual)',
-                desc: 'Azul técnico corporativo, pizarra oscura y acentos limpios. Transmite máxima seriedad e ingeniería.',
-                swatches: ['#0f172a', '#0284c7', '#10b981'],
+                name: 'Identidad Oficial Meleria (Naranja, Carbón y Crema)',
+                desc: 'Paleta oficial del logotipo: naranja #e86400, negro carbón #141414 y crema arquitectónico #f6f3ee.',
+                swatches: ['#141414', '#e86400', '#f6f3ee'],
               },
               {
                 id: 'mediterranean-navy',
@@ -585,9 +493,9 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
               },
               {
                 id: 'warm-architect',
-                name: 'Warm Architect & Terracotta',
-                desc: 'Tonos piedra arquitectónicos, grafito cálido y terracota moderna enfocados en interiorismo y hogar.',
-                swatches: ['#1c1917', '#c2410c', '#0d9488'],
+                name: 'Terracotta & Warm Stone',
+                desc: 'Variación cálida en tonos piedra arquitectónicos, grafito y terracota intensa.',
+                swatches: ['#181513', '#c2410c', '#f6f3ee'],
               },
               {
                 id: 'industrial-amber',
@@ -596,7 +504,7 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
                 swatches: ['#064e3b', '#059669', '#f59e0b'],
               },
             ].map((preset) => (
-              <label class="relative flex flex-col justify-between p-5 rounded-2xl border-2 border-slate-200 hover:border-sky-500 cursor-pointer transition-all">
+              <label class="relative flex flex-col justify-between p-5 rounded-2xl border-2 border-slate-200 hover:border-brand-500 cursor-pointer transition-all">
                 <div>
                   <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
@@ -605,7 +513,7 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
                         name="themePreset"
                         value={preset.id}
                         checked={settings.design.themePreset === preset.id}
-                        class="text-sky-600"
+                        class="text-brand-600"
                       />
                       <span class="text-sm font-bold text-slate-900">{preset.name}</span>
                     </div>
@@ -646,7 +554,7 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
 
           <button
             type="submit"
-            class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer"
+            class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm cursor-pointer"
           >
             Aplicar Tema Visual en Vivo
           </button>
@@ -746,26 +654,6 @@ const newLeadsCount = leads.filter((l) => l.status === 'nuevo').length;
             body: JSON.stringify({ id }),
           });
           if (res.ok) window.location.reload();
-        });
-      });
-
-      // Actualizar estado de Lead
-      document.querySelectorAll<HTMLSelectElement>('[data-lead-status]').forEach((sel) => {
-        sel.addEventListener('change', async () => {
-          const id = sel.dataset.leadStatus;
-          const res = await fetch('/api/admin/leads', {
-            method: 'PATCH',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-csrf-token': csrf,
-            },
-            body: JSON.stringify({ id, status: sel.value }),
-          });
-          if (res.ok) {
-            showToast('Estado de solicitud actualizado');
-          } else {
-            showToast('No se pudo actualizar el estado', true);
-          }
         });
       });
 

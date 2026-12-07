@@ -1,26 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
-  <defs>
-    <linearGradient id="afterRefBg" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0f172a"/>
-      <stop offset="1" stop-color="#0c4a6e"/>
-    </linearGradient>
-  </defs>
-  <rect width="960" height="600" fill="url(#afterRefBg)"/>
-  <g stroke="#38bdf8" stroke-width="1" opacity="0.15">
-    <line x1="0" y1="120" x2="960" y2="120"/>
-    <line x1="0" y1="240" x2="960" y2="240"/>
-    <line x1="0" y1="360" x2="960" y2="360"/>
-    <line x1="0" y1="480" x2="960" y2="480"/>
-    <line x1="192" y1="0" x2="192" y2="600"/>
-    <line x1="384" y1="0" x2="384" y2="600"/>
-    <line x1="576" y1="0" x2="576" y2="600"/>
-    <line x1="768" y1="0" x2="768" y2="600"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none" font-family="Poppins, system-ui, sans-serif">
+  <rect width="960" height="600" fill="#141414"/>
+  <g stroke="#f6f3ee" stroke-width="1" opacity="0.06">
+    <line x1="0" y1="100" x2="960" y2="100"/>
+    <line x1="0" y1="200" x2="960" y2="200"/>
+    <line x1="0" y1="300" x2="960" y2="300"/>
+    <line x1="0" y1="400" x2="960" y2="400"/>
+    <line x1="0" y1="500" x2="960" y2="500"/>
+    <line x1="160" y1="0" x2="160" y2="600"/>
+    <line x1="320" y1="0" x2="320" y2="600"/>
+    <line x1="480" y1="0" x2="480" y2="600"/>
+    <line x1="640" y1="0" x2="640" y2="600"/>
+    <line x1="800" y1="0" x2="800" y2="600"/>
   </g>
-  <!-- Espacio diáfano reformado con isla central e iluminación LED -->
-  <rect x="110" y="95" width="740" height="410" rx="12" fill="#0f172a" fill-opacity="0.65" stroke="#38bdf8" stroke-width="3"/>
-  <line x1="145" y1="130" x2="815" y2="130" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
-  <rect x="155" y="170" width="270" height="145" rx="8" fill="#0284c7" fill-opacity="0.3" stroke="#7dd3fc" stroke-width="2.5"/>
-  <rect x="155" y="345" width="270" height="115" rx="8" fill="#10b981" fill-opacity="0.22" stroke="#6ee7b7" stroke-width="2.5"/>
-  <rect x="470" y="170" width="335" height="290" rx="10" fill="#0284c7" fill-opacity="0.2" stroke="#bae6fd" stroke-width="2.5"/>
-  <circle cx="638" cy="315" r="54" fill="#38bdf8" fill-opacity="0.18" stroke="#7dd3fc" stroke-width="2"/>
+  <!-- Planta abierta reformada -->
+  <rect x="110" y="95" width="740" height="390" fill="#1b1918" stroke="#e86400" stroke-width="3"/>
+  <!-- Línea LED foseado perimetral -->
+  <line x1="145" y1="126" x2="815" y2="126" stroke="#f6f3ee" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <!-- Isla central cocina abierta -->
+  <rect x="150" y="165" width="275" height="135" fill="#e86400" fill-opacity="0.16" stroke="#e86400" stroke-width="2"/>
+  <text x="172" y="232" fill="#f6f3ee" font-size="14" font-weight="700" letter-spacing="1.5">ISLA + COCINA ABIERTA</text>
+  <text x="172" y="254" fill="#f1a05e" font-size="11" font-weight="500" letter-spacing="1">FONTANERÍA Y LÍNEA INDEPENDIENTE</text>
+  <!-- Zona comedor/estudio -->
+  <rect x="150" y="325" width="275" height="125" fill="#f6f3ee" fill-opacity="0.05" stroke="#aea394" stroke-width="1.5"/>
+  <text x="172" y="392" fill="#f6f3ee" font-size="13" font-weight="600" letter-spacing="1.4">PAVIMENTO AC5 CONTINUO</text>
+  <!-- Salón diáfano -->
+  <rect x="460" y="165" width="355" height="285" fill="#f6f3ee" fill-opacity="0.04" stroke="#e86400" stroke-width="2"/>
+  <path d="M638 242 L608 265 V310 H620 V270 L638 287 L656 270 V310 H668 V265 Z M658 257 V247" stroke="#e86400" stroke-width="3.2" stroke-miterlimit="10"/>
+  <text x="518" y="352" fill="#f6f3ee" font-size="15" font-weight="700" letter-spacing="1.6">SALÓN DIÁFANO 42 M²</text>
+  <text x="530" y="374" fill="#aea394" font-size="11" font-weight="500" letter-spacing="1.2">CLIMATIZACIÓN CONDUCTOS + LED</text>
+  <!-- Cajetín técnico inferior Meleria -->
+  <rect x="110" y="505" width="740" height="44" fill="#1d1b19" stroke="#e86400" stroke-width="1.5"/>
+  <text x="130" y="532" fill="#f6f3ee" font-size="12" font-weight="600" letter-spacing="2">MELERIA HOME SERVICES — PLANTA REFORMADA EJECUTADA (78 M²)</text>
 </svg>

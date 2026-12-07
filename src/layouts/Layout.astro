@@ -6,7 +6,6 @@ import Footer from '@/components/common/Footer.astro';
 import FloatingWhatsApp from '@/components/common/FloatingWhatsApp.astro';
 import MobileBottomNav from '@/components/common/MobileBottomNav.astro';
 import CookieBanner from '@/components/common/CookieBanner.astro';
-import LiveThemeSwitcher from '@/components/common/LiveThemeSwitcher.astro';
 
 interface Props {
   title?: string;
@@ -41,6 +40,8 @@ const schemaOrgData = {
   openingHours: settings.contact.operatingHours.is24HoursActive
     ? 'Mo-Su 00:00-23:59'
     : 'Mo-Fr 08:00-19:00',
+  logo: new URL('/brand/logo-horizontal-light.png', Astro.url).href,
+  image: new URL('/brand/og-cover.jpg', Astro.url).href,
   priceRange: '€€',
 };
 ---
@@ -55,14 +56,17 @@ const schemaOrgData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="text-scale" content="scale" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/brand/icon-orange.png" />
+    <meta name="theme-color" content="#141414" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Tipografía Editorial & Técnica (Plus Jakarta Sans + Inter) -->
+    <!-- Tipografía Geométrica del Logotipo Meleria (Poppins) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -76,19 +80,19 @@ const schemaOrgData = {
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/brand/og-cover.jpg', Astro.url).href} />
     <meta property="og:locale" content="es_ES" />
 
     <!-- Marcado estructurado Schema.org LocalBusiness -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} />
   </head>
-  <body class="bg-white text-slate-800 antialiased font-sans flex flex-col min-h-screen pb-16 lg:pb-0 selection:bg-brand-500 selection:text-white">
+  <body class="bg-slate-50 text-slate-900 antialiased font-sans flex flex-col min-h-screen pb-16 lg:pb-0 selection:bg-brand-500 selection:text-white">
     <Header />
     <main class="flex-grow">
       <slot />
     </main>
     <Footer />
     <FloatingWhatsApp />
-    <LiveThemeSwitcher />
     <MobileBottomNav />
     <CookieBanner />
   </body>

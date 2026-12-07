@@ -15,19 +15,27 @@ const settings = await getSiteSettings();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Acceso Administración | {settings.branding.commercialName}</title>
   </head>
-  <body class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
-      <div class="text-center mb-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-bold uppercase tracking-wider mb-3">
+  <body class="min-h-screen bg-slate-950 text-slate-50 flex items-center justify-center p-4 font-sans">
+    <div class="w-full max-w-md bg-slate-900 border border-white/10 border-t-2 border-t-brand-500 rounded-2xl p-8 shadow-2xl">
+      <div class="text-center mb-7">
+        <picture>
+          <source srcset="/brand/logo-vertical-dark.webp" type="image/webp" />
+          <img
+            src="/brand/logo-vertical-dark.png"
+            alt={`${settings.branding.commercialName} — Home Services`}
+            width="200"
+            height="128"
+            class="w-40 h-auto mx-auto mb-4 object-contain"
+          />
+        </picture>
+        <span class="inline-block px-3 py-1 rounded-full bg-brand-500/15 border border-brand-500/35 text-brand-400 text-[11px] font-bold uppercase tracking-wider mb-2">
           Panel Privado Seguro
         </span>
-        <h1 class="text-2xl font-black text-white tracking-tight">
-          {settings.branding.commercialName.toUpperCase()} — Admin
-        </h1>
         <p class="text-xs text-slate-400 mt-1">
-          Gestión de fotografías, proyectos, presupuestos y datos legales.
+          Gestión de fotografías, proyectos, diseño y datos legales.
         </p>
       </div>
 
@@ -42,7 +50,7 @@ const settings = await getSiteSettings();
             name="username"
             required
             autocomplete="username"
-            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
             placeholder="admin"
           />
         </div>
@@ -57,7 +65,7 @@ const settings = await getSiteSettings();
             name="password"
             required
             autocomplete="current-password"
-            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
             placeholder="••••••••••••"
           />
         </div>
@@ -67,7 +75,7 @@ const settings = await getSiteSettings();
         <button
           id="login-btn"
           type="submit"
-          class="w-full py-3.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition-colors cursor-pointer"
+          class="w-full py-3.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition-colors cursor-pointer"
         >
           Iniciar Sesión Segura
         </button>

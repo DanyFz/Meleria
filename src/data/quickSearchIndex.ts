@@ -212,10 +212,10 @@ export const QUICK_SEARCH_ENTRIES: QuickSearchEntry[] = [
 ];
 
 export const POPULAR_QUICK_SUGGESTIONS = [
-  { label: '💧 Fuga de agua o grifo', query: 'agua' },
-  { label: '⚡ Sin luz / Saltan plomos', query: 'saltan los plomos' },
-  { label: '🚿 Reforma baño o ducha', query: 'baño' },
-  { label: '❄️ Aire acondicionado', query: 'aire acondicionado' },
-  { label: '🎨 Quitar gotelé y pintar', query: 'gotelé' },
-  { label: '🏢 Comunidad o local', query: 'comunidad' },
+  { label: 'Fuga de agua o grifo', query: 'agua' },
+  { label: 'Sin luz / Saltan plomos', query: 'saltan los plomos' },
+  { label: 'Reforma de baño o ducha', query: 'baño' },
+  { label: 'Aire acondicionado', query: 'aire acondicionado' },
+  { label: 'Quitar gotelé y pintar', query: 'gotelé' },
+  { label: 'Comunidad o local', query: 'comunidad' },
 ];
