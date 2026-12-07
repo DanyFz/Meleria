@@ -177,8 +177,52 @@ export function detectSafeFileKind(buffer: Buffer): 'jpeg' | 'png' | 'webp' | 'p
 }
 
 /**
- * Procesa, limpia metadatos EXIF maliciosos y optimiza cualquier imagen subida a WebP seguro.
- * O guarda PDF validado solo si `allowPdf` es true.
+ * Valida magic bytes de una imagen y la recodifica en memoria a WebP limpio (sin EXIF/GPS).
+ */
+export async function optimizeImageToWebpBuffer(options: {
+  file: File;
+  maxBytes?: number;
+  maxWidth?: number;
+}): Promise<{ buffer: Buffer; mimeType: 'image/webp'; sizeBytes: number }> {
+  const { file, maxBytes = 8 * 1024 * 1024, maxWidth = 1600 } = options;
+
+  if (file.size <= 0) {
+    throw new Error('El archivo está vacío.');
+  }
+  if (file.size > maxBytes) {
+    throw new Error(
+      `El archivo "${file.name}" supera el tamaño máximo permitido (${Math.round(
+        maxBytes / (1024 * 1024)
+      )} MB).`
+    );
+  }
+
+  const arrayBuf = await file.arrayBuffer();
+  const buffer = Buffer.from(arrayBuf);
+  const kind = detectSafeFileKind(buffer);
+
+  if (!kind || kind === 'pdf') {
+    throw new Error(
+      `Formato de archivo no válido o no permitido en "${file.name}". Usa JPG, PNG o WebP.`
+    );
+  }
+
+  const optimizedBuffer = await sharp(buffer)
+    .rotate()
+    .resize({ width: maxWidth, withoutEnlargement: true })
+    .webp({ quality: 82 })
+    .toBuffer();
+
+  return {
+    buffer: optimizedBuffer,
+    mimeType: 'image/webp',
+    sizeBytes: optimizedBuffer.length,
+  };
+}
+
+/**
+ * Procesa, limpia metadatos EXIF maliciosos y optimiza cualquier imagen subida a WebP seguro
+ * guardándola en disco local (desarrollo / servidor propio).
  */
 export async function processAndStoreUpload(options: {
   file: File;
@@ -236,7 +280,6 @@ export async function processAndStoreUpload(options: {
     };
   }
 
-  // Re-codificar con Sharp: elimina payloads ocultos/EXIF, corrige orientación y optimiza peso WebP
   const optimizedBuffer = await sharp(buffer)
     .rotate()
     .resize({ width: maxWidth, withoutEnlargement: true })

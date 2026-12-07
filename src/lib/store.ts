@@ -1,13 +1,31 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { del, get, put } from '@vercel/blob';
 import { BUSINESS_CONFIG, type BusinessConfig } from '@/config/businessInfo';
+import { optimizeImageToWebpBuffer } from '@/lib/security';
 
 export const STORAGE_ROOT = path.join(process.cwd(), 'storage');
 export const PROJECTS_UPLOAD_DIR = path.join(STORAGE_ROOT, 'uploads', 'projects');
 
 const SETTINGS_FILE = path.join(STORAGE_ROOT, 'settings.json');
 const PROJECTS_FILE = path.join(STORAGE_ROOT, 'projects.json');
+
+const BLOB_SETTINGS_KEY = 'data/settings.json';
+const BLOB_PROJECTS_KEY = 'data/projects.json';
+
+function getBlobToken(): string {
+  const metaEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
+  return (process.env.BLOB_READ_WRITE_TOKEN || metaEnv?.BLOB_READ_WRITE_TOKEN || '').trim();
+}
+
+export function isVercelBlobConfigured(): boolean {
+  return Boolean(getBlobToken());
+}
+
+export function isRunningOnVercel(): boolean {
+  return Boolean(process.env.VERCEL);
+}
 
 export type ThemePreset =
   | 'corporate-slate'
@@ -103,21 +121,121 @@ const DEFAULT_PROJECTS: PortfolioProject[] = [
   },
 ];
 
-async function atomicWriteJson(filePath: string, data: unknown): Promise<void> {
+async function atomicWriteLocalJson(filePath: string, data: unknown): Promise<void> {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
   const tempFile = `${filePath}.${crypto.randomUUID()}.tmp`;
   await fs.writeFile(tempFile, JSON.stringify(data, null, 2), 'utf-8');
   await fs.rename(tempFile, filePath);
 }
 
-async function readJsonOrDefault<T>(filePath: string, fallback: T): Promise<T> {
+async function readBlobJson<T>(blobKey: string, token: string): Promise<T | null> {
   try {
-    const content = await fs.readFile(filePath, 'utf-8');
+    const result = await get(blobKey, {
+      access: 'public',
+      useCache: false,
+      token,
+    });
+    if (!result || result.statusCode !== 200 || !result.stream) return null;
+    const text = await new Response(result.stream).text();
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function writeBlobJson(blobKey: string, data: unknown, token: string): Promise<void> {
+  await put(blobKey, JSON.stringify(data, null, 2), {
+    access: 'public',
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: 'application/json',
+    cacheControlMaxAge: 60,
+    token,
+  });
+}
+
+async function readJsonOrDefault<T>(
+  localPath: string,
+  blobKey: string,
+  fallback: T
+): Promise<T> {
+  const token = getBlobToken();
+
+  if (token) {
+    const fromBlob = await readBlobJson<T>(blobKey, token);
+    if (fromBlob !== null) return fromBlob;
+
+    // Sembrar desde archivo local empaquetado o desde fallback inicial
+    let seedData = fallback;
+    try {
+      const localRaw = await fs.readFile(localPath, 'utf-8');
+      seedData = JSON.parse(localRaw) as T;
+    } catch {
+      seedData = fallback;
+    }
+
+    await writeBlobJson(blobKey, seedData, token).catch(() => {});
+    return seedData;
+  }
+
+  try {
+    const content = await fs.readFile(localPath, 'utf-8');
     return JSON.parse(content) as T;
   } catch {
-    await atomicWriteJson(filePath, fallback);
+    if (!isRunningOnVercel()) {
+      await atomicWriteLocalJson(localPath, fallback).catch(() => {});
+    }
     return fallback;
   }
+}
+
+async function writeJsonStore(localPath: string, blobKey: string, data: unknown): Promise<void> {
+  const token = getBlobToken();
+  if (token) {
+    await writeBlobJson(blobKey, data, token);
+    return;
+  }
+  if (isRunningOnVercel()) {
+    throw new Error(
+      'Conecta un almacén Vercel Blob (BLOB_READ_WRITE_TOKEN) en Vercel Storage para guardar cambios desde /admin.'
+    );
+  }
+  await atomicWriteLocalJson(localPath, data);
+}
+
+/**
+ * Optimiza cualquier fotografía de obra a WebP seguro y la guarda en Vercel Blob (producción)
+ * o en storage/uploads/projects (desarrollo local).
+ */
+export async function saveProjectImage(file: File): Promise<string> {
+  const { buffer } = await optimizeImageToWebpBuffer({
+    file,
+    maxBytes: 8 * 1024 * 1024,
+    maxWidth: 1600,
+  });
+
+  const fileName = `${crypto.randomUUID()}.webp`;
+  const token = getBlobToken();
+
+  if (token) {
+    const uploaded = await put(`projects/${fileName}`, buffer, {
+      access: 'public',
+      addRandomSuffix: false,
+      contentType: 'image/webp',
+      token,
+    });
+    return uploaded.url;
+  }
+
+  if (isRunningOnVercel()) {
+    throw new Error(
+      'Conecta un almacén Vercel Blob (BLOB_READ_WRITE_TOKEN) en Vercel Storage para subir fotografías.'
+    );
+  }
+
+  await fs.mkdir(PROJECTS_UPLOAD_DIR, { recursive: true });
+  await fs.writeFile(path.join(PROJECTS_UPLOAD_DIR, fileName), buffer);
+  return `/media/projects/${fileName}`;
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {
@@ -128,7 +246,11 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       roundedStyle: 'modern',
     },
   };
-  const stored = await readJsonOrDefault<Partial<SiteSettings>>(SETTINGS_FILE, defaultSettings);
+  const stored = await readJsonOrDefault<Partial<SiteSettings>>(
+    SETTINGS_FILE,
+    BLOB_SETTINGS_KEY,
+    defaultSettings
+  );
   return {
     branding: { ...defaultSettings.branding, ...(stored.branding || {}) },
     contact: {
@@ -169,12 +291,16 @@ export async function updateSiteSettings(partial: Partial<SiteSettings>): Promis
     },
     design: { ...current.design, ...(partial.design || {}) },
   };
-  await atomicWriteJson(SETTINGS_FILE, next);
+  await writeJsonStore(SETTINGS_FILE, BLOB_SETTINGS_KEY, next);
   return next;
 }
 
 export async function getProjects(onlyPublished = true): Promise<PortfolioProject[]> {
-  const projects = await readJsonOrDefault<PortfolioProject[]>(PROJECTS_FILE, DEFAULT_PROJECTS);
+  const projects = await readJsonOrDefault<PortfolioProject[]>(
+    PROJECTS_FILE,
+    BLOB_PROJECTS_KEY,
+    DEFAULT_PROJECTS
+  );
   const filtered = onlyPublished ? projects.filter((p) => p.published) : projects;
   return filtered.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 }
@@ -189,7 +315,7 @@ export async function addProject(
     createdAt: new Date().toISOString(),
   };
   projects.unshift(created);
-  await atomicWriteJson(PROJECTS_FILE, projects);
+  await writeJsonStore(PROJECTS_FILE, BLOB_PROJECTS_KEY, projects);
   return created;
 }
 
@@ -198,7 +324,7 @@ export async function toggleProjectPublished(id: string): Promise<PortfolioProje
   const idx = projects.findIndex((p) => p.id === id);
   if (idx === -1) return null;
   projects[idx].published = !projects[idx].published;
-  await atomicWriteJson(PROJECTS_FILE, projects);
+  await writeJsonStore(PROJECTS_FILE, BLOB_PROJECTS_KEY, projects);
   return projects[idx];
 }
 
@@ -207,8 +333,12 @@ export async function deleteProject(id: string): Promise<boolean> {
   const target = projects.find((p) => p.id === id);
   if (!target) return false;
 
+  const token = getBlobToken();
   for (const url of [target.imageAfterUrl, target.imageBeforeUrl]) {
-    if (url && url.startsWith('/media/projects/')) {
+    if (!url) continue;
+    if (token && url.startsWith('https://')) {
+      await del(url, { token }).catch(() => {});
+    } else if (url.startsWith('/media/projects/') && !isRunningOnVercel()) {
       const filename = url.replace('/media/projects/', '');
       const filePath = path.join(PROJECTS_UPLOAD_DIR, filename);
       await fs.unlink(filePath).catch(() => {});
@@ -216,6 +346,6 @@ export async function deleteProject(id: string): Promise<boolean> {
   }
 
   const remaining = projects.filter((p) => p.id !== id);
-  await atomicWriteJson(PROJECTS_FILE, remaining);
+  await writeJsonStore(PROJECTS_FILE, BLOB_PROJECTS_KEY, remaining);
   return true;
 }

@@ -4,7 +4,7 @@
   "version": "1.2.0",
   "scripts": {
     "dev": "node scripts/astro-cli.mjs dev",
-    "start": "node ./dist/server/entry.mjs",
+    "start": "node scripts/astro-cli.mjs preview",
     "build": "node scripts/astro-cli.mjs build",
     "preview": "node scripts/astro-cli.mjs preview",
     "astro": "astro",

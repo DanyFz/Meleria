@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
-import { processAndStoreUpload, sanitizeText } from '@/lib/security';
+import { sanitizeText } from '@/lib/security';
 import {
   addProject,
   deleteProject,
-  PROJECTS_UPLOAD_DIR,
+  saveProjectImage,
   toggleProjectPublished,
 } from '@/lib/store';
 import { SERVICES_CATALOG } from '@/data/servicesData';
@@ -41,25 +41,12 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
-    const storedAfter = await processAndStoreUpload({
-      file: imageAfterFile,
-      targetDir: PROJECTS_UPLOAD_DIR,
-      maxBytes: 8 * 1024 * 1024,
-      allowPdf: false,
-      maxWidth: 1600,
-    });
+    const imageAfterUrl = await saveProjectImage(imageAfterFile);
 
     let imageBeforeUrl: string | undefined;
     const imageBeforeFile = formData.get('imageBefore');
     if (imageBeforeFile instanceof File && imageBeforeFile.size > 0) {
-      const storedBefore = await processAndStoreUpload({
-        file: imageBeforeFile,
-        targetDir: PROJECTS_UPLOAD_DIR,
-        maxBytes: 8 * 1024 * 1024,
-        allowPdf: false,
-        maxWidth: 1600,
-      });
-      imageBeforeUrl = `/media/projects/${storedBefore.savedFileName}`;
+      imageBeforeUrl = await saveProjectImage(imageBeforeFile);
     }
 
     const categoryObj = SERVICES_CATALOG.find((s) => s.slug === categorySlug);
@@ -77,7 +64,7 @@ export const POST: APIRoute = async ({ request }) => {
       description,
       servicesIncluded:
         servicesIncluded.length > 0 ? servicesIncluded : [categoryObj?.title || 'Servicio Integral'],
-      imageAfterUrl: `/media/projects/${storedAfter.savedFileName}`,
+      imageAfterUrl,
       imageBeforeUrl,
       featured,
       published: true,

@@ -1,6 +1,11 @@
 ---
 import '@/styles/design-tokens.css';
-import { getProjects, getSiteSettings } from '@/lib/store';
+import {
+  getProjects,
+  getSiteSettings,
+  isRunningOnVercel,
+  isVercelBlobConfigured,
+} from '@/lib/store';
 import { SERVICES_CATALOG } from '@/data/servicesData';
 
 const session = Astro.locals.adminSession;
@@ -10,6 +15,8 @@ if (!session) {
 
 const settings = await getSiteSettings();
 const projects = await getProjects(false);
+const blobActive = isVercelBlobConfigured();
+const onVercelWithoutBlob = isRunningOnVercel() && !blobActive;
 const recipientEmail =
   import.meta.env.SMTP_RECIPIENT_EMAIL ||
   process.env.SMTP_RECIPIENT_EMAIL ||
@@ -70,14 +77,25 @@ const recipientEmail =
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <!-- Tarjetas Resumen -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {onVercelWithoutBlob && (
+        <div class="p-4 bg-slate-950 text-slate-50 border-l-4 border-brand-500 text-xs sm:text-sm">
+          <strong>Falta conectar Vercel Blob:</strong> En tu panel de Vercel entra a <em>Storage → Create → Blob</em> y conéctalo a este proyecto (creará <code>BLOB_READ_WRITE_TOKEN</code>) para poder subir fotos y guardar cambios desde aquí.
+        </div>
+      )}
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm">
           <span class="text-xs text-slate-500 font-semibold">Proyectos en Galería</span>
           <div class="text-2xl font-black text-slate-950 mt-1">{projects.length}</div>
         </div>
         <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm">
-          <span class="text-xs text-slate-500 font-semibold">Correo de Recepción de Presupuestos</span>
+          <span class="text-xs text-slate-500 font-semibold">Correo de Presupuestos</span>
           <div class="text-sm font-bold text-brand-600 mt-2 truncate">{recipientEmail}</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm">
+          <span class="text-xs text-slate-500 font-semibold">Almacenamiento Fotos</span>
+          <div class="text-sm font-bold text-slate-900 mt-2">
+            {blobActive ? 'Vercel Blob (Nube)' : 'Disco Local (storage/)'}
+          </div>
         </div>
         <div class="bg-white p-5 rounded-xl border border-slate-300 shadow-sm">
           <span class="text-xs text-slate-500 font-semibold">Forma Jurídica Activa</span>

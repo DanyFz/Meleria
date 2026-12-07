@@ -1,14 +1,14 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://meleria.com',
   output: 'server',
-  adapter: node({
-    mode: 'standalone',
+  adapter: vercel({
+    maxDuration: 25,
   }),
   security: {
     checkOrigin: true,
@@ -24,7 +24,7 @@ export default defineConfig({
   compressHTML: true,
   vite: {
     server: {
-      allowedHosts: ['.trycloudflare.com', '.lhr.life', 'localhost'],
+      allowedHosts: ['.trycloudflare.com', '.lhr.life', 'localhost', '.vercel.app'],
     },
   },
 });
