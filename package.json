@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.2.0",
   "scripts": {
-    "dev": "node scripts/astro-cli.mjs dev",
+    "dev": "node scripts/astro-cli.mjs dev --host",
     "start": "node scripts/astro-cli.mjs preview",
     "build": "node scripts/astro-cli.mjs build",
     "preview": "node scripts/astro-cli.mjs preview",

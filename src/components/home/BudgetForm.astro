@@ -178,7 +178,7 @@ const faqSchema = includeFaqs
                       <p class="text-sm font-semibold text-slate-900">
                         Adjuntar fotografías o plano (opcional)
                       </p>
-                      <p class="text-xs text-slate-500">Hasta 3 archivos (máx. 5 MB) • Custodia privada</p>
+                      <p class="text-xs text-slate-500">Hasta 3 archivos (máx. 4 MB en total) • Envío cifrado</p>
                     </div>
                   </div>
                   <span class="text-sm font-semibold text-brand-600 pointer-events-none whitespace-nowrap">
@@ -484,9 +484,12 @@ const faqSchema = includeFaqs
       return;
     }
 
+    let totalBytes = 0;
     for (const file of files) {
-      if (file.size > 5 * 1024 * 1024) {
-        errorBox.textContent = `El archivo "${file.name}" supera el límite de 5 MB.`;
+      totalBytes += file.size;
+      if (file.size > 4 * 1024 * 1024 || totalBytes > 4 * 1024 * 1024) {
+        errorBox.textContent =
+          'El tamaño total de los archivos adjuntos no puede superar 4 MB.';
         errorBox.classList.remove('hidden');
         fileInput.value = '';
         fileList.innerHTML = '';
@@ -514,10 +517,20 @@ const faqSchema = includeFaqs
         method: 'POST',
         body: new FormData(form),
       });
-      const result = await response.json();
+      const rawText = await response.text();
+      let result: { ok?: boolean; error?: string; referenceCode?: string } = {};
+      try {
+        result = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        result = {
+          ok: false,
+          error: rawText.slice(0, 180) || `Error del servidor (HTTP ${response.status}).`,
+        };
+      }
 
       if (!response.ok || !result.ok) {
-        errorBox.textContent = result.error || 'Ocurrió un error al enviar el formulario.';
+        errorBox.textContent =
+          result.error || `Ocurrió un error al enviar el formulario (HTTP ${response.status}).`;
         errorBox.classList.remove('hidden');
         if (submitBtn) {
           submitBtn.disabled = false;

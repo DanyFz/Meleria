@@ -170,17 +170,7 @@ export async function sendBudgetEmail(input: BudgetEmailInput): Promise<void> {
     const smtpPort = Number(envVal('SMTP_PORT') || 465);
     const smtpUser = envVal('SMTP_USER') || recipient;
 
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpPort === 465,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
-
-    await transporter.sendMail({
+    const mailPayload = {
       from: `"Meleria Web" <${smtpUser}>`,
       to: recipient,
       replyTo: input.email || undefined,
@@ -192,7 +182,36 @@ export async function sendBudgetEmail(input: BudgetEmailInput): Promise<void> {
         content: att.buffer,
         contentType: att.mimeType,
       })),
-    });
+    };
+
+    const sendViaPort = async (port: number) => {
+      const transporter = nodemailer.createTransport({
+        host: smtpHost,
+        port,
+        secure: port === 465,
+        connectionTimeout: 8000,
+        greetingTimeout: 8000,
+        socketTimeout: 10000,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+      });
+      await transporter.sendMail(mailPayload);
+    };
+
+    try {
+      await sendViaPort(smtpPort);
+    } catch (err) {
+      // Si el proveedor bloquea puerto 465 o caduca la conexión, reintentar por STARTTLS 587
+      const msg = err instanceof Error ? err.message : '';
+      const isAuthError = /535|Username and Password not accepted|Invalid login/i.test(msg);
+      if (smtpPort === 465 && !isAuthError) {
+        await sendViaPort(587);
+      } else {
+        throw err;
+      }
+    }
     return;
   }
 

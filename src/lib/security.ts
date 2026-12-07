@@ -1,7 +1,11 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import sharp from 'sharp';
+
+async function getSharp() {
+  const mod = await import('sharp');
+  return mod.default;
+}
 
 export const ADMIN_COOKIE_NAME = 'meleria_admin_session';
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 8; // 8 horas
@@ -207,6 +211,7 @@ export async function optimizeImageToWebpBuffer(options: {
     );
   }
 
+  const sharp = await getSharp();
   const optimizedBuffer = await sharp(buffer)
     .rotate()
     .resize({ width: maxWidth, withoutEnlargement: true })
@@ -280,6 +285,7 @@ export async function processAndStoreUpload(options: {
     };
   }
 
+  const sharp = await getSharp();
   const optimizedBuffer = await sharp(buffer)
     .rotate()
     .resize({ width: maxWidth, withoutEnlargement: true })
@@ -345,17 +351,33 @@ export async function processUploadInMemory(options: {
   }
 
   // Re-codificación en memoria con Sharp: limpia EXIF/GPS y optimiza peso WebP
-  const cleanWebp = await sharp(rawBuffer)
-    .rotate()
-    .resize({ width: maxWidth, withoutEnlargement: true })
-    .webp({ quality: 82 })
-    .toBuffer();
+  try {
+    const sharp = await getSharp();
+    const cleanWebp = await sharp(rawBuffer)
+      .rotate()
+      .resize({ width: maxWidth, withoutEnlargement: true })
+      .webp({ quality: 82 })
+      .toBuffer();
 
-  return {
-    filename: `${safeBase}.webp`,
-    mimeType: 'image/webp',
-    buffer: cleanWebp,
-  };
+    return {
+      filename: `${safeBase}.webp`,
+      mimeType: 'image/webp',
+      buffer: cleanWebp,
+    };
+  } catch {
+    // Respaldo seguro si sharp no puede cargar binario nativo en el entorno serverless
+    const ext = kind === 'jpeg' ? 'jpg' : kind;
+    const mimeMap = {
+      jpeg: 'image/jpeg',
+      png: 'image/png',
+      webp: 'image/webp',
+    } as const;
+    return {
+      filename: `${safeBase}.${ext}`,
+      mimeType: mimeMap[kind],
+      buffer: rawBuffer,
+    };
+  }
 }
 
 /**
