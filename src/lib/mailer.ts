@@ -42,7 +42,7 @@ function normalizePhoneForWhatsApp(phone: string): string {
 
 export async function sendBudgetEmail(input: BudgetEmailInput): Promise<void> {
   const recipient = envVal('SMTP_RECIPIENT_EMAIL') || 'meleriahomeservices@gmail.com';
-  const smtpPass = envVal('SMTP_PASS');
+  const smtpPass = envVal('SMTP_PASS').replace(/\s+/g, '');
   const resendKey = envVal('RESEND_API_KEY');
 
   const isPriority =
