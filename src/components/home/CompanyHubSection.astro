@@ -1,6 +1,7 @@
 ---
 import { getSiteSettings } from '@/lib/store';
 import { SHOW_PORTFOLIO_PUBLICLY } from '@/config/businessInfo';
+import Icon from '@/components/common/Icon.astro';
 
 const settings = await getSiteSettings();
 
@@ -298,9 +299,10 @@ const bcnDistricts = [
             href={`https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.general)}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="px-5 py-3.5 bg-slate-900 hover:bg-slate-800 text-slate-50 text-sm font-semibold text-center transition-colors"
+            class="px-5 py-3.5 bg-slate-900 hover:bg-slate-800 text-slate-50 text-sm font-semibold text-center transition-colors inline-flex items-center justify-center gap-2"
           >
-            Escribir por WhatsApp
+            <Icon name="whatsapp" class="w-4 h-4 text-emerald-400 flex-shrink-0" />
+            <span>Escribir por WhatsApp</span>
           </a>
         </div>
       </div>

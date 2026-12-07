@@ -6,7 +6,9 @@ dist/
 
 # Variables de entorno y secretos
 .env
+.env.local
 .env.production
+!.env.example
 
 # Almacenamiento dinámico local (leads privados, sesiones, tokens de notificación)
 storage/leads.json

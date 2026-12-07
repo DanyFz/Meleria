@@ -35,6 +35,18 @@
   --slate-900: 29 27 25;     /* #1d1b19 Superficie oscura elevada nivel 1 (separa de #141414) */
   --slate-950: 20 20 20;     /* #141414 Negro carbón oficial Meleria */
 
+  /* Escala Verde Armónica (WhatsApp / Estados verificados — equilibrada con carbón, crema y naranja) */
+  --emerald-50: 238 248 242;
+  --emerald-100: 213 239 223;
+  --emerald-200: 170 223 191;
+  --emerald-300: 112 199 149;
+  --emerald-400: 56 178 109;  /* #38b26d Verde luminoso equilibrado sobre superficies oscuras (#141414) */
+  --emerald-500: 31 157 85;   /* #1f9d55 Verde WhatsApp arquitectónico sin estridencia neón */
+  --emerald-600: 23 133 70;   /* #178546 Alto contraste sobre superficies claras (#f6f3ee / #ffffff) */
+  --emerald-700: 18 107 56;
+  --emerald-800: 15 84 45;
+  --emerald-900: 11 61 33;
+
   --surface-hero: #141414;
 }
 

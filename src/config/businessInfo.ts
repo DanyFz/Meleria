@@ -63,7 +63,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   },
   contact: {
     phone: "+34631385976",
-    phoneDisplay: "+34 631 38 59 76",
+    phoneDisplay: "631 38 59 76",
     whatsappNumber: "34631385976",
     email: "meleriahomeservices@gmail.com",
     registeredAddress: "Barcelona, España",
