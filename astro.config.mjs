@@ -11,7 +11,7 @@ export default defineConfig({
     maxDuration: 25,
   }),
   security: {
-    checkOrigin: true,
+    checkOrigin: false,
   },
   integrations: [
     tailwind({

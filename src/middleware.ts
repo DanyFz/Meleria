@@ -1,8 +1,46 @@
 import { defineMiddleware } from 'astro:middleware';
 import { ADMIN_COOKIE_NAME, verifyAdminSessionToken } from '@/lib/security';
 
+function isAllowedOrigin(request: Request): boolean {
+  const originHeader = request.headers.get('origin');
+  if (!originHeader) return true;
+
+  try {
+    const originHost = new URL(originHeader).host.toLowerCase();
+    const requestHost = (
+      request.headers.get('x-forwarded-host') ||
+      request.headers.get('host') ||
+      ''
+    )
+      .split(',')[0]
+      .trim()
+      .toLowerCase();
+
+    if (requestHost && originHost === requestHost) return true;
+
+    const originHostname = new URL(originHeader).hostname.toLowerCase();
+    return (
+      originHostname === 'localhost' ||
+      originHostname === '127.0.0.1' ||
+      originHostname.endsWith('.vercel.app') ||
+      originHostname === 'meleria.com' ||
+      originHostname.endsWith('.meleria.com')
+    );
+  } catch {
+    return false;
+  }
+}
+
 export const onRequest = defineMiddleware(async (context, next) => {
   const { url, cookies, locals, redirect, request } = context;
+
+  // 0. Validar origen en peticiones mutadoras compatible con proxy/dominios de Vercel
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method) && !isAllowedOrigin(request)) {
+    return new Response(
+      JSON.stringify({ ok: false, error: 'Origen de petición no permitido.' }),
+      { status: 403, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
 
   // 1. Verificar sesión de administrador si existe cookie
   const rawToken = cookies.get(ADMIN_COOKIE_NAME)?.value;
