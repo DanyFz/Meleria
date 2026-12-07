@@ -6,6 +6,7 @@ import Icon from '@/components/common/Icon.astro';
 import PortfolioSection from '@/components/home/PortfolioSection.astro';
 import TrustSection from '@/components/home/TrustSection.astro';
 import BudgetForm from '@/components/home/BudgetForm.astro';
+import { SHOW_PORTFOLIO_PUBLICLY } from '@/config/businessInfo';
 
 const { slug } = Astro.params;
 const service = SERVICES_CATALOG.find((s) => s.slug === slug);
@@ -107,7 +108,7 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <PortfolioSection filterCategory={service.slug} />
+  {SHOW_PORTFOLIO_PUBLICLY && <PortfolioSection filterCategory={service.slug} />}
   <TrustSection />
   <BudgetForm preselectedService={service.title} includeFaqs={false} />
 </Layout>

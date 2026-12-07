@@ -48,6 +48,8 @@ export interface BusinessConfig {
   };
 }
 
+export const SHOW_PORTFOLIO_PUBLICLY = false;
+
 export const BUSINESS_CONFIG: BusinessConfig = {
   branding: {
     commercialName: "Meleria",

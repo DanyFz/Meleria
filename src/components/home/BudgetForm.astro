@@ -2,6 +2,7 @@
 import { getSiteSettings } from '@/lib/store';
 import { SERVICES_CATALOG } from '@/data/servicesData';
 import { FAQ_ITEMS } from '@/data/faqData';
+import { SHOW_PORTFOLIO_PUBLICLY } from '@/config/businessInfo';
 import Icon from '@/components/common/Icon.astro';
 
 interface Props {
@@ -28,7 +29,13 @@ const faqSchema = includeFaqs
   : null;
 ---
 
-<section id="presupuesto" class="py-14 sm:py-20 bg-slate-100 border-t border-slate-300 scroll-mt-20">
+<section
+  id="presupuesto"
+  class:list={[
+    'py-14 sm:py-20 border-t border-slate-300 scroll-mt-20',
+    SHOW_PORTFOLIO_PUBLICLY ? 'bg-slate-100' : 'bg-slate-50',
+  ]}
+>
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

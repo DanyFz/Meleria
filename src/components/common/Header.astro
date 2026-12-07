@@ -1,5 +1,6 @@
 ---
 import { getSiteSettings } from '@/lib/store';
+import { SHOW_PORTFOLIO_PUBLICLY } from '@/config/businessInfo';
 import Icon from './Icon.astro';
 
 const settings = await getSiteSettings();
@@ -7,7 +8,7 @@ const settings = await getSiteSettings();
 const navLinks = [
   { href: '/#servicios', label: 'Servicios' },
   { href: '/#urgencias', label: 'Averías', hasDot: true },
-  { href: '/#trabajos', label: 'Trabajos' },
+  ...(SHOW_PORTFOLIO_PUBLICLY ? [{ href: '/#trabajos', label: 'Trabajos' }] : []),
   { href: '/#conoce-meleria', label: 'Empresa y Garantías' },
   { href: '/#preguntas-frecuentes', label: 'Preguntas' },
 ];
@@ -91,15 +92,19 @@ const navLinks = [
       <a href="/#urgencias" class="p-3 bg-white border border-slate-300 text-sm font-semibold text-slate-900 flex items-center gap-2.5">
         <span class="w-2 h-2 bg-brand-500 flex-shrink-0"></span> Averías
       </a>
-      <a href="/#trabajos" class="p-3 bg-white border border-slate-300 text-sm font-semibold text-slate-900 flex items-center gap-2.5">
-        <Icon name="HardHat" class="w-4 h-4 text-brand-600" /> Trabajos
-      </a>
+      {SHOW_PORTFOLIO_PUBLICLY && (
+        <a href="/#trabajos" class="p-3 bg-white border border-slate-300 text-sm font-semibold text-slate-900 flex items-center gap-2.5">
+          <Icon name="HardHat" class="w-4 h-4 text-brand-600" /> Trabajos
+        </a>
+      )}
       <a href="/#conoce-meleria" class="p-3 bg-white border border-slate-300 text-sm font-semibold text-slate-900 flex items-center gap-2.5">
         <Icon name="shield-check" class="w-4 h-4 text-brand-600" /> Garantía y Empresas
       </a>
-      <a href="/trabajos" class="p-3 bg-white border border-slate-300 text-sm font-semibold text-slate-900 flex items-center gap-2.5">
-        <Icon name="building" class="w-4 h-4 text-slate-700" /> Galería completa
-      </a>
+      {SHOW_PORTFOLIO_PUBLICLY && (
+        <a href="/trabajos" class="p-3 bg-white border border-slate-300 text-sm font-semibold text-slate-900 flex items-center gap-2.5">
+          <Icon name="building" class="w-4 h-4 text-slate-700" /> Galería completa
+        </a>
+      )}
       <a href="/#preguntas-frecuentes" class="p-3 bg-white border border-slate-300 text-sm font-semibold text-slate-900 flex items-center gap-2.5">
         <Icon name="check-circle" class="w-4 h-4 text-slate-700" /> Preguntas frecuentes
       </a>

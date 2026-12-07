@@ -3,6 +3,11 @@ import Layout from '@/layouts/Layout.astro';
 import PortfolioSection from '@/components/home/PortfolioSection.astro';
 import BudgetForm from '@/components/home/BudgetForm.astro';
 import { getSiteSettings } from '@/lib/store';
+import { SHOW_PORTFOLIO_PUBLICLY } from '@/config/businessInfo';
+
+if (!SHOW_PORTFOLIO_PUBLICLY) {
+  return Astro.redirect('/#servicios');
+}
 
 const settings = await getSiteSettings();
 ---
