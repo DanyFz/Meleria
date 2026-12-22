@@ -5,33 +5,33 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: '¿Contáis con Seguro de Responsabilidad Civil en activo?',
+    question: '¿Tenéis seguro de responsabilidad civil?',
     answer:
-      'Sí. Disponemos de póliza de Seguro de Responsabilidad Civil vigente para cubrir nuestra actividad profesional tanto en viviendas particulares como en comunidades de propietarios, locales comerciales y oficinas en Barcelona y alrededores.',
+      'Sí. Todos los trabajos que hacemos en viviendas, comunidades y locales están cubiertos por nuestro seguro de responsabilidad civil en vigor.',
   },
   {
-    question: '¿Ofrecéis atención de averías urgentes las 24 horas?',
+    question: '¿Cuál es vuestro horario? ¿Hacéis urgencias de noche?',
     answer:
-      'Damos prioridad a averías como fugas de agua, cortocircuitos o incidencias en locales dentro de nuestro horario operativo habitual y según disponibilidad técnica inmediata. Actualmente no ofrecemos servicio nocturno permanente 24/7 para garantizar siempre una respuesta honesta y realista.',
+      'Trabajamos de lunes a sábado, de 7:00 a 17:00. Si tienes una fuga, un corte de luz o una filtración dentro de ese horario, te damos prioridad. No hacemos guardia nocturna 24 horas.',
   },
   {
-    question: '¿Puedo contratar varios gremios (fontanería, electricidad, albañilería, pintura) con vosotros?',
+    question: '¿Podéis encargaros de varios oficios en la misma obra?',
     answer:
-      'Exactamente, ese es nuestro principal valor diferencial («Un solo equipo, todas las soluciones»). Coordinamos todos los oficios desde un único interlocutor para que no tengas que buscar ni supervisar a distintos profesionales por separado.',
+      'Sí. En Meleria Grup cubrimos fontanería, electricidad, pintura, climatización, pladur, gotelé, impermeabilizaciones, montaje de muebles y carpintería, así que no tienes que coordinar a varias empresas distintas.',
   },
   {
-    question: '¿Qué garantía tienen las reformas, instalaciones y reparaciones?',
+    question: '¿Los trabajos tienen factura y garantía?',
     answer:
-      'Todos nuestros servicios cuentan con la garantía legal correspondiente conforme a la normativa vigente en España (Ley General para la Defensa de los Consumidores y Usuarios, Código Civil y LOE según la naturaleza de la obra o reparación), entregando factura reglamentaria.',
+      'Siempre. Entregamos presupuesto cerrado antes de empezar y factura con la garantía legal que corresponde a cada trabajo.',
   },
   {
-    question: '¿En qué zonas de Barcelona trabajáis?',
+    question: '¿Hasta dónde os desplazáis?',
     answer:
-      "Atendemos en todos los distritos de Barcelona capital y en los principales municipios del Área Metropolitana: L'Hospitalet de Llobregat, Badalona, Cornellà, Esplugues, Sant Just Desvern, Sant Feliu, El Prat, Santa Coloma de Gramenet y Sant Cugat del Vallès.",
+      "Trabajamos en toda Barcelona ciudad y alrededores: L'Hospitalet, Badalona, Santa Coloma, Cornellà, Esplugues, Sant Just, Sant Feliu, El Prat y Sant Cugat.",
   },
   {
-    question: '¿Cómo puedo pedir un presupuesto rápido y qué necesito enviar?',
+    question: '¿Cómo pido presupuesto?',
     answer:
-      'Puedes rellenar nuestro formulario online adjuntando hasta 3 fotografías del espacio o de la avería, o escribirnos directamente por WhatsApp. Con esa información valoramos tu caso rápidamente y agendamos visita técnica si la obra lo requiere.',
+      'Rellena el formulario aquí al lado (puedes subir hasta 3 fotos si ya las tienes) o escríbenos por WhatsApp. Si hace falta medir en persona, quedamos un día sin compromiso.',
   },
 ];

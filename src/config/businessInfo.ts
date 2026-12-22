@@ -48,7 +48,7 @@ export interface BusinessConfig {
   };
 }
 
-export const SHOW_PORTFOLIO_PUBLICLY = false;
+export const SHOW_PORTFOLIO_PUBLICLY = true;
 
 export const BUSINESS_CONFIG: BusinessConfig = {
   branding: {
@@ -99,10 +99,10 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   },
   whatsappTemplates: {
     emergency:
-      "Hola Meleria Grup, tengo una avería urgente en Barcelona o alrededores. Necesito asistencia prioritaria.",
+      "Hola, tengo una avería y necesito que me ayudéis.",
     budget:
-      "Hola Meleria Grup, me pongo en contacto desde vuestra web para solicitar información y presupuesto.",
+      "Hola, me gustaría pedir presupuesto para un trabajo.",
     general:
-      "Hola Meleria Grup, me gustaría consultar vuestros servicios de reformas e instalaciones.",
+      "Hola, os escribo desde la web de Meleria Grup para hacer una consulta.",
   },
 };

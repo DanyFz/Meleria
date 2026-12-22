@@ -62,11 +62,11 @@ const schemaOrgData = {
     <meta name="theme-color" content="#141414" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Tipografía Geométrica del Logotipo Meleria (Poppins) -->
+    <!-- Tipografía Geométrica (Poppins) + Técnica Editorial (IBM Plex Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -95,5 +95,25 @@ const schemaOrgData = {
     <FloatingWhatsApp />
     <MobileBottomNav />
     <CookieBanner />
+
+    <script>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const els = document.querySelectorAll('[data-reveal]');
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-revealed'));
+      }
+    </script>
   </body>
 </html>

@@ -1,18 +1,17 @@
 [
   {
     "id": "proj-demo-1",
-    "title": "Reforma Integral de Vivienda y Cocina Abierta",
-    "categorySlug": "reformas-construccion",
-    "categoryLabel": "Reformas y Construcción",
+    "title": "Tabiquería en Pladur, Alisado de Gotelé y Pintura",
+    "categorySlug": "pladur",
+    "categoryLabel": "Pladur",
     "city": "Eixample, Barcelona",
-    "duration": "6 semanas",
-    "description": "Redistribución completa de tabiquería, renovación integral de instalaciones eléctricas y fontanería, suelo laminado AC5 e iluminación LED empotrada.",
+    "duration": "2 semanas",
+    "description": "Redistribución de salón con tabiquería en pladur acústico, retirada completa de gotelé, alisado fino, pintura plástica mate e instalación de suelo laminado.",
     "servicesIncluded": [
-      "Albañilería",
-      "Fontanería",
-      "Electricidad",
-      "Carpintería",
-      "Pintura"
+      "Pladur",
+      "Gotelé",
+      "Pintura",
+      "Carpintería"
     ],
     "imageBeforeUrl": "/demo/before-reforma.svg",
     "imageAfterUrl": "/demo/after-reforma.svg",
@@ -22,16 +21,16 @@
   },
   {
     "id": "proj-demo-2",
-    "title": "Renovación de Cuadro Eléctrico y Alumbrado Comunitario",
+    "title": "Renovación de Cuadro Eléctrico y Alumbrado de Escalera",
     "categorySlug": "electricidad",
     "categoryLabel": "Electricidad",
     "city": "L'Hospitalet de Llobregat",
     "duration": "3 días",
-    "description": "Adecuación a normativa REBT de centralización de contadores y sustitución de luminarias de escalera por sensores LED de bajo consumo para comunidad de propietarios.",
+    "description": "Actualización de cuadro eléctrico a normativa REBT y sustitución de luminarias comunitarias por LED con sensores de presencia.",
     "servicesIncluded": [
-      "Cuadros eléctricos",
-      "Sensores LED",
-      "Boletín eléctrico"
+      "Electricidad",
+      "Cuadro REBT",
+      "Iluminación LED"
     ],
     "imageBeforeUrl": "/demo/before-electricidad.svg",
     "imageAfterUrl": "/demo/after-electricidad.svg",
@@ -41,17 +40,17 @@
   },
   {
     "id": "proj-demo-3",
-    "title": "Reforma Completa de Baño y Sustitución de Bajantes",
+    "title": "Sustitución de Bajantes e Impermeabilización de Baño",
     "categorySlug": "fontaneria",
     "categoryLabel": "Fontanería",
     "city": "Badalona",
     "duration": "8 días",
-    "description": "Cambio de bañera por plato de ducha de resina antideslizante, renovación de tuberías multicapa, grifería termostática empotrada y alicatado porcelánico.",
+    "description": "Cambio de tuberías multicapa, impermeabilización completa de zona de ducha, grifería empotrada y saneamiento de humedades.",
     "servicesIncluded": [
-      "Fontanería sanitaria",
-      "Impermeabilización",
-      "Alicatado"
+      "Fontanería",
+      "Impermeabilizaciones"
     ],
+    "imageBeforeUrl": "/demo/before-reforma.svg",
     "imageAfterUrl": "/demo/after-fontaneria.svg",
     "featured": true,
     "published": true,
@@ -59,17 +58,18 @@
   },
   {
     "id": "proj-demo-4",
-    "title": "Adecuación y Climatización de Local Comercial",
+    "title": "Climatización por Conductos y Pintura de Local",
     "categorySlug": "climatizacion",
     "categoryLabel": "Climatización",
     "city": "Gràcia, Barcelona",
-    "duration": "2 semanas",
-    "description": "Instalación de sistema Inverter por conductos de alta eficiencia energética, alisado de paredes con eliminación de gotelé y pintura plástica lavable.",
+    "duration": "10 días",
+    "description": "Instalación de climatización Inverter por conductos, falso techo registrable en pladur, alisado y pintura lavable en local comercial.",
     "servicesIncluded": [
-      "Climatización conductos",
-      "Alisado paredes",
-      "Pintura profesional"
+      "Climatización",
+      "Pladur",
+      "Pintura"
     ],
+    "imageBeforeUrl": "/demo/before-electricidad.svg",
     "imageAfterUrl": "/demo/after-local.svg",
     "featured": false,
     "published": true,

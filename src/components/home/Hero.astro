@@ -36,7 +36,7 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
         </div>
       </div>
 
-      <div class="md:text-right flex flex-col gap-1 text-xs sm:text-sm text-slate-600 tabular-nums">
+      <div class="md:text-right flex flex-col gap-1 text-xs sm:text-sm text-slate-600 font-mono-tech">
         <span class="font-semibold text-slate-950">{settings.branding.serviceArea}</span>
         <span>{settings.contact.operatingHours.regular}</span>
       </div>
@@ -108,13 +108,13 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
           ></div>
         </div>
 
-        <!-- Enlaces directos de contacto y confianza -->
+        <!-- Enlaces directos de contacto -->
         <div class="flex flex-wrap items-center gap-x-7 gap-y-3 pt-1 text-sm">
           <a
             href={`tel:${settings.contact.phone}`}
-            class="font-bold text-slate-950 tabular-nums underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-600 transition-colors"
+            class="font-mono-tech font-bold text-slate-950 underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-600 transition-colors"
           >
-            Atención directa: {settings.contact.phoneDisplay}
+            {settings.contact.phoneDisplay}
           </a>
           <a
             href={`https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.general)}`}
@@ -123,13 +123,13 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
             class="font-semibold text-slate-900 inline-flex items-center gap-2 hover:text-emerald-700 transition-colors"
           >
             <span class="w-2 h-2 bg-emerald-600 flex-shrink-0"></span>
-            <span>WhatsApp en horario laboral →</span>
+            <span>Escribir por WhatsApp</span>
           </a>
           <a
-            href="#urgencias"
+            href="#trabajos"
             class="font-medium text-slate-600 hover:text-slate-950 transition-colors"
           >
-            Averías prioritarias
+            Ver antes y después
           </a>
         </div>
       </div>

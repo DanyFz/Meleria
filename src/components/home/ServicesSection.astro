@@ -11,9 +11,9 @@ const settings = await getSiteSettings();
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <!-- Columna Editorial Izquierda (Sticky en Desktop) -->
       <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-5">
-        <div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">
+        <div class="flex items-center gap-2.5 text-xs font-mono-tech uppercase tracking-[0.18em] text-slate-500">
           <span class="w-2 h-2 bg-brand-500 flex-shrink-0"></span>
-          <span>Especialidades • 01–0{SERVICES_CATALOG.length}</span>
+          <span>Oficios · 01–0{SERVICES_CATALOG.length}</span>
         </div>
 
         <h2 class="meleria-h2 text-slate-950 tracking-tight">
@@ -62,7 +62,7 @@ const settings = await getSiteSettings();
                 aria-expanded={idx === 0 ? 'true' : 'false'}
                 class="w-full grid grid-cols-12 items-center gap-3 sm:gap-4 text-left group cursor-pointer focus:outline-none"
               >
-                <span class="col-span-2 sm:col-span-1 text-xs sm:text-sm font-bold text-slate-950 border-l-2 border-brand-500 pl-2.5 tabular-nums">
+                <span class="col-span-2 sm:col-span-1 font-mono-tech text-xs sm:text-sm font-semibold text-slate-950 border-l-2 border-brand-500 pl-2.5">
                   0{idx + 1}
                 </span>
 
@@ -331,12 +331,12 @@ const settings = await getSiteSettings();
     if (summaryText) {
       summaryText.innerHTML =
         selected.length > 0
-          ? `Coordinaremos <strong class="text-white">${listStr}</strong> para <strong class="text-white">${spaceOpt.toLowerCase()}</strong> (${timing.toLowerCase()}) con un único interlocutor y Seguro RC.`
+          ? `Preparamos presupuesto conjunto para <strong class="text-white">${listStr}</strong> en ${spaceOpt.toLowerCase()} (${timing.toLowerCase()}).`
           : 'Marca uno o varios oficios a la izquierda para preparar tu presupuesto unificado.';
     }
 
     if (toWaBtn) {
-      const waMsg = `Hola Meleria Grup, me gustaría presupuesto unificado para ${spaceOpt}: [${listStr}]. Plazo: ${timing}.`;
+      const waMsg = `Hola, me gustaría pedir presupuesto para ${spaceOpt.toLowerCase()}: ${listStr}. (${timing})`;
       toWaBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMsg)}`;
     }
   }

@@ -11,7 +11,7 @@ const emergencyCases = [
     label: 'Fuga de agua',
     service: 'Fontanería',
     tip: 'Cierra la llave de paso general para contener el agua mientras coordinamos la visita.',
-    waText: 'Hola Meleria Grup, tengo una FUGA DE AGUA en Barcelona/alrededores y necesito asistencia prioritaria.',
+    waText: 'Hola, tengo una fuga de agua y necesito que vengáis a verla.',
   },
   {
     id: 'luz',
@@ -19,7 +19,7 @@ const emergencyCases = [
     label: 'Sin luz / Cuadro',
     service: 'Electricidad',
     tip: 'Desconecta los aparatos de mayor consumo antes de volver a subir el diferencial.',
-    waText: 'Hola Meleria Grup, tengo una AVERÍA ELÉCTRICA (sin luz / saltan plomos) y necesito asistencia prioritaria.',
+    waText: 'Hola, tengo una avería eléctrica (sin luz o salta el diferencial).',
   },
   {
     id: 'atasco',
@@ -27,7 +27,7 @@ const emergencyCases = [
     label: 'Atasco / Bajante',
     service: 'Fontanería',
     tip: 'Evita verter desatascadores químicos abrasivos; intervenimos directamente en sifones y bajantes.',
-    waText: 'Hola Meleria Grup, tengo un ATASCO o problema en bajante/desagüe y necesito asistencia.',
+    waText: 'Hola, tengo un atasco en un desagüe o bajante.',
   },
   {
     id: 'humedad',
@@ -35,7 +35,7 @@ const emergencyCases = [
     label: 'Filtración / Techo',
     service: 'Impermeabilizaciones',
     tip: 'Localizamos el origen de la filtración y reparamos tanto la impermeabilización como el techo o pintura.',
-    waText: 'Hola Meleria Grup, tengo una FILTRACIÓN / HUMEDAD activa y necesito valoración prioritaria.',
+    waText: 'Hola, tengo una filtración o humedad y necesito que la reviséis.',
   },
   {
     id: 'local',
@@ -43,7 +43,7 @@ const emergencyCases = [
     label: 'Avería en local',
     service: 'Electricidad',
     tip: 'Atención prioritaria a comercios y despachos para no frenar la actividad.',
-    waText: 'Hola Meleria Grup, tenemos una AVERÍA EN LOCAL COMERCIAL / OFICINA y necesitamos atención prioritaria.',
+    waText: 'Hola, tenemos una avería en un local u oficina.',
   },
   {
     id: 'comunidad',
@@ -51,7 +51,7 @@ const emergencyCases = [
     label: 'Avería en finca',
     service: 'Fontanería',
     tip: 'Intervención directa para comunidades y administradores con Seguro RC y factura.',
-    waText: 'Hola Meleria Grup, tenemos una INCIDENCIA EN COMUNIDAD DE PROPIETARIOS y necesitamos asistencia.',
+    waText: 'Hola, tenemos una incidencia en nuestra comunidad de vecinos.',
   },
 ];
 
@@ -80,7 +80,7 @@ const baseWaNumber = settings.contact.whatsappNumber;
               : `${settings.contact.operatingHours.regular} — sin guardia nocturna 24h`}
           </h2>
           <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-            Atención preferente en horario laboral para fugas de agua, fallos eléctricos, filtraciones o incidencias en {settings.branding.serviceArea}. Sin promesas irreales: llegamos con equipo propio de <strong class="text-slate-900 font-semibold">{settings.branding.commercialName}</strong>.
+            Si tienes una fuga, un corte de luz o una filtración, te atendemos con prioridad dentro de nuestro horario en {settings.branding.serviceArea}.
           </p>
         </div>
       </div>

@@ -12,7 +12,6 @@ const { limit, filterCategory, showViewAllLink = true } = Astro.props;
 
 const allPublished = await getProjects(true);
 let projects = allPublished;
-let isGeneralFallback = false;
 
 if (filterCategory) {
   const matching = allPublished.filter((p) => p.categorySlug === filterCategory);
@@ -20,51 +19,45 @@ if (filterCategory) {
     projects = matching;
   } else {
     projects = allPublished.slice(0, 3);
-    isGeneralFallback = true;
   }
 }
 
 const displayedProjects = typeof limit === 'number' ? projects.slice(0, limit) : projects;
-
-const uniqueCategories = Array.from(
-  new Map(projects.map((p) => [p.categorySlug, p.categoryLabel])).entries()
-);
 ---
 
-<section id="trabajos" class="py-14 sm:py-20 bg-slate-100 border-b border-slate-300 scroll-mt-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-portfolio-root>
-    <!-- Cabecera Editorial + Navegación -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+<section id="trabajos" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-portfolio-root data-reveal>
+    <!-- Cabecera Editorial -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 pb-6 border-b border-slate-200">
       <div>
-        <span class="meleria-eyebrow mb-2">
-          {isGeneralFallback
-            ? 'Muestra General del Equipo • Antes y Después'
-            : 'Obras Ejecutadas • Comparativa Antes y Después'}
-        </span>
-        <h2 class="meleria-h2 text-slate-950 uppercase">
-          TRABAJOS REALIZADOS EN BARCELONA
+        <div class="flex items-center gap-2.5 text-xs font-mono-tech uppercase tracking-[0.18em] text-slate-500 mb-2">
+          <span class="w-2 h-2 bg-brand-500 flex-shrink-0"></span>
+          <span>Antes y Después en obra</span>
+        </div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-950 tracking-tight">
+          Trabajos reales de Meleria Grup
         </h2>
       </div>
 
       <div class="flex items-center gap-3 self-start sm:self-auto">
         {showViewAllLink && displayedProjects.length > 1 && (
-          <div class="flex items-center border border-slate-400 bg-white">
+          <div class="flex items-center border border-slate-300 bg-white">
             <button
               type="button"
               data-proj-prev
-              aria-label="Proyecto anterior"
-              class="w-10 h-10 hover:bg-slate-100 text-slate-950 font-bold text-base flex items-center justify-center cursor-pointer"
+              aria-label="Obra anterior"
+              class="w-11 h-11 hover:bg-slate-100 text-slate-950 font-semibold text-base flex items-center justify-center cursor-pointer transition-colors"
             >
               ←
             </button>
-            <span data-proj-counter class="text-sm font-semibold text-slate-900 px-3 tabular-nums border-x border-slate-300">
-              1 / {displayedProjects.length}
+            <span data-proj-counter class="font-mono-tech text-xs sm:text-sm font-medium text-slate-900 px-3.5 border-x border-slate-200">
+              01 / 0{displayedProjects.length}
             </span>
             <button
               type="button"
               data-proj-next
-              aria-label="Siguiente proyecto"
-              class="w-10 h-10 hover:bg-slate-100 text-slate-950 font-bold text-base flex items-center justify-center cursor-pointer"
+              aria-label="Siguiente obra"
+              class="w-11 h-11 hover:bg-slate-100 text-slate-950 font-semibold text-base flex items-center justify-center cursor-pointer transition-colors"
             >
               →
             </button>
@@ -74,7 +67,7 @@ const uniqueCategories = Array.from(
         {showViewAllLink && (
           <a
             href="/trabajos"
-            class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-slate-950 hover:bg-slate-800 text-slate-50 transition-colors"
+            class="inline-flex items-center gap-2 px-4 h-11 text-sm font-semibold bg-slate-950 hover:bg-brand-600 text-slate-50 transition-colors"
           >
             <span>Ver galería</span>
             <Icon name="chevron-right" class="w-4 h-4" />
@@ -84,16 +77,154 @@ const uniqueCategories = Array.from(
     </div>
 
     {displayedProjects.length === 0 ? (
-      <div class="p-10 meleria-panel text-center text-base text-slate-700">
-        Próximamente publicaremos nuevas fotografías de nuestros trabajos.
+      <div class="p-10 bg-white border border-slate-200 text-center text-sm sm:text-base text-slate-600">
+        Aquí iremos publicando las fotos del antes y después de nuestras obras en Barcelona.
       </div>
     ) : showViewAllLink ? (
-      <div class="space-y-5">
+      <div class="space-y-8">
+        <!-- Escenario Principal Antes / Después (21st.dev / Framer style) -->
+        {displayedProjects.map((proj, idx) => (
+          <article
+            data-spotlight-panel={idx}
+            class:list={[
+              'spotlight-panel grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start',
+              idx === 0 ? '' : 'hidden',
+            ]}
+          >
+            <!-- Visor Comparativo Izquierdo (8 cols) -->
+            <div class="lg:col-span-8 space-y-3">
+              {proj.imageBeforeUrl ? (
+                <div class="before-after-slider" data-ba-slider>
+                  <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-slate-900 border border-slate-300 overflow-hidden select-none">
+                    <!-- Imagen DESPUÉS (fondo completo) -->
+                    <img
+                      src={proj.imageAfterUrl}
+                      alt={`Después: ${proj.title}`}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                    />
+                    <span class="absolute bottom-3.5 right-3.5 px-2.5 py-1 bg-slate-950/90 text-slate-50 font-mono-tech text-[11px] uppercase tracking-wider pointer-events-none">
+                      Después
+                    </span>
+
+                    <!-- Imagen ANTES (recortada con clip-path para cero deformación) -->
+                    <div
+                      data-ba-before
+                      class="absolute inset-0 pointer-events-none"
+                      style="clip-path: inset(0 50% 0 0);"
+                    >
+                      <img
+                        src={proj.imageBeforeUrl}
+                        alt={`Antes: ${proj.title}`}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        class="w-full h-full object-cover"
+                      />
+                      <span class="absolute bottom-3.5 left-3.5 px-2.5 py-1 bg-slate-50/95 border border-slate-300 text-slate-950 font-mono-tech text-[11px] uppercase tracking-wider">
+                        Antes
+                      </span>
+                    </div>
+
+                    <!-- Línea divisoria + tirador táctil -->
+                    <div
+                      data-ba-divider
+                      class="absolute top-0 bottom-0 w-0.5 bg-brand-500 pointer-events-none"
+                      style="left: 50%;"
+                    >
+                      <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-brand-500 text-white font-bold text-xs flex items-center justify-center shadow-lg">
+                        ↔
+                      </div>
+                    </div>
+
+                    <!-- Input rango superpuesto (touch-action: pan-y evita conflicto con scroll vertical) -->
+                    <label class="sr-only" for={`ba-range-${proj.id}`}>
+                      Deslizar para comparar antes y después de {proj.title}
+                    </label>
+                    <input
+                      id={`ba-range-${proj.id}`}
+                      type="range"
+                      min="5"
+                      max="95"
+                      value="50"
+                      data-ba-input
+                      aria-label={`Comparar antes y después: ${proj.title}`}
+                      class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0"
+                    />
+                  </div>
+
+                  <!-- Barra de control inferior limpia -->
+                  <div class="flex items-center justify-between gap-4 pt-2 text-xs text-slate-500">
+                    <span class="font-mono-tech uppercase tracking-wider">Desliza sobre la foto para comparar</span>
+                    <div class="flex items-center gap-2">
+                      <button type="button" data-ba-preset="15" class="px-2.5 py-1 border border-slate-300 bg-white hover:border-slate-950 text-slate-800 font-medium cursor-pointer transition-colors">
+                        Ver Después
+                      </button>
+                      <button type="button" data-ba-preset="85" class="px-2.5 py-1 border border-slate-300 bg-white hover:border-slate-950 text-slate-800 font-medium cursor-pointer transition-colors">
+                        Ver Antes
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-slate-900 border border-slate-300 overflow-hidden">
+                  <img
+                    src={proj.imageAfterUrl}
+                    alt={proj.title}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    class="w-full h-full object-cover"
+                  />
+                  <span class="absolute bottom-3.5 right-3.5 px-2.5 py-1 bg-slate-950/90 text-slate-50 font-mono-tech text-[11px] uppercase tracking-wider">
+                    Resultado final
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <!-- Ficha Técnica Derecha (4 cols) -->
+            <div class="lg:col-span-4 bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 text-xs font-mono-tech text-slate-500">
+                  <span class="text-brand-600 font-semibold">0{idx + 1} · {proj.categoryLabel}</span>
+                  <span>{proj.city}</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-slate-950 leading-snug">
+                  {proj.title}
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  {proj.description}
+                </p>
+              </div>
+
+              <dl class="divide-y divide-slate-200 border-y border-slate-200 text-sm">
+                <div class="py-3 flex justify-between gap-4">
+                  <dt class="text-slate-500">Ubicación</dt>
+                  <dd class="font-medium text-slate-950 text-right">{proj.city}</dd>
+                </div>
+                <div class="py-3 flex justify-between gap-4">
+                  <dt class="text-slate-500">Duración</dt>
+                  <dd class="font-mono-tech text-xs sm:text-sm font-medium text-slate-950 text-right">{proj.duration}</dd>
+                </div>
+                <div class="py-3 flex justify-between gap-4">
+                  <dt class="text-slate-500">Oficios</dt>
+                  <dd class="font-medium text-slate-950 text-right">{proj.servicesIncluded.join(' · ')}</dd>
+                </div>
+              </dl>
+
+              <a
+                href="#presupuesto"
+                class="w-full py-3 px-5 bg-slate-950 hover:bg-brand-600 text-slate-50 text-sm font-semibold text-center transition-colors"
+              >
+                Pedir presupuesto similar →
+              </a>
+            </div>
+          </article>
+        ))}
+
+        <!-- Índice inferior de obras (sin cajas pesadas) -->
         {displayedProjects.length > 1 && (
           <div
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-slate-200 pt-4 gap-3"
             role="tablist"
-            aria-label="Seleccionar trabajo realizado"
+            aria-label="Seleccionar obra"
           >
             {displayedProjects.map((proj, idx) => (
               <button
@@ -102,442 +233,119 @@ const uniqueCategories = Array.from(
                 data-spotlight-tab={idx}
                 aria-selected={idx === 0 ? 'true' : 'false'}
                 class:list={[
-                  'spotlight-tab text-left p-4 border transition-colors cursor-pointer flex items-start gap-3',
+                  'spotlight-tab text-left py-3 px-3.5 border-l-2 transition-colors cursor-pointer',
                   idx === 0
-                    ? 'bg-slate-950 text-slate-50 border-slate-950 shadow-md'
-                    : 'bg-white text-slate-900 border-slate-300 hover:border-slate-950 shadow-sm',
+                    ? 'border-brand-500 bg-white text-slate-950'
+                    : 'border-slate-200 hover:border-slate-950 text-slate-600 hover:text-slate-950',
                 ]}
               >
-                <span
-                  class:list={[
-                    'text-xs font-bold px-2 py-0.5 flex-shrink-0 mt-0.5 tabular-nums',
-                    idx === 0 ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-900 border border-slate-300',
-                  ]}
-                >
-                  0{idx + 1}
+                <span class="block font-mono-tech text-[11px] text-slate-400 mb-0.5">
+                  0{idx + 1} · {proj.city}
                 </span>
-                <div class="min-w-0">
-                  <span class="block text-sm font-semibold truncate">{proj.title}</span>
-                  <span class="block text-xs opacity-75 truncate mt-0.5">
-                    {proj.city} • {proj.duration}
-                  </span>
-                </div>
+                <span class="block text-sm font-semibold truncate">{proj.title}</span>
               </button>
             ))}
           </div>
         )}
-
-        {displayedProjects.map((project, idx) => (
-          <article
-            data-spotlight-panel={idx}
-            class:list={[
-              'spotlight-panel meleria-panel overflow-hidden',
-              idx === 0 ? 'grid grid-cols-1 lg:grid-cols-12' : 'hidden',
-            ]}
-          >
-            <!-- Visor Izquierda -->
-            <div class="lg:col-span-7 flex flex-col bg-slate-950">
-              {project.imageBeforeUrl ? (
-                <>
-                  <div class="before-after-slider relative aspect-[16/10] w-full overflow-hidden select-none">
-                    <img
-                      src={project.imageAfterUrl}
-                      alt={`Resultado final: ${project.title}`}
-                      loading={idx === 0 ? 'eager' : 'lazy'}
-                      class="absolute inset-0 w-full h-full object-cover"
-                    />
-
-                    <div
-                      class="before-overlay absolute inset-0 overflow-hidden"
-                      style="clip-path: inset(0 50% 0 0);"
-                    >
-                      <img
-                        src={project.imageBeforeUrl}
-                        alt={`Estado anterior: ${project.title}`}
-                        loading={idx === 0 ? 'eager' : 'lazy'}
-                        class="absolute inset-0 w-full h-full object-cover"
-                      />
-                    </div>
-
-                    <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-slate-950/90 text-slate-50 text-xs font-semibold uppercase tracking-wider border border-white/25 pointer-events-none">
-                      Antes
-                    </span>
-                    <span class="absolute top-4 right-4 z-10 px-3 py-1 bg-brand-600 text-white text-xs font-semibold uppercase tracking-wider pointer-events-none">
-                      Después
-                    </span>
-
-                    <div
-                      class="slider-divider absolute inset-y-0 w-0.5 bg-slate-50 pointer-events-none z-10"
-                      style="left: 50%;"
-                    >
-                      <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 bg-slate-50 text-slate-950 shadow-lg border-2 border-brand-600 flex items-center justify-center text-xs font-bold">
-                        ↔
-                      </div>
-                    </div>
-
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      value="50"
-                      aria-label={`Deslizar para comparar antes y después de ${project.title}`}
-                      class="ba-range absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20 m-0"
-                    />
+      </div>
+    ) : (
+      <!-- Vista Galería Completa (/trabajos) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {displayedProjects.map((proj, idx) => (
+          <article class="bg-white border border-slate-200 flex flex-col">
+            {proj.imageBeforeUrl ? (
+              <div class="before-after-slider" data-ba-slider>
+                <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden select-none">
+                  <img src={proj.imageAfterUrl} alt={`Después: ${proj.title}`} loading="lazy" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+                  <span class="absolute bottom-3 right-3 px-2 py-0.5 bg-slate-950/90 text-slate-50 font-mono-tech text-[11px] uppercase pointer-events-none">Después</span>
+                  <div data-ba-before class="absolute inset-0 pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+                    <img src={proj.imageBeforeUrl} alt={`Antes: ${proj.title}`} loading="lazy" class="w-full h-full object-cover" />
+                    <span class="absolute bottom-3 left-3 px-2 py-0.5 bg-slate-50/95 text-slate-950 font-mono-tech text-[11px] uppercase">Antes</span>
                   </div>
-
-                  <div class="bg-slate-900 border-t border-white/15 px-4 py-3 flex items-center justify-between gap-3">
-                    <span class="text-xs sm:text-sm text-slate-300 hidden sm:inline">
-                      Desliza el comparador o alterna la vista:
-                    </span>
-                    <div class="grid grid-cols-3 sm:flex items-center gap-2 w-full sm:w-auto">
-                      <button
-                        type="button"
-                        data-ba-set="96"
-                        class="py-2 px-3.5 border border-white/25 hover:border-white text-slate-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer text-center"
-                      >
-                        Ver antes
-                      </button>
-                      <button
-                        type="button"
-                        data-ba-set="50"
-                        class="py-2 px-3.5 bg-brand-600 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-center"
-                      >
-                        50 / 50
-                      </button>
-                      <button
-                        type="button"
-                        data-ba-set="4"
-                        class="py-2 px-3.5 border border-white/25 hover:border-white text-slate-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer text-center"
-                      >
-                        Ver después
-                      </button>
-                    </div>
+                  <div data-ba-divider class="absolute top-0 bottom-0 w-0.5 bg-brand-500 pointer-events-none" style="left: 50%;">
+                    <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 bg-brand-500 text-white font-bold text-xs flex items-center justify-center">↔</div>
                   </div>
-                </>
-              ) : (
-                <>
-                  <div class="relative aspect-[16/10] w-full overflow-hidden">
-                    <img
-                      src={project.imageAfterUrl}
-                      alt={project.title}
-                      loading="lazy"
-                      class="w-full h-full object-cover"
-                    />
-                    <span class="absolute top-4 right-4 px-3 py-1 bg-slate-950/90 text-slate-50 border border-brand-500 text-xs font-semibold uppercase tracking-wider">
-                      Obra entregada
-                    </span>
-                  </div>
-                  <div class="bg-slate-900 border-t border-white/15 px-4 py-3 text-xs sm:text-sm text-slate-300 flex items-center justify-between">
-                    <span>Intervención ejecutada por equipo propio</span>
-                    <span class="text-brand-400 font-semibold">Entregado en plazo</span>
-                  </div>
-                </>
-              )}
-            </div>
-
-            <!-- Ficha Técnica Derecha en Blanco Puro -->
-            <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-white border-t lg:border-t-0 lg:border-l border-slate-200">
-              <div class="space-y-5">
-                <div>
-                  <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 block mb-2">
-                    {project.categoryLabel}
-                  </span>
-                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 leading-snug">
-                    {project.title}
-                  </h3>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 bg-slate-50 border border-slate-200 p-4">
-                  <div>
-                    <span class="block text-xs font-medium uppercase tracking-wider text-slate-500">Ubicación</span>
-                    <strong class="text-sm sm:text-base font-bold text-slate-950 block mt-0.5">
-                      {project.city}
-                    </strong>
-                  </div>
-                  <div class="border-l border-slate-300 pl-4">
-                    <span class="block text-xs font-medium uppercase tracking-wider text-slate-500">Duración</span>
-                    <strong class="text-sm sm:text-base font-bold text-slate-950 block mt-0.5">
-                      {project.duration}
-                    </strong>
-                  </div>
-                </div>
-
-                <div>
-                  <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 mb-1.5">
-                    Memoria de intervención
-                  </span>
-                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div>
-                  <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 mb-2">
-                    Oficios coordinados
-                  </span>
-                  <div class="flex flex-wrap gap-2">
-                    {project.servicesIncluded.map((tag) => (
-                      <span class="text-xs sm:text-sm font-medium px-3 py-1 bg-slate-50 border border-slate-300 text-slate-900">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <input type="range" min="5" max="95" value="50" data-ba-input aria-label={`Comparar ${proj.title}`} class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0" />
                 </div>
               </div>
+            ) : (
+              <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden">
+                <img src={proj.imageAfterUrl} alt={proj.title} loading="lazy" class="w-full h-full object-cover" />
+              </div>
+            )}
 
-              <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <span class="text-xs sm:text-sm text-slate-600">
-                  Garantía legal y Seguro RC
-                </span>
-                <button
-                  type="button"
-                  data-quote-project-category={project.categoryLabel}
-                  data-quote-project-title={project.title}
-                  class="px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
-                >
-                  <span>Solicitar proyecto similar</span>
-                  <Icon name="chevron-right" class="w-4 h-4" />
-                </button>
+            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs font-mono-tech text-slate-500 mb-1.5">
+                  <span class="text-brand-600 font-semibold">0{idx + 1} · {proj.categoryLabel}</span>
+                  <span>{proj.city}</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-950 mb-1.5">{proj.title}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">{proj.description}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span>{proj.servicesIncluded.join(' · ')}</span>
+                <span class="font-mono-tech">{proj.duration}</span>
               </div>
             </div>
           </article>
         ))}
-      </div>
-    ) : (
-      <!-- MODO GALERÍA COMPLETA (/trabajos) -->
-      <div>
-        {uniqueCategories.length > 1 && (
-          <div class="flex flex-wrap gap-2 mb-8" id="portfolio-filters">
-            <button
-              type="button"
-              data-filter="all"
-              class="portfolio-filter-btn px-4 py-2 text-sm font-semibold bg-slate-950 text-slate-50 cursor-pointer"
-            >
-              Todos ({displayedProjects.length})
-            </button>
-            {uniqueCategories.map(([slug, label]) => (
-              <button
-                type="button"
-                data-filter={slug}
-                class="portfolio-filter-btn px-4 py-2 text-sm font-medium bg-white border border-slate-300 text-slate-900 hover:border-slate-950 cursor-pointer"
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {displayedProjects.map((project) => (
-            <article
-              data-category={project.categorySlug}
-              class="portfolio-card meleria-panel overflow-hidden flex flex-col"
-            >
-              {project.imageBeforeUrl ? (
-                <div class="bg-slate-950">
-                  <div class="before-after-slider relative aspect-[16/10] select-none overflow-hidden">
-                    <img
-                      src={project.imageAfterUrl}
-                      alt={`Resultado final: ${project.title}`}
-                      loading="lazy"
-                      class="absolute inset-0 w-full h-full object-cover"
-                    />
-                    <div
-                      class="before-overlay absolute inset-0 overflow-hidden"
-                      style="clip-path: inset(0 50% 0 0);"
-                    >
-                      <img
-                        src={project.imageBeforeUrl}
-                        alt={`Estado anterior: ${project.title}`}
-                        loading="lazy"
-                        class="absolute inset-0 w-full h-full object-cover"
-                      />
-                    </div>
-                    <span class="absolute top-3 left-3 z-10 px-2.5 py-1 bg-slate-950/90 text-slate-50 text-xs font-semibold uppercase pointer-events-none">
-                      Antes
-                    </span>
-                    <span class="absolute top-3 right-3 z-10 px-2.5 py-1 bg-brand-600 text-white text-xs font-semibold uppercase pointer-events-none">
-                      Después
-                    </span>
-                    <div
-                      class="slider-divider absolute inset-y-0 w-0.5 bg-slate-50 pointer-events-none z-10"
-                      style="left: 50%;"
-                    >
-                      <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 bg-slate-50 text-slate-950 shadow border-2 border-brand-600 flex items-center justify-center text-xs font-bold">
-                        ↔
-                      </div>
-                    </div>
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      value="50"
-                      aria-label={`Comparar antes y después de ${project.title}`}
-                      class="ba-range absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20 m-0"
-                    />
-                  </div>
-                  <div class="bg-slate-900 border-t border-white/15 px-3 py-2.5 grid grid-cols-3 gap-2">
-                    <button type="button" data-ba-set="96" class="py-1.5 border border-white/25 text-slate-200 text-xs font-medium cursor-pointer">
-                      Antes
-                    </button>
-                    <button type="button" data-ba-set="50" class="py-1.5 bg-brand-600 text-white text-xs font-semibold cursor-pointer">
-                      50 / 50
-                    </button>
-                    <button type="button" data-ba-set="4" class="py-1.5 border border-white/25 text-slate-200 text-xs font-medium cursor-pointer">
-                      Después
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div class="relative aspect-[16/10] bg-slate-950 overflow-hidden">
-                  <img
-                    src={project.imageAfterUrl}
-                    alt={project.title}
-                    loading="lazy"
-                    class="w-full h-full object-cover"
-                  />
-                </div>
-              )}
-
-              <div class="p-6 flex-grow flex flex-col justify-between gap-5 bg-white">
-                <div>
-                  <div class="flex items-center justify-between text-xs text-slate-600 mb-2">
-                    <span class="font-semibold text-brand-600 uppercase tracking-wider">
-                      {project.categoryLabel}
-                    </span>
-                    <span>{project.city} • {project.duration}</span>
-                  </div>
-                  <h3 class="text-lg sm:text-xl font-bold text-slate-950 mb-2">{project.title}</h3>
-                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed">{project.description}</p>
-                </div>
-
-                <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                  <div class="flex flex-wrap gap-1.5">
-                    {project.servicesIncluded.map((tag) => (
-                      <span class="text-xs font-medium px-2.5 py-1 bg-slate-50 border border-slate-300 text-slate-900">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <a href="#presupuesto" class="text-sm font-semibold text-brand-600 hover:text-brand-700">
-                    Solicitar similar →
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
       </div>
     )}
   </div>
 </section>
 
 <script>
+  // Inicializa todos los comparadores Antes / Después
+  document.querySelectorAll<HTMLElement>('[data-ba-slider]').forEach((slider) => {
+    const input = slider.querySelector<HTMLInputElement>('[data-ba-input]');
+    const before = slider.querySelector<HTMLElement>('[data-ba-before]');
+    const divider = slider.querySelector<HTMLElement>('[data-ba-divider]');
+    const presets = slider.querySelectorAll<HTMLButtonElement>('[data-ba-preset]');
+
+    function updatePosition(val: number) {
+      const clamped = Math.max(5, Math.min(95, val));
+      if (before) before.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      if (divider) divider.style.left = `${clamped}%`;
+      if (input) input.value = String(clamped);
+    }
+
+    input?.addEventListener('input', () => updatePosition(Number(input.value)));
+    presets.forEach((btn) => {
+      btn.addEventListener('click', () => updatePosition(Number(btn.dataset.baPreset || 50)));
+    });
+  });
+
+  // Navegación entre obras en modo Spotlight
   document.querySelectorAll<HTMLElement>('[data-portfolio-root]').forEach((root) => {
-    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-spotlight-tab]');
     const panels = root.querySelectorAll<HTMLElement>('[data-spotlight-panel]');
-    const counter = root.querySelector<HTMLElement>('[data-proj-counter]');
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-spotlight-tab]');
     const prevBtn = root.querySelector<HTMLButtonElement>('[data-proj-prev]');
     const nextBtn = root.querySelector<HTMLButtonElement>('[data-proj-next]');
-    let activeIdx = 0;
+    const counter = root.querySelector<HTMLElement>('[data-proj-counter]');
 
-    function showProject(idx: number) {
-      if (panels.length === 0) return;
-      activeIdx = (idx + panels.length) % panels.length;
+    if (panels.length <= 1) return;
+    let current = 0;
 
-      panels.forEach((panel, i) => {
-        if (i === activeIdx) {
-          panel.classList.remove('hidden');
-          panel.classList.add('grid', 'grid-cols-1', 'lg:grid-cols-12');
-        } else {
-          panel.classList.add('hidden');
-          panel.classList.remove('grid', 'grid-cols-1', 'lg:grid-cols-12');
-        }
+    function showProject(index: number) {
+      current = (index + panels.length) % panels.length;
+      panels.forEach((p, i) => p.classList.toggle('hidden', i !== current));
+      tabs.forEach((t, i) => {
+        const active = i === current;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.className = active
+          ? 'spotlight-tab text-left py-3 px-3.5 border-l-2 transition-colors cursor-pointer border-brand-500 bg-white text-slate-950'
+          : 'spotlight-tab text-left py-3 px-3.5 border-l-2 transition-colors cursor-pointer border-slate-200 hover:border-slate-950 text-slate-600 hover:text-slate-950';
       });
-
-      tabs.forEach((tab, i) => {
-        const active = i === activeIdx;
-        tab.setAttribute('aria-selected', active ? 'true' : 'false');
-        tab.className = active
-          ? 'spotlight-tab text-left p-4 border transition-colors cursor-pointer flex items-start gap-3 bg-slate-950 text-slate-50 border-slate-950 shadow-md'
-          : 'spotlight-tab text-left p-4 border transition-colors cursor-pointer flex items-start gap-3 bg-white text-slate-900 border-slate-300 hover:border-slate-950 shadow-sm';
-        const badge = tab.querySelector('span');
-        if (badge) {
-          badge.className = active
-            ? 'text-xs font-bold px-2 py-0.5 flex-shrink-0 mt-0.5 tabular-nums bg-brand-600 text-white'
-            : 'text-xs font-bold px-2 py-0.5 flex-shrink-0 mt-0.5 tabular-nums bg-slate-100 text-slate-900 border border-slate-300';
-        }
-      });
-
       if (counter) {
-        counter.textContent = `${activeIdx + 1} / ${panels.length}`;
+        counter.textContent = `0${current + 1} / 0${panels.length}`;
       }
     }
 
     tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        showProject(Number(tab.dataset.spotlightTab || 0));
-      });
+      tab.addEventListener('click', () => showProject(Number(tab.dataset.spotlightTab || 0)));
     });
-    prevBtn?.addEventListener('click', () => showProject(activeIdx - 1));
-    nextBtn?.addEventListener('click', () => showProject(activeIdx + 1));
-
-    root.querySelectorAll<HTMLElement>('article').forEach((card) => {
-      const range = card.querySelector<HTMLInputElement>('.ba-range');
-      const beforeOverlay = card.querySelector<HTMLElement>('.before-overlay');
-      const divider = card.querySelector<HTMLElement>('.slider-divider');
-
-      function setPos(val: number) {
-        if (range) range.value = String(val);
-        if (beforeOverlay) beforeOverlay.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
-        if (divider) divider.style.left = `${val}%`;
-      }
-
-      range?.addEventListener('input', () => setPos(Number(range.value)));
-
-      card.querySelectorAll<HTMLButtonElement>('[data-ba-set]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          setPos(Number(btn.dataset.baSet || 50));
-        });
-      });
-    });
-
-    root.querySelectorAll<HTMLButtonElement>('[data-quote-project-category]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const category = btn.dataset.quoteProjectCategory || '';
-        const title = btn.dataset.quoteProjectTitle || '';
-        const select = document.getElementById('serviceCategory') as HTMLSelectElement | null;
-        const desc = document.getElementById('projectDescription') as HTMLTextAreaElement | null;
-        if (select && category) {
-          Array.from(select.options).forEach((opt) => {
-            if (opt.value.toLowerCase() === category.toLowerCase()) {
-              select.value = opt.value;
-            }
-          });
-        }
-        if (desc && !desc.value && title) {
-          desc.value = `Me interesa un presupuesto similar a: "${title}". `;
-        }
-        document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    const filterBtns = root.querySelectorAll<HTMLButtonElement>('.portfolio-filter-btn');
-    const gridCards = root.querySelectorAll<HTMLElement>('.portfolio-card');
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const selected = btn.dataset.filter || 'all';
-        filterBtns.forEach((b) => {
-          b.className =
-            b === btn
-              ? 'portfolio-filter-btn px-4 py-2 text-sm font-semibold bg-slate-950 text-slate-50 cursor-pointer'
-              : 'portfolio-filter-btn px-4 py-2 text-sm font-medium bg-white border border-slate-300 text-slate-900 hover:border-slate-950 cursor-pointer';
-        });
-        gridCards.forEach((card) => {
-          const match = selected === 'all' || card.dataset.category === selected;
-          card.classList.toggle('hidden', !match);
-        });
-      });
-    });
+    prevBtn?.addEventListener('click', () => showProject(current - 1));
+    nextBtn?.addEventListener('click', () => showProject(current + 1));
   });
 </script>

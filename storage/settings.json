@@ -43,9 +43,9 @@
     "googleBusinessMapUrl": "https://maps.google.com/?q=Barcelona"
   },
   "whatsappTemplates": {
-    "emergency": "Hola Meleria Grup, tengo una avería urgente en Barcelona o alrededores. Necesito asistencia prioritaria.",
-    "budget": "Hola Meleria Grup, me pongo en contacto desde vuestra web para solicitar información y presupuesto.",
-    "general": "Hola Meleria Grup, me gustaría consultar vuestros servicios de reformas e instalaciones."
+    "emergency": "Hola, tengo una avería y necesito que me ayudéis.",
+    "budget": "Hola, me gustaría pedir presupuesto para un trabajo.",
+    "general": "Hola, os escribo desde la web de Meleria Grup para hacer una consulta."
   },
   "design": {
     "themePreset": "corporate-slate",

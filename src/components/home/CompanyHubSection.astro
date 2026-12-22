@@ -1,15 +1,30 @@
 ---
 import { getSiteSettings } from '@/lib/store';
-import { SHOW_PORTFOLIO_PUBLICLY } from '@/config/businessInfo';
 import Icon from '@/components/common/Icon.astro';
 
 const settings = await getSiteSettings();
 
 const processSteps = [
-  { num: '01', title: 'Contacto o fotografías', desc: 'Escríbenos por WhatsApp, llámanos o adjunta hasta 3 fotos del espacio o avería en el formulario.' },
-  { num: '02', title: 'Visita y medición', desc: 'Evaluación técnica en obra y asesoramiento directo sobre materiales y soluciones en Barcelona.' },
-  { num: '03', title: 'Presupuesto cerrado', desc: 'Partidas desglosadas por escrito y coordinadas por un único responsable técnico.' },
-  { num: '04', title: 'Ejecución y garantía', desc: 'Entrega limpia dentro del plazo acordado, con Seguro de Responsabilidad Civil y garantía legal.' },
+  {
+    num: '01',
+    title: 'Nos cuentas o mandas fotos',
+    desc: 'Llámanos, escríbenos por WhatsApp o envía hasta 3 fotos desde el formulario.',
+  },
+  {
+    num: '02',
+    title: 'Visitamos y medimos',
+    desc: 'Vemos el espacio contigo en Barcelona o alrededores y definimos materiales y solución.',
+  },
+  {
+    num: '03',
+    title: 'Presupuesto cerrado',
+    desc: 'Te pasamos las partidas claras por escrito antes de empezar, sin sorpresas.',
+  },
+  {
+    num: '04',
+    title: 'Ejecución y entrega limpia',
+    desc: 'Cumplimos fechas, entregamos todo recogido y con su factura y garantía.',
+  },
 ];
 
 const bcnDistricts = [
@@ -26,348 +41,156 @@ const bcnDistricts = [
 ];
 ---
 
-<section
-  id="conoce-meleria"
-  class:list={[
-    'py-14 sm:py-20 border-b border-slate-300 scroll-mt-20',
-    SHOW_PORTFOLIO_PUBLICLY ? 'bg-slate-50' : 'bg-slate-100',
-  ]}
->
+<section id="conoce-meleria" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-8">
-      <div>
-        <span class="meleria-eyebrow mb-2">
-          Respaldo Legal, Fincas, Método y Zonas
-        </span>
-        <h2 class="meleria-h2 text-slate-900 uppercase">
-          POR QUÉ ELEGIR A {settings.branding.commercialName.toUpperCase()}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Columna Editorial Izquierda (Sticky en Desktop — mismo ritmo que Servicios) -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-5" data-reveal>
+        <div class="flex items-center gap-2.5 text-xs font-mono-tech uppercase tracking-[0.18em] text-slate-500">
+          <span class="w-2 h-2 bg-brand-500 flex-shrink-0"></span>
+          <span>Sobre {settings.branding.commercialName}</span>
+        </div>
+
+        <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-950 tracking-tight leading-tight">
+          Hacemos el trabajo bien hecho, sin rodeos.
         </h2>
-      </div>
 
-      <!-- Pestañas sobre riel piedra para que destaquen claramente -->
-      <div
-        class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 border border-slate-300"
-        role="tablist"
-      >
-        <button
-          type="button"
-          data-hub-tab="garantias"
-          class="hub-tab-btn px-4 py-2.5 text-sm font-semibold bg-slate-950 text-slate-50 cursor-pointer transition-colors text-center"
-        >
-          Seguro y Garantía
-        </button>
-        <button
-          type="button"
-          data-hub-tab="empresas"
-          class="hub-tab-btn px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-white hover:text-slate-950 cursor-pointer transition-colors text-center"
-        >
-          Fincas y Empresas
-        </button>
-        <button
-          type="button"
-          data-hub-tab="proceso"
-          class="hub-tab-btn px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-white hover:text-slate-950 cursor-pointer transition-colors text-center"
-        >
-          Método en 4 pasos
-        </button>
-        <button
-          type="button"
-          data-hub-tab="zonas"
-          class="hub-tab-btn px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-white hover:text-slate-950 cursor-pointer transition-colors text-center"
-        >
-          Zonas Barcelona
-        </button>
-        <button
-          type="button"
-          data-hub-tab="nosotros"
-          class="hub-tab-btn col-span-2 sm:col-span-1 px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-white hover:text-slate-950 cursor-pointer transition-colors text-center"
-        >
-          Quiénes somos
-        </button>
-      </div>
-    </div>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          En <strong class="text-slate-950 font-semibold">{settings.branding.commercialName}</strong> nos encargamos de todo el proceso con equipo propio: presupuesto claro, trato directo y acabados cuidados en {settings.branding.serviceArea}.
+        </p>
 
-    <!-- PANEL 1: SEGURO RC Y GARANTÍAS -->
-    <div id="garantias" data-hub-panel="garantias" class="hub-panel">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-5 meleria-panel p-6 sm:p-8 border-t-4 border-t-brand-500 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 block mb-2">
-              01 • Cobertura Aseguradora
-            </span>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">
-              Seguro de Responsabilidad Civil
-            </h3>
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-              {settings.trustAndLegal.insuranceStatement}
-            </p>
-          </div>
-          <span class="mt-6 pt-4 border-t border-slate-200 text-xs sm:text-sm font-semibold text-slate-900">
-            Póliza activa para viviendas, comunidades y locales comerciales
-          </span>
-        </div>
-
-        <div class="lg:col-span-5 meleria-panel p-6 sm:p-8 border-t-4 border-t-slate-950 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-600 block mb-2">
-              02 • Respaldo Normativo
-            </span>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">
-              Garantía Legal en Cada Intervención
-            </h3>
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-              {settings.trustAndLegal.warrantyStatement}
-            </p>
-          </div>
-          <span class="mt-6 pt-4 border-t border-slate-200 text-xs sm:text-sm font-semibold text-slate-900">
-            Facturación reglamentaria y cumplimiento de normativa vigente
-          </span>
-        </div>
-
-        <div class="lg:col-span-2 grid grid-cols-3 lg:grid-cols-1 gap-3">
-          <div class="p-4 bg-slate-950 text-slate-50 border-l-4 border-brand-500 flex flex-col justify-center">
-            <strong class="text-base sm:text-lg font-extrabold text-slate-50">7 Oficios</strong>
-            <span class="text-xs text-slate-400 mt-0.5">Un solo contacto</span>
-          </div>
-          <div class="p-4 bg-slate-950 text-slate-50 border-l-4 border-brand-500 flex flex-col justify-center">
-            <strong class="text-base sm:text-lg font-extrabold text-slate-50">Cerrado</strong>
-            <span class="text-xs text-slate-400 mt-0.5">Sin sobrecostes</span>
-          </div>
-          <div class="p-4 bg-slate-950 text-slate-50 border-l-4 border-brand-500 flex flex-col justify-center">
-            <strong class="text-base sm:text-lg font-extrabold text-slate-50">Barcelona</strong>
-            <span class="text-xs text-slate-400 mt-0.5">Área Metropolitana</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PANEL 2: COMUNIDADES Y EMPRESAS -->
-    <div id="empresas-comunidades" data-hub-panel="empresas" class="hub-panel hidden">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="meleria-panel border-t-4 border-t-brand-500 p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Administradores y Juntas</span>
-            <h3 class="text-xl font-bold text-slate-900 mt-1 mb-4">Comunidades de Propietarios</h3>
-            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 mb-6">
-              <li class="flex items-start gap-2.5"><span class="w-3 h-[2px] bg-brand-500 mt-2.5 flex-shrink-0"></span>Bajantes, montantes y filtraciones</li>
-              <li class="flex items-start gap-2.5"><span class="w-3 h-[2px] bg-brand-500 mt-2.5 flex-shrink-0"></span>Cuadros comunitarios e iluminación LED</li>
-              <li class="flex items-start gap-2.5"><span class="w-3 h-[2px] bg-brand-500 mt-2.5 flex-shrink-0"></span>Pintura de vestíbulos y mantenimiento</li>
-            </ul>
-          </div>
-          <button
-            type="button"
-            data-b2b-client="comunidad"
-            class="w-full py-3 px-4 bg-slate-900 hover:bg-brand-600 text-slate-50 text-sm font-semibold transition-colors cursor-pointer"
-          >
-            Solicitar propuesta para comunidad →
-          </button>
-        </div>
-
-        <div class="meleria-panel border-t-4 border-t-slate-950 p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">Negocios y Retail</span>
-            <h3 class="text-xl font-bold text-slate-900 mt-1 mb-4">Locales Comerciales</h3>
-            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 mb-6">
-              <li class="flex items-start gap-2.5"><span class="w-3 h-[2px] bg-brand-500 mt-2.5 flex-shrink-0"></span>Reparaciones sin detener tu actividad</li>
-              <li class="flex items-start gap-2.5"><span class="w-3 h-[2px] bg-brand-500 mt-2.5 flex-shrink-0"></span>Adecuación y reformas de apertura</li>
-              <li class="flex items-start gap-2.5"><span class="w-3 h-[2px] bg-brand-500 mt-2.5 flex-shrink-0"></span>Climatización e iluminación técnica</li>
-            </ul>
-          </div>
-          <button
-            type="button"
-            data-b2b-client="empresa"
-            class="w-full py-3 px-4 bg-slate-900 hover:bg-brand-600 text-slate-50 text-sm font-semibold transition-colors cursor-pointer"
-          >
-            Solicitar propuesta para local →
-          </button>
-        </div>
-
-        <div class="meleria-panel border-t-4 border-t-brand-500 p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Sedes y Despachos</span>
-            <h3 class="text-xl font-bold text-slate-900 mt-1 mb-4">Oficinas y Empresas</h3>
-            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 mb-6">
-              <li class="flex items-start gap-2.5"><span class="w-3 h-[2px] bg-brand-500 mt-2.5 flex-shrink-0"></span>Tabiquería en Pladur y pavimentos</li>
-              <li class="flex items-start gap-2.5"><span class="w-3 h-[2px] bg-brand-500 mt-2.5 flex-shrink-0"></span>Climatización Inverter por conductos</li>
-              <li class="flex items-start gap-2.5"><span class="w-3 h-[2px] bg-brand-500 mt-2.5 flex-shrink-0"></span>Mantenimiento periódico programado</li>
-            </ul>
-          </div>
-          <button
-            type="button"
-            data-b2b-client="empresa"
-            class="w-full py-3 px-4 bg-slate-900 hover:bg-brand-600 text-slate-50 text-sm font-semibold transition-colors cursor-pointer"
-          >
-            Solicitar propuesta para oficina →
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- PANEL 3: MÉTODO EN 4 PASOS -->
-    <div data-hub-panel="proceso" class="hub-panel hidden">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {processSteps.map((step) => (
-          <div class="p-6 meleria-panel border-t-4 border-t-brand-500">
-            <span class="block text-2xl font-extrabold text-brand-600 mb-3 tabular-nums">
-              {step.num}
-            </span>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">{step.title}</h3>
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">{step.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- PANEL 4: ZONAS DE COBERTURA -->
-    <div data-hub-panel="zonas" class="hub-panel hidden">
-      <div class="meleria-panel p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div>
-          <span class="block text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 mb-3">
-            Barcelona Capital — 10 Distritos (selecciona tu zona)
-          </span>
-          <div class="flex flex-wrap gap-2">
-            {bcnDistricts.map((dist) => (
-              <button
-                type="button"
-                data-pick-city="Barcelona"
-                data-pick-district={dist}
-                class="px-3.5 py-2 bg-slate-100 hover:bg-slate-950 hover:text-slate-50 border border-slate-300 text-sm font-medium text-slate-900 transition-colors cursor-pointer"
-              >
-                {dist}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div class="lg:border-l lg:border-slate-200 lg:pl-8">
-          <span class="block text-xs font-semibold uppercase tracking-[0.18em] text-slate-600 mb-3">
-            Área Metropolitana — Desplazamiento directo
-          </span>
-          <div class="flex flex-wrap gap-2">
-            {settings.contact.coverageCities
-              .filter((c) => c !== 'Barcelona')
-              .map((city) => (
-                <button
-                  type="button"
-                  data-pick-city={city}
-                  class="px-3.5 py-2 bg-slate-100 hover:bg-brand-600 hover:text-white border border-slate-300 text-sm font-medium text-slate-900 transition-colors cursor-pointer"
-                >
-                  {city}
-                </button>
-              ))}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PANEL 5: QUIÉNES SOMOS -->
-    <div id="quienes-somos" data-hub-panel="nosotros" class="hub-panel hidden">
-      <div class="meleria-panel p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-4 bg-slate-950 p-8 border-t-4 border-brand-500 flex flex-col items-center justify-center text-center">
-          <picture>
-            <source srcset="/brand/logo-vertical-dark.webp" type="image/webp" />
-            <img
-              src="/brand/logo-vertical-dark.png"
-              alt={settings.branding.commercialName}
-              width="260"
-              height="167"
-              loading="lazy"
-              class="w-48 sm:w-56 h-auto object-contain"
-            />
-          </picture>
-        </div>
-        <div class="lg:col-span-5 space-y-3 text-base text-slate-700 leading-relaxed">
-          <span class="meleria-eyebrow">Sobre {settings.branding.commercialName}</span>
-          <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
-            {settings.branding.slogan} — {settings.branding.serviceArea}
-          </h3>
-          <p>
-            Somos una firma especializada en <strong>reformas, instalaciones, reparaciones y mantenimiento integral</strong>. Centralizamos todos los oficios en un único equipo organizado para simplificar cualquier obra en tu vivienda, finca o local.
-          </p>
-          <p>
-            Trabajamos con seguro de responsabilidad civil activo, presupuestos claros por partidas y cumplimiento estricto de plazos y garantías legales.
-          </p>
-        </div>
-        <div class="lg:col-span-3 flex flex-col gap-3">
+        <div class="pt-4 border-t border-slate-200 flex flex-col gap-2.5 text-sm">
           <a
-            href="#presupuesto"
-            class="px-5 py-3.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold text-center transition-colors"
+            href={`tel:${settings.contact.phone}`}
+            class="font-mono-tech font-semibold text-slate-950 hover:text-brand-600 transition-colors"
           >
-            Pedir presupuesto online
+            Tel. {settings.contact.phoneDisplay}
           </a>
           <a
             href={`https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.general)}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="px-5 py-3.5 bg-slate-900 hover:bg-slate-800 text-slate-50 text-sm font-semibold text-center transition-colors inline-flex items-center justify-center gap-2"
+            class="inline-flex items-center gap-2 font-semibold text-slate-900 hover:text-emerald-700 transition-colors"
           >
-            <Icon name="whatsapp" class="w-4 h-4 text-emerald-400 flex-shrink-0" />
+            <Icon name="whatsapp" class="w-4 h-4 text-emerald-600" />
             <span>Escribir por WhatsApp</span>
           </a>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Capítulos Editoriales con Hairlines -->
+      <div class="lg:col-span-8 border-t border-slate-200 divide-y divide-slate-200">
+        <!-- 01 · Cómo trabajamos -->
+        <div class="py-9 sm:py-11 space-y-6" data-reveal>
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-950">
+              Cómo trabajamos
+            </h3>
+            <span class="font-mono-tech text-xs text-slate-400">01 / 04</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+            {processSteps.map((step) => (
+              <div class="border-t border-slate-200 pt-4 space-y-1.5">
+                <span class="font-mono-tech text-xs font-semibold text-brand-600 block">
+                  {step.num}
+                </span>
+                <h4 class="font-display font-semibold text-base text-slate-950">
+                  {step.title}
+                </h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  {step.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- 02 · Viviendas, comunidades y locales -->
+        <div class="py-9 sm:py-11 space-y-6" data-reveal>
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-950">
+              Viviendas, comunidades y locales
+            </h3>
+            <span class="font-mono-tech text-xs text-slate-400">02 / 04</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="bg-white border border-slate-200 p-5 space-y-2">
+              <h4 class="font-display font-semibold text-base text-slate-950">Viviendas</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Fontanería, electricidad, pladur, retirada de gotelé, pintura, carpintería y montaje de muebles.
+              </p>
+            </div>
+            <div class="bg-white border border-slate-200 p-5 space-y-2">
+              <h4 class="font-display font-semibold text-base text-slate-950">Comunidades</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Bajantes, impermeabilizaciones de cubiertas, alumbrado de escaleras y pintura de fincas.
+              </p>
+            </div>
+            <div class="bg-white border border-slate-200 p-5 space-y-2">
+              <h4 class="font-display font-semibold text-base text-slate-950">Locales y oficinas</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Adecuación de espacios, climatización, tabiquería en pladur, cuadros eléctricos y mobiliario.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 · Seguro y garantía -->
+        <div class="py-9 sm:py-11 space-y-5" data-reveal>
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-950">
+              Seguro de Responsabilidad Civil y garantía
+            </h3>
+            <span class="font-mono-tech text-xs text-slate-400">03 / 04</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="border-l-2 border-brand-500 pl-4 space-y-1.5">
+              <h4 class="font-display font-semibold text-base text-slate-950">Seguro RC en vigor</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Trabajamos cubiertos con seguro de responsabilidad civil en viviendas, fincas y locales comerciales.
+              </p>
+            </div>
+            <div class="border-l-2 border-slate-950 pl-4 space-y-1.5">
+              <h4 class="font-display font-semibold text-base text-slate-950">Factura y garantía legal</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Cada trabajo se entrega con factura oficial y la garantía que marca la normativa vigente.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 · Zonas de trabajo -->
+        <div class="py-9 sm:py-11 space-y-6" data-reveal>
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-950">
+              Barcelona y alrededores
+            </h3>
+            <span class="font-mono-tech text-xs text-slate-400">04 / 04</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+            <div>
+              <span class="font-mono-tech text-xs uppercase tracking-wider text-slate-500 block mb-2.5">
+                Barcelona ciudad
+              </span>
+              <p class="text-slate-700 leading-relaxed">
+                {bcnDistricts.join(' · ')}
+              </p>
+            </div>
+            <div>
+              <span class="font-mono-tech text-xs uppercase tracking-wider text-slate-500 block mb-2.5">
+                Área Metropolitana
+              </span>
+              <p class="text-slate-700 leading-relaxed">
+                {settings.contact.coverageCities.filter((c) => c !== 'Barcelona').join(' · ')}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
-
-<script>
-  const hubBtns = document.querySelectorAll<HTMLButtonElement>('[data-hub-tab]');
-  const hubPanels = document.querySelectorAll<HTMLElement>('[data-hub-panel]');
-
-  function activateHubTab(tabId: string) {
-    hubBtns.forEach((b) => {
-      const active = b.dataset.hubTab === tabId;
-      const spanTwo = b.dataset.hubTab === 'nosotros' ? ' col-span-2 sm:col-span-1' : '';
-      b.className =
-        (active
-          ? 'hub-tab-btn px-4 py-2.5 text-sm font-semibold bg-slate-950 text-slate-50 cursor-pointer transition-colors text-center'
-          : 'hub-tab-btn px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-white hover:text-slate-950 cursor-pointer transition-colors text-center') +
-        spanTwo;
-    });
-    hubPanels.forEach((p) => {
-      p.classList.toggle('hidden', p.dataset.hubPanel !== tabId);
-    });
-  }
-
-  hubBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.hubTab) activateHubTab(btn.dataset.hubTab);
-    });
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('[data-b2b-client]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const clientVal = btn.dataset.b2bClient || 'empresa';
-      const clientSel = document.getElementById('clientType') as HTMLSelectElement | null;
-      const servSel = document.getElementById('serviceCategory') as HTMLSelectElement | null;
-      if (clientSel) clientSel.value = clientVal;
-      if (servSel && !servSel.value) {
-        servSel.value = 'Mantenimiento y Reparaciones Generales';
-      }
-      document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth' });
-    });
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('[data-pick-city]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const city = btn.dataset.pickCity || 'Barcelona';
-      const dist = btn.dataset.pickDistrict || '';
-      const citySel = document.getElementById('locationCity') as HTMLSelectElement | null;
-      const desc = document.getElementById('projectDescription') as HTMLTextAreaElement | null;
-      if (citySel) citySel.value = city;
-      if (dist && desc && !desc.value) {
-        desc.value = `Zona: Distrito de ${dist} (Barcelona). `;
-      }
-      document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth' });
-    });
-  });
-
-  function checkHashForHub() {
-    const h = window.location.hash;
-    if (h === '#empresas-comunidades') activateHubTab('empresas');
-    if (h === '#quienes-somos') activateHubTab('nosotros');
-    if (h === '#garantias') activateHubTab('garantias');
-  }
-  window.addEventListener('hashchange', checkHashForHub);
-  checkHashForHub();
-</script>
