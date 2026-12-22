@@ -10,19 +10,19 @@ import { SHOW_PORTFOLIO_PUBLICLY } from '@/config/businessInfo';
 ---
 
 <Layout>
-  <!-- 1. Hero Condensado + Buscador Inteligente con Corrección Fonética/Difusa -->
+  <!-- 1. Hero Editorial con Masthead MELERIA GRUP + Buscador Inteligente -->
   <Hero />
 
-  <!-- 2. Consola Interactiva de Urgencias y Averías Prioritarias -->
-  <EmergencySection />
-
-  <!-- 3. Matriz Técnica Interactiva de las 9 Especialidades -->
+  <!-- 2. Índice Editorial 01–09 de Especialidades + Combinador Multioficio -->
   <ServicesSection />
 
-  <!-- 4. Visor Maestro de Trabajos Realizados y Antes / Después (oculto temporalmente sin borrar) -->
+  <!-- 3. Visor Maestro de Trabajos Realizados y Antes / Después (controlado por SHOW_PORTFOLIO_PUBLICLY) -->
   {SHOW_PORTFOLIO_PUBLICLY && <PortfolioSection limit={4} />}
 
-  <!-- 5. Hub Corporativo: Seguro RC y Garantía, Fincas y Empresas, Método 4 Pasos y Nosotros -->
+  <!-- 4. Banda Editorial de Averías Prioritarias en Horario Laboral -->
+  <EmergencySection />
+
+  <!-- 5. Hub Corporativo: Por qué Meleria Grup (Seguro RC, Fincas y Empresas, Método y Zonas) -->
   <CompanyHubSection />
 
   <!-- 6. Centro Dual de Conversión: Presupuesto en 2 Pasos + Preguntas Frecuentes -->

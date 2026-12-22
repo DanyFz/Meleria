@@ -34,7 +34,7 @@ const emergencyCases = [
     num: '04',
     label: 'Filtración / Techo',
     service: 'Impermeabilizaciones',
-    tip: 'Localizamos el origen de la filtración y reparamos tanto la conducción como el falso techo o pintura.',
+    tip: 'Localizamos el origen de la filtración y reparamos tanto la impermeabilización como el techo o pintura.',
     waText: 'Hola Meleria Grup, tengo una FILTRACIÓN / HUMEDAD activa y necesito valoración prioritaria.',
   },
   {
@@ -58,142 +58,157 @@ const emergencyCases = [
 const baseWaNumber = settings.contact.whatsappNumber;
 ---
 
-<section id="urgencias" class="py-12 sm:py-16 bg-slate-100 border-b border-slate-300 scroll-mt-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div
-      class="meleria-panel border-l-4 border-l-brand-500 p-6 sm:p-8"
-      data-emergency-module
-      data-wa-number={baseWaNumber}
-    >
-      <!-- Cabecera sobria y directa en Carbón + Naranja + Crema -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-slate-200">
-        <div>
-          <div class="flex flex-wrap items-center gap-3 mb-2">
-            <span class="meleria-eyebrow">
-              {settings.contact.operatingHours.is24HoursActive
-                ? 'Urgencias 24/7 Activo'
-                : 'Asistencia Prioritaria'}
-            </span>
-            <span class="text-xs sm:text-sm font-medium text-slate-600">
-              {settings.contact.operatingHours.is24HoursActive
-                ? '— Guardia permanente activa'
-                : `— ${settings.contact.operatingHours.regular} (sin guardia nocturna 24h)`}
-            </span>
-          </div>
-
-          <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 uppercase tracking-tight">
-            AVERÍAS Y REPARACIONES URGENTES
+<section id="urgencias" class="bg-slate-100 border-b border-slate-200 scroll-mt-20">
+  <div
+    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+    data-emergency-module
+    data-wa-number={baseWaNumber}
+  >
+    <!-- Banda Editorial de Averías Prioritarias -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-8 border-b border-slate-200">
+      <div class="lg:col-span-8 flex items-start gap-4 sm:gap-5">
+        <span class="w-1 self-stretch bg-brand-500 flex-shrink-0"></span>
+        <div class="space-y-1.5">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600 block">
+            {settings.contact.operatingHours.is24HoursActive
+              ? 'Urgencias 24/7 Activo'
+              : 'Averías Prioritarias'}
+          </span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl lg:text-[26px] text-slate-950 tracking-tight leading-snug">
+            {settings.contact.operatingHours.is24HoursActive
+              ? 'Guardia permanente activa en Barcelona y alrededores'
+              : `${settings.contact.operatingHours.regular} — sin guardia nocturna 24h`}
           </h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+            Atención preferente en horario laboral para fugas de agua, fallos eléctricos, filtraciones o incidencias en {settings.branding.serviceArea}. Sin promesas irreales: llegamos con equipo propio de <strong class="text-slate-900 font-semibold">{settings.branding.commercialName}</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+        <a
+          href={`tel:${settings.contact.phone}`}
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-950 hover:bg-slate-800 text-slate-50 text-sm font-semibold tabular-nums transition-colors"
+        >
+          <Icon name="phone" class="w-4 h-4 text-brand-400" />
+          <span>Llamar {settings.contact.phoneDisplay}</span>
+        </a>
+        <a
+          id="emergency-direct-wa"
+          href={`https://wa.me/${baseWaNumber}?text=${encodeURIComponent(settings.whatsappTemplates.emergency)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors"
+        >
+          <Icon name="whatsapp" class="w-4 h-4" />
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Selector rápido de incidencia (sin clutter visual) -->
+    <div class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7">
+        <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 mb-3">
+          Selecciona el tipo de avería para enviar aviso directo:
+        </span>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          {emergencyCases.map((c, idx) => (
+            <button
+              type="button"
+              data-emergency-case={c.id}
+              data-service={c.service}
+              data-tip={c.tip}
+              data-watext={c.waText}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'emergency-case-btn text-left px-3.5 py-3 border text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2',
+                idx === 0
+                  ? 'bg-slate-950 text-slate-50 border-slate-950'
+                  : 'bg-white text-slate-900 border-slate-200 hover:border-slate-950',
+              ]}
+            >
+              <span class="text-[11px] font-bold text-brand-500 tabular-nums">{c.num}</span>
+              <span class="truncate">{c.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white border border-slate-200 p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600 block">
+            Recomendación inmediata
+          </span>
+          <p id="emergency-case-tip" class="text-sm text-slate-700 leading-relaxed">
+            {emergencyCases[0].tip}
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:flex items-center gap-3 flex-shrink-0">
+        <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
           <a
-            href={`tel:${settings.contact.phone}`}
-            class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold tabular-nums transition-colors"
-          >
-            <Icon name="phone" class="w-4 h-4 text-white flex-shrink-0" />
-            <span>{settings.contact.phoneDisplay}</span>
-          </a>
-
-          <a
-            data-emergency-wa-link
+            id="emergency-case-wa-btn"
             href={`https://wa.me/${baseWaNumber}?text=${encodeURIComponent(emergencyCases[0].waText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-950 hover:bg-slate-800 text-slate-50 text-sm font-semibold transition-colors"
+            class="text-xs sm:text-sm font-semibold text-emerald-700 hover:text-emerald-800 underline decoration-emerald-600 decoration-2 underline-offset-4"
           >
-            <Icon name="whatsapp" class="w-4 h-4 text-emerald-400 flex-shrink-0" />
-            <span>Escribir por WhatsApp</span>
+            Avisar por WhatsApp →
           </a>
-        </div>
-      </div>
-
-      <!-- Selector de 6 incidencias sin emojis ni colores discordantes -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-6">
-        {emergencyCases.map((item, idx) => (
           <button
             type="button"
-            data-symptom-btn
-            data-tip={item.tip}
-            data-wa-text={item.waText}
-            data-service={item.service}
-            data-label={item.label}
-            class:list={[
-              'symptom-pill px-3.5 py-3 text-left text-sm font-semibold border transition-colors cursor-pointer flex flex-col gap-1',
-              idx === 0
-                ? 'bg-slate-950 text-slate-50 border-slate-950 shadow-sm'
-                : 'bg-slate-50 hover:bg-white hover:border-slate-950 text-slate-900 border-slate-300',
-            ]}
+            id="emergency-to-form-btn"
+            class="text-xs sm:text-sm font-semibold text-slate-900 hover:text-brand-600 underline decoration-brand-500 decoration-2 underline-offset-4 cursor-pointer"
           >
-            <span class="text-xs font-medium text-brand-500 tabular-nums">{item.num}</span>
-            <span>{item.label}</span>
+            Rellenar ficha de avería
           </button>
-        ))}
-      </div>
-
-      <!-- Indicación técnica en barra Carbón de alto contraste -->
-      <div class="mt-5 px-5 py-4 bg-slate-950 text-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
-        <p class="text-slate-200">
-          <strong class="font-semibold text-white">Qué hacer mientras llegamos:</strong>{' '}
-          <span data-emergency-tip>{emergencyCases[0].tip}</span>
-        </p>
-        <button
-          type="button"
-          data-emergency-to-form
-          data-current-service={emergencyCases[0].service}
-          data-current-label={emergencyCases[0].label}
-          class="text-sm font-semibold text-brand-400 hover:text-brand-300 underline underline-offset-4 whitespace-nowrap self-start sm:self-auto cursor-pointer"
-        >
-          Adjuntar foto de la avería →
-        </button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  const mod = document.querySelector<HTMLElement>('[data-emergency-module]');
-  if (mod) {
-    const waNum = mod.dataset.waNumber || '';
-    const waLink = mod.querySelector<HTMLAnchorElement>('[data-emergency-wa-link]');
-    const tipSpan = mod.querySelector<HTMLElement>('[data-emergency-tip]');
-    const toFormBtn = mod.querySelector<HTMLButtonElement>('[data-emergency-to-form]');
-    const pills = mod.querySelectorAll<HTMLButtonElement>('[data-symptom-btn]');
+  const moduleEl = document.querySelector<HTMLElement>('[data-emergency-module]');
+  const waNumber = moduleEl?.dataset.waNumber || '';
+  const caseBtns = document.querySelectorAll<HTMLButtonElement>('.emergency-case-btn');
+  const tipEl = document.getElementById('emergency-case-tip');
+  const waBtn = document.getElementById('emergency-case-wa-btn') as HTMLAnchorElement | null;
+  const toFormBtn = document.getElementById('emergency-to-form-btn');
 
-    pills.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        pills.forEach((p) => {
-          p.className =
-            p === btn
-              ? 'symptom-pill px-3.5 py-3 text-left text-sm font-semibold border transition-colors cursor-pointer flex flex-col gap-1 bg-slate-950 text-slate-50 border-slate-950 shadow-sm'
-              : 'symptom-pill px-3.5 py-3 text-left text-sm font-semibold border transition-colors cursor-pointer flex flex-col gap-1 bg-slate-50 hover:bg-white hover:border-slate-950 text-slate-900 border-slate-300';
-        });
+  let activeService = 'Fontanería';
+  let activeLabel = 'Fuga de agua';
 
-        const tip = btn.dataset.tip || '';
-        const waText = btn.dataset.waText || '';
-        const service = btn.dataset.service || '';
-        const label = btn.dataset.label || '';
+  caseBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeService = btn.dataset.service || 'Fontanería';
+      activeLabel = btn.textContent?.trim() || 'Avería prioritaria';
+      const tip = btn.dataset.tip || '';
+      const waText = btn.dataset.watext || '';
 
-        if (tipSpan) tipSpan.textContent = tip;
-        if (waLink) waLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
-        if (toFormBtn) {
-          toFormBtn.dataset.currentService = service;
-          toFormBtn.dataset.currentLabel = label;
-        }
+      caseBtns.forEach((b) => {
+        const isSelf = b === btn;
+        b.setAttribute('aria-pressed', isSelf ? 'true' : 'false');
+        b.className = isSelf
+          ? 'emergency-case-btn text-left px-3.5 py-3 border text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2 bg-slate-950 text-slate-50 border-slate-950'
+          : 'emergency-case-btn text-left px-3.5 py-3 border text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2 bg-white text-slate-900 border-slate-200 hover:border-slate-950';
       });
-    });
 
-    toFormBtn?.addEventListener('click', () => {
-      const serv = toFormBtn.dataset.currentService || '';
-      const label = toFormBtn.dataset.currentLabel || '';
-      const select = document.getElementById('serviceCategory') as HTMLSelectElement | null;
-      const desc = document.getElementById('projectDescription') as HTMLTextAreaElement | null;
-      if (select && serv) select.value = serv;
-      if (desc && !desc.value) {
-        desc.value = `Avería prioritaria (${label}): `;
+      if (tipEl) tipEl.textContent = tip;
+      if (waBtn && waNumber) {
+        waBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
       }
-      document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => desc?.focus(), 450);
     });
-  }
+  });
+
+  toFormBtn?.addEventListener('click', () => {
+    const select = document.getElementById('serviceCategory') as HTMLSelectElement | null;
+    const desc = document.getElementById('projectDescription') as HTMLTextAreaElement | null;
+    if (select) select.value = activeService;
+    if (desc && !desc.value.trim()) {
+      desc.value = `Avería prioritaria (${activeLabel}): `;
+    }
+    document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => desc?.focus(), 450);
+  });
 </script>

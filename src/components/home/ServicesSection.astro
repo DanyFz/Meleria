@@ -6,272 +6,227 @@ import Icon from '@/components/common/Icon.astro';
 const settings = await getSiteSettings();
 ---
 
-<section id="servicios" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-300 scroll-mt-20">
+<section id="servicios" class="py-16 sm:py-24 bg-white border-y border-slate-200 scroll-mt-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Cabecera Editorial + Selector de Modo -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
-      <div>
-        <span class="meleria-eyebrow mb-2">
-          Catálogo Multioficio • {SERVICES_CATALOG.length} Áreas Técnicas
-        </span>
-        <h2 class="meleria-h2 text-slate-900 uppercase">
-          ESPECIALIDADES EN UN SOLO EQUIPO
-        </h2>
-      </div>
-
-      <!-- Conmutador limpio sobre riel piedra -->
-      <div class="grid grid-cols-2 sm:inline-flex bg-slate-100 border border-slate-300 p-1">
-        <button
-          type="button"
-          id="mode-explorer-btn"
-          class="px-4 py-2.5 text-sm font-semibold bg-slate-950 text-slate-50 transition-colors cursor-pointer"
-        >
-          Por especialidad
-        </button>
-        <button
-          type="button"
-          id="mode-combiner-btn"
-          class="px-4 py-2.5 text-sm font-medium text-slate-800 hover:text-slate-950 transition-colors cursor-pointer"
-        >
-          Combinar oficios
-        </button>
-      </div>
-    </div>
-
-    <!-- MODO 1: EXPLORADOR MAESTRO-DETALLE -->
-    <div id="services-explorer-view">
-      <!-- Pestañas móvil legibles -->
-      <div
-        class="lg:hidden grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5"
-        role="tablist"
-        aria-label="Categorías de servicios"
-      >
-        {SERVICES_CATALOG.map((service, idx) => (
-          <button
-            type="button"
-            role="tab"
-            data-service-tab={service.slug}
-            aria-selected={idx === 0 ? 'true' : 'false'}
-            class:list={[
-              'service-tab-trigger flex items-center gap-2.5 px-3.5 py-3 text-sm font-semibold transition-colors cursor-pointer border text-left',
-              idx === 0
-                ? 'bg-slate-950 text-slate-50 border-slate-950 shadow-sm'
-                : 'bg-white text-slate-900 border-slate-300 hover:border-slate-950',
-              idx === SERVICES_CATALOG.length - 1 ? 'col-span-2 sm:col-span-1' : '',
-            ]}
-          >
-            <span class="text-xs font-medium text-brand-500 tabular-nums">0{idx + 1}</span>
-            <span class="truncate">{service.title.split(' y ')[0]}</span>
-          </button>
-        ))}
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Índice lateral numerado en escritorio -->
-        <div class="hidden lg:flex lg:col-span-4 flex-col justify-between gap-2" role="tablist">
-          {SERVICES_CATALOG.map((service, idx) => (
-            <button
-              type="button"
-              role="tab"
-              data-service-tab={service.slug}
-              aria-selected={idx === 0 ? 'true' : 'false'}
-              class:list={[
-                'service-tab-desktop w-full text-left px-4 py-3.5 border transition-colors flex items-center justify-between gap-3 cursor-pointer',
-                idx === 0
-                  ? 'bg-slate-950 text-slate-50 border-slate-950 shadow-sm'
-                  : 'bg-white text-slate-900 border-slate-300 hover:border-slate-950',
-              ]}
-            >
-              <div class="flex items-center gap-3.5 min-w-0">
-                <span class="text-xs font-semibold text-brand-500 tabular-nums">0{idx + 1}</span>
-                <span class="text-sm xl:text-[15px] font-semibold truncate">{service.title}</span>
-              </div>
-              <Icon name="chevron-right" class="w-4 h-4 opacity-60 flex-shrink-0" />
-            </button>
-          ))}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Columna Editorial Izquierda (Sticky en Desktop) -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-5">
+        <div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">
+          <span class="w-2 h-2 bg-brand-500 flex-shrink-0"></span>
+          <span>Especialidades • 01–0{SERVICES_CATALOG.length}</span>
         </div>
 
-        <!-- Ficha técnica derecha -->
-        <div class="lg:col-span-8 flex">
+        <h2 class="meleria-h2 text-slate-950 tracking-tight">
+          Índice de oficios de {settings.branding.commercialName}
+        </h2>
+
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Cada especialidad está cubierta por personal técnico de <strong class="text-slate-950 font-semibold">{settings.branding.commercialName}</strong>, evitando retrasos entre gremios y garantizando un único responsable de obra en {settings.branding.serviceArea}.
+        </p>
+
+        <!-- Selector limpio entre Índice Editorial y Combinador Multioficio -->
+        <div class="grid grid-cols-2 bg-slate-50 border border-slate-200 p-1">
+          <button
+            type="button"
+            id="mode-explorer-btn"
+            class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-slate-950 text-slate-50 transition-colors cursor-pointer"
+          >
+            Índice 01–0{SERVICES_CATALOG.length}
+          </button>
+          <button
+            type="button"
+            id="mode-combiner-btn"
+            class="px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 transition-colors cursor-pointer"
+          >
+            Combinar oficios
+          </button>
+        </div>
+
+        <div class="hidden lg:block pt-5 border-t border-slate-200 text-xs text-slate-500 space-y-1.5">
+          <p class="font-semibold text-slate-900">¿Necesitas varios oficios a la vez?</p>
+          <p>Usa <strong>Combinar oficios</strong> para solicitar una valoración unificada con un solo equipo.</p>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: MODO 1 — Acordeón Editorial con Hairlines (Godly / 21st.dev style) -->
+      <div class="lg:col-span-8">
+        <div id="services-explorer-view" class="border-t border-slate-200 divide-y divide-slate-200">
           {SERVICES_CATALOG.map((service, idx) => (
             <div
+              class="trade-accordion-item py-5 sm:py-6 transition-colors"
               data-service-panel={service.slug}
-              class:list={[
-                'service-detail-panel w-full meleria-panel border-t-4 border-t-brand-500 p-6 sm:p-8 flex-col justify-between',
-                idx === 0 ? 'flex' : 'hidden',
-              ]}
             >
-              <div>
-                <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
-                  <div>
-                    <div class="flex flex-wrap items-center gap-3 mb-2">
-                      <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 tabular-nums">
-                        Especialidad 0{idx + 1}
-                      </span>
-                      {service.isEmergencyCategory && (
-                        <span class="text-xs font-medium text-slate-600 border-l border-slate-300 pl-3">
-                          Incluye asistencia por avería
-                        </span>
-                      )}
-                    </div>
-                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                      {service.title}
-                    </h3>
-                  </div>
+              <button
+                type="button"
+                data-service-tab={service.slug}
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+                class="w-full grid grid-cols-12 items-center gap-3 sm:gap-4 text-left group cursor-pointer focus:outline-none"
+              >
+                <span class="col-span-2 sm:col-span-1 text-xs sm:text-sm font-bold text-slate-950 border-l-2 border-brand-500 pl-2.5 tabular-nums">
+                  0{idx + 1}
+                </span>
 
-                  <a
-                    href={`/servicios/${service.slug}`}
-                    class="text-sm font-semibold text-slate-900 hover:text-brand-600 border border-slate-300 hover:border-brand-500 px-4 py-2 transition-colors"
-                  >
-                    Ver ficha completa →
-                  </a>
+                <div class="col-span-8 sm:col-span-9 flex items-center gap-3 min-w-0">
+                  <span class="font-display font-semibold text-lg sm:text-xl text-slate-950 group-hover:text-brand-600 transition-colors truncate">
+                    {service.title}
+                  </span>
+                  {service.isEmergencyCategory && (
+                    <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700 bg-brand-50 border border-brand-200 px-2 py-0.5 flex-shrink-0">
+                      Avería prioritaria
+                    </span>
+                  )}
                 </div>
 
-                <p class="text-base text-slate-700 leading-relaxed my-5">
+                <span
+                  data-accordion-sign
+                  class="col-span-2 text-right text-xl font-medium text-slate-900 tabular-nums select-none"
+                >
+                  {idx === 0 ? '−' : '+'}
+                </span>
+              </button>
+
+              <div
+                data-accordion-body
+                class:list={[
+                  'pt-5 sm:pl-[8.333%] space-y-5',
+                  idx === 0 ? '' : 'hidden',
+                ]}
+              >
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
                   {service.shortDescription}
                 </p>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 pt-1">
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-2 border-t border-slate-100">
                   {service.subservices.map((sub) => (
-                    <div class="flex items-start gap-3 px-4 py-3 bg-slate-50 border border-slate-200 text-sm sm:text-[15px] font-medium text-slate-900">
-                      <span class="w-3 h-[2px] bg-brand-500 flex-shrink-0 mt-2.5" />
+                    <li class="flex items-start gap-2.5 text-sm text-slate-800">
+                      <span class="w-1.5 h-1.5 bg-brand-500 mt-2 flex-shrink-0"></span>
                       <span>{sub}</span>
-                    </div>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-3">
+                  <div class="flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      data-select-budget-service={service.title}
+                      class="px-5 py-2.5 bg-slate-950 hover:bg-brand-600 text-slate-50 text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      Solicitar {service.title} →
+                    </button>
+                    <a
+                      href={`/servicios/${service.slug}`}
+                      class="text-xs sm:text-sm font-semibold text-slate-800 hover:text-brand-600 underline decoration-brand-500 decoration-2 underline-offset-4 transition-colors"
+                    >
+                      Ver detalle del oficio
+                    </a>
+                  </div>
+
+                  <span class="text-xs text-slate-500">
+                    {service.targetAudience.map((a) => a.charAt(0).toUpperCase() + a.slice(1)).join(' · ')}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- MODO 2: COMBINADOR MULTIOFICIO -->
+        <div
+          id="services-combiner-view"
+          class="hidden bg-slate-50 border border-slate-200 p-6 sm:p-8"
+          data-wa-num={settings.contact.whatsappNumber}
+        >
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+            <div class="xl:col-span-7 space-y-6">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 block mb-2">
+                  Paso 1 • Selecciona los oficios
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {SERVICES_CATALOG.map((s, idx) => (
+                    <button
+                      type="button"
+                      data-multi-trade={s.title}
+                      aria-pressed={idx === 0 ? 'true' : 'false'}
+                      class:list={[
+                        'multi-trade-pill flex items-center justify-between gap-2 px-4 py-3 border text-sm font-semibold text-left transition-colors cursor-pointer',
+                        idx === 0
+                          ? 'bg-slate-950 border-slate-950 text-slate-50'
+                          : 'bg-white border-slate-200 text-slate-800 hover:border-slate-950',
+                      ]}
+                    >
+                      <span class="truncate">{s.title}</span>
+                      <span class="text-xs opacity-60 tabular-nums">0{idx + 1}</span>
+                    </button>
                   ))}
                 </div>
               </div>
 
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-5 border-t border-slate-200">
-                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600">
-                  <span>Ámbito:</span>
-                  {service.targetAudience.includes('particulares') && (
-                    <span class="font-semibold text-slate-900">Viviendas</span>
-                  )}
-                  {service.targetAudience.includes('comunidades') && (
-                    <span class="font-semibold text-slate-900">• Comunidades</span>
-                  )}
-                  {service.targetAudience.includes('empresas') && (
-                    <span class="font-semibold text-slate-900">• Locales y oficinas</span>
-                  )}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+                <div>
+                  <label for="combiner-space" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Tipo de espacio
+                  </label>
+                  <select
+                    id="combiner-space"
+                    class="w-full px-3.5 py-2.5 bg-white border border-slate-300 text-sm text-slate-950 focus:border-brand-500 outline-none"
+                  >
+                    <option value="particular" data-label="Vivienda particular">Vivienda / Piso</option>
+                    <option value="comunidad" data-label="Comunidad de propietarios">Comunidad / Finca</option>
+                    <option value="empresa" data-label="Local comercial u oficina">Local / Oficina</option>
+                  </select>
                 </div>
-
-                <button
-                  type="button"
-                  data-select-budget-service={service.title}
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors cursor-pointer"
-                >
-                  <span>Solicitar presupuesto</span>
-                  <Icon name="chevron-right" class="w-4 h-4" />
-                </button>
+                <div>
+                  <label for="combiner-urgency" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Plazo estimado
+                  </label>
+                  <select
+                    id="combiner-urgency"
+                    class="w-full px-3.5 py-2.5 bg-white border border-slate-300 text-sm text-slate-950 focus:border-brand-500 outline-none"
+                  >
+                    <option value="Lo antes posible">Lo antes posible</option>
+                    <option value="En las próximas semanas" selected>En las próximas semanas</option>
+                    <option value="Planificando obra futura">Planificando obra futura</option>
+                  </select>
+                </div>
               </div>
             </div>
-          ))}
-        </div>
-      </div>
-    </div>
 
-    <!-- MODO 2: CONFIGURADOR MULTIOFICIO -->
-    <div
-      id="services-combiner-view"
-      data-wa-num={settings.contact.whatsappNumber}
-      class="hidden meleria-panel border-t-4 border-t-brand-500 p-6 sm:p-8"
-    >
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-7 space-y-5">
-          <div>
-            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
-              Selecciona los oficios que necesita tu proyecto
-            </h3>
-            <p class="text-sm sm:text-base text-slate-600 mt-1">
-              Coordinamos todas las partidas desde un único interlocutor sin que tengas que contratar gremios por separado.
-            </p>
-          </div>
+            <div class="xl:col-span-5 bg-slate-950 text-slate-50 p-6 space-y-5 border-t-4 border-t-brand-500">
+              <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-400">
+                  Resumen {settings.branding.commercialName}
+                </span>
+                <span id="combiner-count-badge" class="text-xs font-bold bg-white/10 px-2.5 py-1 tabular-nums">
+                  1 oficio
+                </span>
+              </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {SERVICES_CATALOG.map((s, idx) => (
-              <button
-                type="button"
-                data-multi-trade={s.title}
-                aria-pressed={idx < 2 ? 'true' : 'false'}
-                class:list={[
-                  'multi-trade-pill flex items-center justify-between gap-2 px-4 py-3 border text-sm font-semibold text-left transition-colors cursor-pointer',
-                  idx < 2
-                    ? 'bg-slate-900 border-slate-900 text-slate-50'
-                    : 'bg-slate-50 border-slate-300 text-slate-800 hover:border-slate-900',
-                ]}
-              >
-                <span class="truncate">{s.title}</span>
-                <span class="w-2 h-2 bg-brand-500 flex-shrink-0" />
-              </button>
-            ))}
-          </div>
+              <p id="combiner-summary-text" class="text-sm text-slate-300 leading-relaxed">
+                Coordinaremos tu proyecto con un único interlocutor y Seguro RC.
+              </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div>
-              <label for="combiner-space" class="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 mb-1.5">
-                Tipo de inmueble
-              </label>
-              <select
-                id="combiner-space"
-                class="w-full px-3.5 py-3 border border-slate-300 text-sm font-medium bg-white text-slate-900"
-              >
-                <option value="particular" data-label="Vivienda particular">Vivienda particular</option>
-                <option value="comunidad" data-label="Comunidad de propietarios">Comunidad de propietarios</option>
-                <option value="empresa" data-label="Local comercial u oficina">Local comercial u oficina</option>
-              </select>
+              <div class="flex flex-col gap-2.5 pt-2">
+                <button
+                  type="button"
+                  id="combiner-to-form-btn"
+                  class="w-full px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  Pasar al formulario de presupuesto →
+                </button>
+                <a
+                  id="combiner-to-wa-btn"
+                  href={`https://wa.me/${settings.contact.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold text-center transition-colors inline-flex items-center justify-center gap-2"
+                >
+                  <Icon name="whatsapp" class="w-4 h-4" />
+                  <span>Enviar combinación por WhatsApp</span>
+                </a>
+              </div>
             </div>
-            <div>
-              <label for="combiner-urgency" class="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 mb-1.5">
-                Plazo estimado
-              </label>
-              <select
-                id="combiner-urgency"
-                class="w-full px-3.5 py-3 border border-slate-300 text-sm font-medium bg-white text-slate-900"
-              >
-                <option value="Lo antes posible (Prioritario)">Lo antes posible</option>
-                <option value="En las próximas semanas" selected>En las próximas semanas</option>
-                <option value="Planificando reforma a medida">Planificando reforma</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-slate-950 text-slate-50 p-6 sm:p-7 space-y-5 border-t-4 border-brand-500">
-          <div class="flex items-center justify-between border-b border-white/15 pb-4">
-            <span class="text-xs font-semibold text-brand-400 uppercase tracking-[0.18em]">
-              Resumen del alcance
-            </span>
-            <span
-              id="combiner-count-badge"
-              class="px-3 py-1 bg-brand-600 text-white text-xs font-semibold tabular-nums"
-            >
-              2 oficios
-            </span>
-          </div>
-
-          <p id="combiner-summary-text" class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Coordinaremos <strong>Reformas y Construcción + Electricidad</strong> con un único responsable técnico, presupuesto unificado y cobertura de Seguro RC.
-          </p>
-
-          <div class="space-y-2.5 pt-1">
-            <button
-              type="button"
-              id="combiner-to-form-btn"
-              class="w-full py-3.5 px-5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors cursor-pointer"
-            >
-              Cargar en el formulario de presupuesto →
-            </button>
-
-            <a
-              id="combiner-to-wa-btn"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full py-3 px-5 border border-white/25 hover:border-emerald-400 text-slate-50 text-sm font-semibold transition-colors flex items-center justify-center gap-2"
-            >
-              <Icon name="whatsapp" class="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span>Consultar este alcance por WhatsApp</span>
-            </a>
           </div>
         </div>
       </div>
@@ -291,52 +246,52 @@ const settings = await getSiteSettings();
     combinerView?.classList.toggle('hidden', isExp);
     if (explorerBtn) {
       explorerBtn.className = isExp
-        ? 'px-4 py-2.5 text-sm font-semibold bg-slate-950 text-slate-50 transition-colors cursor-pointer'
-        : 'px-4 py-2.5 text-sm font-medium text-slate-800 hover:text-slate-950 transition-colors cursor-pointer';
+        ? 'px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-slate-950 text-slate-50 transition-colors cursor-pointer'
+        : 'px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
     }
     if (combinerBtn) {
       combinerBtn.className = !isExp
-        ? 'px-4 py-2.5 text-sm font-semibold bg-slate-950 text-slate-50 transition-colors cursor-pointer'
-        : 'px-4 py-2.5 text-sm font-medium text-slate-800 hover:text-slate-950 transition-colors cursor-pointer';
+        ? 'px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-slate-950 text-slate-50 transition-colors cursor-pointer'
+        : 'px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
     }
   }
   explorerBtn?.addEventListener('click', () => setServiceMode('explorer'));
   combinerBtn?.addEventListener('click', () => setServiceMode('combiner'));
 
-  const allTabButtons = document.querySelectorAll<HTMLButtonElement>('[data-service-tab]');
-  const allPanels = document.querySelectorAll<HTMLElement>('[data-service-panel]');
+  const items = document.querySelectorAll<HTMLElement>('.trade-accordion-item');
 
-  function activateService(slug: string) {
+  function activateService(slug: string, toggleIfOpen = false) {
     setServiceMode('explorer');
-    allTabButtons.forEach((btn) => {
-      const isMatch = btn.dataset.serviceTab === slug;
-      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-      if (btn.classList.contains('service-tab-trigger')) {
-        const spanClass = btn.classList.contains('col-span-2') ? ' col-span-2 sm:col-span-1' : '';
-        btn.className =
-          (isMatch
-            ? 'service-tab-trigger flex items-center gap-2.5 px-3.5 py-3 text-sm font-semibold transition-colors cursor-pointer border text-left bg-slate-950 text-slate-50 border-slate-950 shadow-sm'
-            : 'service-tab-trigger flex items-center gap-2.5 px-3.5 py-3 text-sm font-semibold transition-colors cursor-pointer border text-left bg-white text-slate-900 border-slate-300 hover:border-slate-950') +
-          spanClass;
-      } else {
-        btn.className = isMatch
-          ? 'service-tab-desktop w-full text-left px-4 py-3.5 border transition-colors flex items-center justify-between gap-3 cursor-pointer bg-slate-950 text-slate-50 border-slate-950 shadow-sm'
-          : 'service-tab-desktop w-full text-left px-4 py-3.5 border transition-colors flex items-center justify-between gap-3 cursor-pointer bg-white text-slate-900 border-slate-300 hover:border-slate-950';
-      }
-    });
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('[data-service-tab]');
+      const body = item.querySelector<HTMLElement>('[data-accordion-body]');
+      const sign = item.querySelector<HTMLElement>('[data-accordion-sign]');
+      const isMatch = item.dataset.servicePanel === slug;
+      const isCurrentlyOpen = btn?.getAttribute('aria-expanded') === 'true';
 
-    allPanels.forEach((panel) => {
-      const match = panel.dataset.servicePanel === slug;
-      panel.classList.toggle('hidden', !match);
-      panel.classList.toggle('flex', match);
+      const shouldOpen = isMatch ? (toggleIfOpen ? !isCurrentlyOpen : true) : false;
+      btn?.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      body?.classList.toggle('hidden', !shouldOpen);
+      if (sign) sign.textContent = shouldOpen ? '−' : '+';
     });
   }
 
-  allTabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
+  items.forEach((item) => {
+    const btn = item.querySelector<HTMLButtonElement>('[data-service-tab]');
+    btn?.addEventListener('click', () => {
       const slug = btn.dataset.serviceTab;
-      if (slug) activateService(slug);
+      if (slug) activateService(slug, true);
     });
+  });
+
+  // Escucha eventos desde el buscador del Hero para abrir el oficio exacto
+  window.addEventListener('meleria:open-service', (e: Event) => {
+    const slug = (e as CustomEvent<string>).detail;
+    if (slug) {
+      activateService(slug, false);
+      const target = document.querySelector(`[data-service-panel="${slug}"]`);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-select-budget-service]').forEach((btn) => {
@@ -391,8 +346,8 @@ const settings = await getSiteSettings();
       const pressed = pill.getAttribute('aria-pressed') === 'true';
       pill.setAttribute('aria-pressed', pressed ? 'false' : 'true');
       pill.className = !pressed
-        ? 'multi-trade-pill flex items-center justify-between gap-2 px-4 py-3 border text-sm font-semibold text-left transition-colors cursor-pointer bg-slate-900 border-slate-900 text-slate-50'
-        : 'multi-trade-pill flex items-center justify-between gap-2 px-4 py-3 border text-sm font-semibold text-left transition-colors cursor-pointer bg-slate-50 border-slate-300 text-slate-800 hover:border-slate-900';
+        ? 'multi-trade-pill flex items-center justify-between gap-2 px-4 py-3 border text-sm font-semibold text-left transition-colors cursor-pointer bg-slate-950 border-slate-950 text-slate-50'
+        : 'multi-trade-pill flex items-center justify-between gap-2 px-4 py-3 border text-sm font-semibold text-left transition-colors cursor-pointer bg-white border-slate-200 text-slate-800 hover:border-slate-950';
       updateCombinerSummary();
     });
   });
@@ -413,7 +368,7 @@ const settings = await getSiteSettings();
 
     if (formClient) formClient.value = clientTypeVal;
     if (formServ && selected.length > 0) {
-      formServ.value = selected.length > 1 ? 'Reformas y Construcción' : selected[0];
+      formServ.value = selected[0];
     }
     if (formDesc) {
       formDesc.value = `Proyecto multioficio (${spaceOpt} — ${timing}): ${selected.join(', ')}. Detalles: `;

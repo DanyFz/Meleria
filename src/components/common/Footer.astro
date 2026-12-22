@@ -7,39 +7,45 @@ const settings = await getSiteSettings();
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-slate-950 text-slate-300 pt-14 pb-10 border-t-2 border-brand-500">
+<footer class="bg-slate-950 text-slate-300 pt-16 pb-8 border-t-2 border-brand-500 overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-10">
-      <!-- Identidad oficial sobre Carbón (#141414) -->
-      <div>
-        <a href="/" class="inline-block mb-4" aria-label={`${settings.branding.commercialName} — Inicio`}>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-white/10">
+      <!-- Identidad y Propuesta -->
+      <div class="lg:col-span-4 space-y-4">
+        <a href="/" class="inline-flex items-center gap-3" aria-label={`${settings.branding.commercialName} — Inicio`}>
           <picture>
-            <source srcset="/brand/logo-horizontal-dark.webp" type="image/webp" />
+            <source srcset="/brand/icon-orange.webp" type="image/webp" />
             <img
-              src="/brand/logo-horizontal-dark.png"
+              src="/brand/icon-orange.png"
               alt={settings.branding.commercialName}
-              width="230"
-              height="57"
+              width="34"
+              height="34"
               loading="lazy"
-              class="h-11 sm:h-12 w-auto object-contain"
+              class="w-8 h-8 object-contain"
             />
           </picture>
+          <span class="font-display font-extrabold text-xl tracking-tight text-slate-50">
+            {settings.branding.commercialName}
+          </span>
         </a>
-        <p class="text-sm text-slate-300 leading-relaxed mb-4">
-          {settings.branding.slogan}. Reformas, instalaciones y mantenimiento en {settings.branding.serviceArea}.
+        <p class="text-sm font-medium text-slate-100">
+          {settings.branding.slogan}
         </p>
-        <div class="p-3.5 bg-white/[0.04] border-l-2 border-brand-500 text-xs sm:text-sm text-slate-200">
+        <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+          {settings.branding.subSlogan}. Cobertura en {settings.branding.serviceArea}.
+        </p>
+        <div class="pt-2 border-l-2 border-brand-500 pl-3.5 text-xs text-slate-300">
           Seguro de Responsabilidad Civil activo y garantía legal vigente.
         </div>
       </div>
 
-      <!-- Especialidades -->
-      <details class="group border-b border-white/10 pb-4 md:border-none md:pb-0" open>
-        <summary class="flex items-center justify-between cursor-pointer md:cursor-default list-none text-xs font-semibold uppercase tracking-[0.18em] text-slate-50 mb-3">
-          <span>Especialidades</span>
+      <!-- Oficios 01-09 -->
+      <details class="lg:col-span-4 group border-b border-white/10 pb-4 md:border-none md:pb-0" open>
+        <summary class="flex items-center justify-between cursor-pointer md:cursor-default list-none text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 mb-3">
+          <span>Oficios (01–0{SERVICES_CATALOG.length})</span>
           <span class="md:hidden text-brand-400 group-open:rotate-180 transition-transform">▾</span>
         </summary>
-        <ul class="grid grid-cols-1 gap-2 text-sm pt-1">
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm pt-1">
           {SERVICES_CATALOG.map((service) => (
             <li>
               <a href={`/servicios/${service.slug}`} class="text-slate-300 hover:text-brand-400 transition-colors">
@@ -50,53 +56,52 @@ const currentYear = new Date().getFullYear();
         </ul>
       </details>
 
-      <!-- Cobertura Local -->
-      <details class="group border-b border-white/10 pb-4 md:border-none md:pb-0">
-        <summary class="flex items-center justify-between cursor-pointer md:cursor-default list-none text-xs font-semibold uppercase tracking-[0.18em] text-slate-50 mb-3">
-          <span>Cobertura ({settings.contact.coverageCities.length} municipios)</span>
-          <span class="md:hidden text-brand-400 group-open:rotate-180 transition-transform">▾</span>
-        </summary>
-        <div class="flex flex-wrap gap-1.5 pt-1">
-          {settings.contact.coverageCities.map((city) => (
-            <span class="inline-block text-xs bg-white/[0.05] border border-white/10 px-2.5 py-1 text-slate-300">
-              {city}
-            </span>
-          ))}
-        </div>
-      </details>
-
-      <!-- Contacto directo -->
-      <div class="text-sm space-y-3">
-        <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-50 mb-3">Contacto</h3>
+      <!-- Contacto y Horario -->
+      <div class="lg:col-span-4 text-sm space-y-3">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 mb-3">
+          Contacto y horario
+        </h3>
         <p class="flex items-center gap-2.5">
           <Icon name="phone" class="w-4 h-4 text-brand-400 flex-shrink-0" />
-          <a href={`tel:${settings.contact.phone}`} class="text-slate-50 hover:text-brand-400 font-semibold tabular-nums">
+          <a href={`tel:${settings.contact.phone}`} class="text-slate-50 hover:text-brand-400 font-bold tabular-nums text-base">
             {settings.contact.phoneDisplay}
           </a>
         </p>
         <p class="flex items-center gap-2.5">
           <Icon name="mail" class="w-4 h-4 text-brand-400 flex-shrink-0" />
-          <a href={`mailto:${settings.contact.email}`} class="text-slate-200 hover:text-brand-400 break-all">
+          <a href={`mailto:${settings.contact.email}`} class="text-slate-300 hover:text-brand-400 break-all">
             {settings.contact.email}
           </a>
         </p>
         <p class="flex items-start gap-2.5">
           <Icon name="clock" class="w-4 h-4 text-brand-400 flex-shrink-0 mt-0.5" />
-          <span class="text-slate-300">{settings.contact.operatingHours.regular}</span>
+          <span class="text-slate-300 tabular-nums">{settings.contact.operatingHours.regular}</span>
+        </p>
+        <p class="flex items-start gap-2.5">
+          <Icon name="map-pin" class="w-4 h-4 text-brand-400 flex-shrink-0 mt-0.5" />
+          <span class="text-slate-400">{settings.branding.serviceArea}</span>
         </p>
       </div>
     </div>
 
-    <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-slate-400">
+    <!-- Barra Legal -->
+    <div class="py-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-slate-400 border-b border-white/10">
       <p>
         &copy; {currentYear} {settings.branding.commercialName} — {settings.branding.legalName} ({settings.branding.legalEntity}).
       </p>
 
-      <div class="flex flex-wrap items-center gap-4">
+      <div class="flex flex-wrap items-center gap-5">
         <a href="/legal/aviso-legal" class="hover:text-slate-50 transition-colors">Aviso Legal</a>
         <a href="/legal/privacidad" class="hover:text-slate-50 transition-colors">Privacidad</a>
         <a href="/legal/cookies" class="hover:text-slate-50 transition-colors">Cookies</a>
         <a href="/admin" class="hover:text-slate-50 transition-colors">Admin</a>
+      </div>
+    </div>
+
+    <!-- Giant Architectural Wordmark (Godly.design / 21st.dev signature) -->
+    <div class="pt-8 sm:pt-10 select-none" aria-hidden="true">
+      <div class="font-display font-extrabold text-[11.5vw] lg:text-[118px] xl:text-[138px] leading-[0.88] tracking-tighter text-slate-50/[0.92] text-center uppercase whitespace-nowrap">
+        {settings.branding.commercialName}
       </div>
     </div>
   </div>
