@@ -1,196 +1,93 @@
 ---
 import { getSiteSettings } from '@/lib/store';
-import Icon from '@/components/common/Icon.astro';
 
 const settings = await getSiteSettings();
 
 const processSteps = [
   {
     num: '01',
-    title: 'Nos cuentas o mandas fotos',
-    desc: 'Llámanos, escríbenos por WhatsApp o envía hasta 3 fotos desde el formulario.',
+    title: 'Visita y medición',
+    desc: 'Revisamos el inmueble contigo en Barcelona o alrededores para ver sobre el terreno qué hay que hacer.',
   },
   {
     num: '02',
-    title: 'Visitamos y medimos',
-    desc: 'Vemos el espacio contigo en Barcelona o alrededores y definimos materiales y solución.',
+    title: 'Presupuesto cerrado',
+    desc: 'Te entregamos las partidas desglosadas por escrito antes de empezar, sin extras sorpresa a mitad de obra.',
   },
   {
     num: '03',
-    title: 'Presupuesto cerrado',
-    desc: 'Te pasamos las partidas claras por escrito antes de empezar, sin sorpresas.',
+    title: 'Ejecución coordinada',
+    desc: 'Nuestros propios técnicos entran en orden, cuidando zonas comunes de la finca y la limpieza diaria.',
   },
   {
     num: '04',
-    title: 'Ejecución y entrega limpia',
-    desc: 'Cumplimos fechas, entregamos todo recogido y con su factura y garantía.',
+    title: 'Entrega y garantía',
+    desc: 'Repasamos el resultado contigo y entregamos factura oficial con seguro de responsabilidad civil y garantía.',
   },
-];
-
-const bcnDistricts = [
-  'Eixample',
-  'Gràcia',
-  'Sants-Montjuïc',
-  'Sarrià-Sant Gervasi',
-  'Les Corts',
-  'Sant Martí / Poblenou',
-  'Horta-Guinardó',
-  'Sant Andreu',
-  'Ciutat Vella',
-  'Nou Barris',
 ];
 ---
 
-<section id="conoce-meleria" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <!-- Columna Editorial Izquierda (Sticky en Desktop — mismo ritmo que Servicios) -->
-      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-5" data-reveal>
-        <div class="flex items-center gap-2.5 text-xs font-mono-tech uppercase tracking-[0.18em] text-slate-500">
-          <span class="w-2 h-2 bg-brand-500 flex-shrink-0"></span>
-          <span>Sobre {settings.branding.commercialName}</span>
+<section id="conoce-meleria" class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200 scroll-mt-20">
+  <!-- Carril Izquierdo Sticky (4 cols) -->
+  <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10">
+    <div class="lg:sticky lg:top-28 space-y-4">
+      <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-2.5 block">
+        03 / Cómo trabajamos
+      </span>
+      <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight text-slate-950 tracking-tight">
+        Método claro y trato directo
+      </h2>
+      <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+        En <strong class="text-slate-950 font-semibold">{settings.branding.commercialName}</strong> trabajamos para viviendas particulares, comunidades de propietarios y locales comerciales en {settings.branding.serviceArea}.
+      </p>
+    </div>
+  </div>
+
+  <!-- Escenario Derecho (8 cols) -->
+  <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12 space-y-10 bg-white/40">
+    <!-- Cuadrícula 2x2 con Hairlines -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 border border-slate-200 bg-white">
+      {processSteps.map((step, i) => (
+        <div
+          class:list={[
+            'p-6 sm:p-7 space-y-2 border-slate-200',
+            i < 2 ? 'border-b' : '',
+            i === 2 ? 'border-b sm:border-b-0' : '',
+            i % 2 === 0 ? 'sm:border-r' : '',
+          ]}
+        >
+          <span class="font-mono-tech text-xs font-semibold text-slate-400 block">{step.num}</span>
+          <h3 class="font-display font-semibold text-base sm:text-lg text-slate-950">{step.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
         </div>
+      ))}
+    </div>
 
-        <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-950 tracking-tight leading-tight">
-          Hacemos el trabajo bien hecho, sin rodeos.
-        </h2>
-
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          En <strong class="text-slate-950 font-semibold">{settings.branding.commercialName}</strong> nos encargamos de todo el proceso con equipo propio: presupuesto claro, trato directo y acabados cuidados en {settings.branding.serviceArea}.
+    <!-- Dos notas editoriales limpias: Perfiles + Averías diurnas -->
+    <div id="urgencias" class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2 scroll-mt-24">
+      <div class="space-y-2">
+        <h3 class="font-display font-semibold text-lg text-slate-950">
+          Viviendas, comunidades y locales
+        </h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Atendemos desde la reforma de un piso o baño hasta el mantenimiento de comunidades con administradores de fincas y la puesta a punto de locales u oficinas.
         </p>
-
-        <div class="pt-4 border-t border-slate-200 flex flex-col gap-2.5 text-sm">
-          <a
-            href={`tel:${settings.contact.phone}`}
-            class="font-mono-tech font-semibold text-slate-950 hover:text-brand-600 transition-colors"
-          >
-            Tel. {settings.contact.phoneDisplay}
-          </a>
-          <a
-            href={`https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.general)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 font-semibold text-slate-900 hover:text-emerald-700 transition-colors"
-          >
-            <Icon name="whatsapp" class="w-4 h-4 text-emerald-600" />
-            <span>Escribir por WhatsApp</span>
-          </a>
-        </div>
       </div>
 
-      <!-- Columna Derecha: Capítulos Editoriales con Hairlines -->
-      <div class="lg:col-span-8 border-t border-slate-200 divide-y divide-slate-200">
-        <!-- 01 · Cómo trabajamos -->
-        <div class="py-9 sm:py-11 space-y-6" data-reveal>
-          <div class="flex items-center justify-between gap-4">
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-950">
-              Cómo trabajamos
-            </h3>
-            <span class="font-mono-tech text-xs text-slate-400">01 / 04</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-            {processSteps.map((step) => (
-              <div class="border-t border-slate-200 pt-4 space-y-1.5">
-                <span class="font-mono-tech text-xs font-semibold text-brand-600 block">
-                  {step.num}
-                </span>
-                <h4 class="font-display font-semibold text-base text-slate-950">
-                  {step.title}
-                </h4>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- 02 · Viviendas, comunidades y locales -->
-        <div class="py-9 sm:py-11 space-y-6" data-reveal>
-          <div class="flex items-center justify-between gap-4">
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-950">
-              Viviendas, comunidades y locales
-            </h3>
-            <span class="font-mono-tech text-xs text-slate-400">02 / 04</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div class="bg-white border border-slate-200 p-5 space-y-2">
-              <h4 class="font-display font-semibold text-base text-slate-950">Viviendas</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Fontanería, electricidad, pladur, retirada de gotelé, pintura, carpintería y montaje de muebles.
-              </p>
-            </div>
-            <div class="bg-white border border-slate-200 p-5 space-y-2">
-              <h4 class="font-display font-semibold text-base text-slate-950">Comunidades</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Bajantes, impermeabilizaciones de cubiertas, alumbrado de escaleras y pintura de fincas.
-              </p>
-            </div>
-            <div class="bg-white border border-slate-200 p-5 space-y-2">
-              <h4 class="font-display font-semibold text-base text-slate-950">Locales y oficinas</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Adecuación de espacios, climatización, tabiquería en pladur, cuadros eléctricos y mobiliario.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 03 · Seguro y garantía -->
-        <div class="py-9 sm:py-11 space-y-5" data-reveal>
-          <div class="flex items-center justify-between gap-4">
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-950">
-              Seguro de Responsabilidad Civil y garantía
-            </h3>
-            <span class="font-mono-tech text-xs text-slate-400">03 / 04</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div class="border-l-2 border-brand-500 pl-4 space-y-1.5">
-              <h4 class="font-display font-semibold text-base text-slate-950">Seguro RC en vigor</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Trabajamos cubiertos con seguro de responsabilidad civil en viviendas, fincas y locales comerciales.
-              </p>
-            </div>
-            <div class="border-l-2 border-slate-950 pl-4 space-y-1.5">
-              <h4 class="font-display font-semibold text-base text-slate-950">Factura y garantía legal</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Cada trabajo se entrega con factura oficial y la garantía que marca la normativa vigente.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 04 · Zonas de trabajo -->
-        <div class="py-9 sm:py-11 space-y-6" data-reveal>
-          <div class="flex items-center justify-between gap-4">
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-950">
-              Barcelona y alrededores
-            </h3>
-            <span class="font-mono-tech text-xs text-slate-400">04 / 04</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-            <div>
-              <span class="font-mono-tech text-xs uppercase tracking-wider text-slate-500 block mb-2.5">
-                Barcelona ciudad
-              </span>
-              <p class="text-slate-700 leading-relaxed">
-                {bcnDistricts.join(' · ')}
-              </p>
-            </div>
-            <div>
-              <span class="font-mono-tech text-xs uppercase tracking-wider text-slate-500 block mb-2.5">
-                Área Metropolitana
-              </span>
-              <p class="text-slate-700 leading-relaxed">
-                {settings.contact.coverageCities.filter((c) => c !== 'Barcelona').join(' · ')}
-              </p>
-            </div>
-          </div>
-        </div>
+      <div class="border-l-2 border-brand-500 pl-5 space-y-2">
+        <h3 class="font-display font-semibold text-lg text-slate-950">
+          Averías prioritarias diurnas
+        </h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Atendemos fugas de agua, cortes eléctricos o filtraciones de <strong class="text-slate-950 font-semibold">{settings.contact.operatingHours.regular.toLowerCase()}</strong>. No hacemos guardia nocturna 24h: preferimos responder bien dentro de nuestro horario real.
+        </p>
       </div>
+    </div>
+
+    <!-- Municipios en línea limpia -->
+    <div class="pt-6 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
+      <span class="font-mono-tech uppercase tracking-wider text-slate-900 font-semibold mr-2">Desplazamiento habitual:</span>
+      {settings.contact.coverageCities.join(' · ')} y municipios cercanos.
     </div>
   </div>
 </section>

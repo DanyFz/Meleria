@@ -1,78 +1,62 @@
 [
   {
-    "id": "proj-demo-1",
-    "title": "Tabiquería en Pladur, Alisado de Gotelé y Pintura",
+    "id": "proj-obra-1",
+    "title": "Tabiquería en pladur, retirada de gotelé y carpintería",
     "categorySlug": "pladur",
-    "categoryLabel": "Pladur",
-    "city": "Eixample, Barcelona",
+    "categoryLabel": "Pladur y Acabados",
+    "city": "Eixample Dret, Barcelona",
     "duration": "2 semanas",
-    "description": "Redistribución de salón con tabiquería en pladur acústico, retirada completa de gotelé, alisado fino, pintura plástica mate e instalación de suelo laminado.",
+    "description": "Levantamiento de tabique en pladur con aislamiento acústico, retirada completa de gotelé, alisado fino, pintura mate y colocación de tarima y puerta de paso.",
     "servicesIncluded": [
       "Pladur",
       "Gotelé",
       "Pintura",
       "Carpintería"
     ],
-    "imageBeforeUrl": "/demo/before-reforma.svg",
-    "imageAfterUrl": "/demo/after-reforma.svg",
+    "imageBeforeUrl": "/demo/obra-antes-1.webp",
+    "imageAfterUrl": "/demo/obra-despues-1.webp",
     "featured": true,
     "published": true,
     "createdAt": "2026-10-15T10:00:00.000Z"
   },
   {
-    "id": "proj-demo-2",
-    "title": "Renovación de Cuadro Eléctrico y Alumbrado de Escalera",
-    "categorySlug": "electricidad",
-    "categoryLabel": "Electricidad",
-    "city": "L'Hospitalet de Llobregat",
-    "duration": "3 días",
-    "description": "Actualización de cuadro eléctrico a normativa REBT y sustitución de luminarias comunitarias por LED con sensores de presencia.",
-    "servicesIncluded": [
-      "Electricidad",
-      "Cuadro REBT",
-      "Iluminación LED"
-    ],
-    "imageBeforeUrl": "/demo/before-electricidad.svg",
-    "imageAfterUrl": "/demo/after-electricidad.svg",
-    "featured": true,
-    "published": true,
-    "createdAt": "2026-10-28T14:30:00.000Z"
-  },
-  {
-    "id": "proj-demo-3",
-    "title": "Sustitución de Bajantes e Impermeabilización de Baño",
+    "id": "proj-obra-2",
+    "title": "Renovación de fontanería, impermeabilización y baño completo",
     "categorySlug": "fontaneria",
-    "categoryLabel": "Fontanería",
+    "categoryLabel": "Fontanería e Impermeabilización",
     "city": "Badalona",
     "duration": "8 días",
-    "description": "Cambio de tuberías multicapa, impermeabilización completa de zona de ducha, grifería empotrada y saneamiento de humedades.",
+    "description": "Sustitución completa de red de agua sanitaria en multicapa, impermeabilización de zona húmeda, plato de ducha a ras, mampara, mueble suspendido e iluminación LED.",
     "servicesIncluded": [
       "Fontanería",
-      "Impermeabilizaciones"
+      "Impermeabilizaciones",
+      "Electricidad",
+      "Montaje de muebles"
     ],
-    "imageBeforeUrl": "/demo/before-reforma.svg",
-    "imageAfterUrl": "/demo/after-fontaneria.svg",
+    "imageBeforeUrl": "/demo/obra-antes-2.webp",
+    "imageAfterUrl": "/demo/obra-despues-2.webp",
     "featured": true,
     "published": true,
     "createdAt": "2026-11-05T09:15:00.000Z"
   },
   {
-    "id": "proj-demo-4",
-    "title": "Climatización por Conductos y Pintura de Local",
-    "categorySlug": "climatizacion",
-    "categoryLabel": "Climatización",
-    "city": "Gràcia, Barcelona",
-    "duration": "10 días",
-    "description": "Instalación de climatización Inverter por conductos, falso techo registrable en pladur, alisado y pintura lavable en local comercial.",
+    "id": "proj-obra-3",
+    "title": "Adecuación de salón, foseado de techo y pintura lisa",
+    "categorySlug": "pintura",
+    "categoryLabel": "Pintura y Climatización",
+    "city": "Vila de Gràcia, Barcelona",
+    "duration": "12 días",
+    "description": "Falso techo perimetral en pladur con climatización integrada, saneamiento y alisado de paramentos, pintura mineral cálida y recuperación de carpintería exterior.",
     "servicesIncluded": [
-      "Climatización",
+      "Pintura",
       "Pladur",
-      "Pintura"
+      "Climatización",
+      "Carpintería"
     ],
-    "imageBeforeUrl": "/demo/before-electricidad.svg",
-    "imageAfterUrl": "/demo/after-local.svg",
-    "featured": false,
+    "imageBeforeUrl": "/demo/obra-antes-1.webp",
+    "imageAfterUrl": "/demo/hero-barcelona-obra.webp",
+    "featured": true,
     "published": true,
-    "createdAt": "2026-11-12T11:20:00.000Z"
+    "createdAt": "2026-11-18T11:20:00.000Z"
   }
 ]

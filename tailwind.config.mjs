@@ -56,6 +56,7 @@ export default {
       },
       fontFamily: {
         sans: [
+          'Satoshi',
           'Poppins',
           'system-ui',
           '-apple-system',

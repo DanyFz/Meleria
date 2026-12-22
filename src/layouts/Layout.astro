@@ -3,7 +3,6 @@ import '@/styles/design-tokens.css';
 import { getSiteSettings } from '@/lib/store';
 import Header from '@/components/common/Header.astro';
 import Footer from '@/components/common/Footer.astro';
-import FloatingWhatsApp from '@/components/common/FloatingWhatsApp.astro';
 import MobileBottomNav from '@/components/common/MobileBottomNav.astro';
 import CookieBanner from '@/components/common/CookieBanner.astro';
 
@@ -62,11 +61,16 @@ const schemaOrgData = {
     <meta name="theme-color" content="#141414" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Tipografía Geométrica (Poppins) + Técnica Editorial (IBM Plex Mono) -->
+    <!-- Tipografía Display (Poppins), Editorial Body (Fontshare Satoshi) y Técnica (IBM Plex Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
       rel="stylesheet"
     />
 
@@ -92,7 +96,6 @@ const schemaOrgData = {
       <slot />
     </main>
     <Footer />
-    <FloatingWhatsApp />
     <MobileBottomNav />
     <CookieBanner />
 

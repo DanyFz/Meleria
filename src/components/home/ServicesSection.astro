@@ -1,267 +1,96 @@
 ---
 import { SERVICES_CATALOG } from '@/data/servicesData';
-import { getSiteSettings } from '@/lib/store';
-import Icon from '@/components/common/Icon.astro';
-
-const settings = await getSiteSettings();
 ---
 
-<section id="servicios" class="py-16 sm:py-24 bg-white border-y border-slate-200 scroll-mt-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <!-- Columna Editorial Izquierda (Sticky en Desktop) -->
-      <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-5">
-        <div class="flex items-center gap-2.5 text-xs font-mono-tech uppercase tracking-[0.18em] text-slate-500">
-          <span class="w-2 h-2 bg-brand-500 flex-shrink-0"></span>
-          <span>Oficios · 01–0{SERVICES_CATALOG.length}</span>
-        </div>
+<section id="servicios" class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200 scroll-mt-20">
+  <!-- Carril Izquierdo Sticky (4 cols) -->
+  <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10">
+    <div class="lg:sticky lg:top-28 space-y-4">
+      <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-2.5 block">
+        01 / Oficios
+      </span>
+      <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight text-slate-950 tracking-tight">
+        Nueve especialidades bajo una misma obra
+      </h2>
+      <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+        Cada gremio trabaja coordinado desde el primer día. Sin esperas entre industriales ni presupuestos partidos.
+      </p>
+    </div>
+  </div>
 
-        <h2 class="meleria-h2 text-slate-950 tracking-tight">
-          Índice de oficios de {settings.branding.commercialName}
-        </h2>
-
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Cada especialidad está cubierta por personal técnico de <strong class="text-slate-950 font-semibold">{settings.branding.commercialName}</strong>, evitando retrasos entre gremios y garantizando un único responsable de obra en {settings.branding.serviceArea}.
-        </p>
-
-        <!-- Selector limpio entre Índice Editorial y Combinador Multioficio -->
-        <div class="grid grid-cols-2 bg-slate-50 border border-slate-200 p-1">
+  <!-- Escenario Derecho (8 cols): Índice Editorial 01–09 -->
+  <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12 bg-white/40">
+    <div class="border-t border-slate-200 divide-y divide-slate-200">
+      {SERVICES_CATALOG.map((service, idx) => (
+        <div class="trade-accordion-item py-5" data-service-panel={service.slug}>
           <button
             type="button"
-            id="mode-explorer-btn"
-            class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-slate-950 text-slate-50 transition-colors cursor-pointer"
+            data-service-tab={service.slug}
+            aria-expanded={idx === 0 ? 'true' : 'false'}
+            class="w-full flex items-center justify-between gap-4 text-left group cursor-pointer focus:outline-none"
           >
-            Índice 01–0{SERVICES_CATALOG.length}
-          </button>
-          <button
-            type="button"
-            id="mode-combiner-btn"
-            class="px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 transition-colors cursor-pointer"
-          >
-            Combinar oficios
-          </button>
-        </div>
-
-        <div class="hidden lg:block pt-5 border-t border-slate-200 text-xs text-slate-500 space-y-1.5">
-          <p class="font-semibold text-slate-900">¿Necesitas varios oficios a la vez?</p>
-          <p>Usa <strong>Combinar oficios</strong> para solicitar una valoración unificada con un solo equipo.</p>
-        </div>
-      </div>
-
-      <!-- Columna Derecha: MODO 1 — Acordeón Editorial con Hairlines (Godly / 21st.dev style) -->
-      <div class="lg:col-span-8">
-        <div id="services-explorer-view" class="border-t border-slate-200 divide-y divide-slate-200">
-          {SERVICES_CATALOG.map((service, idx) => (
-            <div
-              class="trade-accordion-item py-5 sm:py-6 transition-colors"
-              data-service-panel={service.slug}
+            <span class="flex items-center gap-5 sm:gap-6 min-w-0">
+              <span class="font-mono-tech text-xs font-medium text-slate-400 w-6 flex-shrink-0">
+                0{idx + 1}
+              </span>
+              <span class="font-display font-semibold text-lg sm:text-xl text-slate-950 group-hover:text-brand-600 transition-colors truncate">
+                {service.title}
+              </span>
+            </span>
+            <span
+              data-accordion-sign
+              class="font-mono-tech text-lg text-slate-900 select-none flex-shrink-0"
             >
+              {idx === 0 ? '−' : '+'}
+            </span>
+          </button>
+
+          <div
+            data-accordion-body
+            class:list={[
+              'pt-4 pl-11 sm:pl-12 space-y-4',
+              idx === 0 ? '' : 'hidden',
+            ]}
+          >
+            <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-[56ch]">
+              {service.shortDescription}
+            </p>
+
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-slate-700">
+              {service.subservices.map((sub) => (
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-500 font-mono-tech text-xs mt-0.5">—</span>
+                  <span>{sub}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="flex flex-wrap items-center gap-6 pt-2">
               <button
                 type="button"
-                data-service-tab={service.slug}
-                aria-expanded={idx === 0 ? 'true' : 'false'}
-                class="w-full grid grid-cols-12 items-center gap-3 sm:gap-4 text-left group cursor-pointer focus:outline-none"
+                data-select-budget-service={service.title}
+                class="text-xs font-bold uppercase tracking-wider text-slate-950 underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-600 transition-colors cursor-pointer"
               >
-                <span class="col-span-2 sm:col-span-1 font-mono-tech text-xs sm:text-sm font-semibold text-slate-950 border-l-2 border-brand-500 pl-2.5">
-                  0{idx + 1}
-                </span>
-
-                <div class="col-span-8 sm:col-span-9 flex items-center gap-3 min-w-0">
-                  <span class="font-display font-semibold text-lg sm:text-xl text-slate-950 group-hover:text-brand-600 transition-colors truncate">
-                    {service.title}
-                  </span>
-                  {service.isEmergencyCategory && (
-                    <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700 bg-brand-50 border border-brand-200 px-2 py-0.5 flex-shrink-0">
-                      Avería prioritaria
-                    </span>
-                  )}
-                </div>
-
-                <span
-                  data-accordion-sign
-                  class="col-span-2 text-right text-xl font-medium text-slate-900 tabular-nums select-none"
-                >
-                  {idx === 0 ? '−' : '+'}
-                </span>
+                Solicitar presupuesto →
               </button>
-
-              <div
-                data-accordion-body
-                class:list={[
-                  'pt-5 sm:pl-[8.333%] space-y-5',
-                  idx === 0 ? '' : 'hidden',
-                ]}
+              <a
+                href={`/servicios/${service.slug}`}
+                class="text-xs font-medium text-slate-500 hover:text-slate-950 transition-colors"
               >
-                <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                  {service.shortDescription}
-                </p>
-
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-2 border-t border-slate-100">
-                  {service.subservices.map((sub) => (
-                    <li class="flex items-start gap-2.5 text-sm text-slate-800">
-                      <span class="w-1.5 h-1.5 bg-brand-500 mt-2 flex-shrink-0"></span>
-                      <span>{sub}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div class="flex flex-wrap items-center justify-between gap-4 pt-3">
-                  <div class="flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      data-select-budget-service={service.title}
-                      class="px-5 py-2.5 bg-slate-950 hover:bg-brand-600 text-slate-50 text-sm font-semibold transition-colors cursor-pointer"
-                    >
-                      Solicitar {service.title} →
-                    </button>
-                    <a
-                      href={`/servicios/${service.slug}`}
-                      class="text-xs sm:text-sm font-semibold text-slate-800 hover:text-brand-600 underline decoration-brand-500 decoration-2 underline-offset-4 transition-colors"
-                    >
-                      Ver detalle del oficio
-                    </a>
-                  </div>
-
-                  <span class="text-xs text-slate-500">
-                    {service.targetAudience.map((a) => a.charAt(0).toUpperCase() + a.slice(1)).join(' · ')}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <!-- MODO 2: COMBINADOR MULTIOFICIO -->
-        <div
-          id="services-combiner-view"
-          class="hidden bg-slate-50 border border-slate-200 p-6 sm:p-8"
-          data-wa-num={settings.contact.whatsappNumber}
-        >
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-            <div class="xl:col-span-7 space-y-6">
-              <div>
-                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 block mb-2">
-                  Paso 1 • Selecciona los oficios
-                </span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {SERVICES_CATALOG.map((s, idx) => (
-                    <button
-                      type="button"
-                      data-multi-trade={s.title}
-                      aria-pressed={idx === 0 ? 'true' : 'false'}
-                      class:list={[
-                        'multi-trade-pill flex items-center justify-between gap-2 px-4 py-3 border text-sm font-semibold text-left transition-colors cursor-pointer',
-                        idx === 0
-                          ? 'bg-slate-950 border-slate-950 text-slate-50'
-                          : 'bg-white border-slate-200 text-slate-800 hover:border-slate-950',
-                      ]}
-                    >
-                      <span class="truncate">{s.title}</span>
-                      <span class="text-xs opacity-60 tabular-nums">0{idx + 1}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
-                <div>
-                  <label for="combiner-space" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                    Tipo de espacio
-                  </label>
-                  <select
-                    id="combiner-space"
-                    class="w-full px-3.5 py-2.5 bg-white border border-slate-300 text-sm text-slate-950 focus:border-brand-500 outline-none"
-                  >
-                    <option value="particular" data-label="Vivienda particular">Vivienda / Piso</option>
-                    <option value="comunidad" data-label="Comunidad de propietarios">Comunidad / Finca</option>
-                    <option value="empresa" data-label="Local comercial u oficina">Local / Oficina</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="combiner-urgency" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                    Plazo estimado
-                  </label>
-                  <select
-                    id="combiner-urgency"
-                    class="w-full px-3.5 py-2.5 bg-white border border-slate-300 text-sm text-slate-950 focus:border-brand-500 outline-none"
-                  >
-                    <option value="Lo antes posible">Lo antes posible</option>
-                    <option value="En las próximas semanas" selected>En las próximas semanas</option>
-                    <option value="Planificando obra futura">Planificando obra futura</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div class="xl:col-span-5 bg-slate-950 text-slate-50 p-6 space-y-5 border-t-4 border-t-brand-500">
-              <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
-                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-400">
-                  Resumen {settings.branding.commercialName}
-                </span>
-                <span id="combiner-count-badge" class="text-xs font-bold bg-white/10 px-2.5 py-1 tabular-nums">
-                  1 oficio
-                </span>
-              </div>
-
-              <p id="combiner-summary-text" class="text-sm text-slate-300 leading-relaxed">
-                Coordinaremos tu proyecto con un único interlocutor y Seguro RC.
-              </p>
-
-              <div class="flex flex-col gap-2.5 pt-2">
-                <button
-                  type="button"
-                  id="combiner-to-form-btn"
-                  class="w-full px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors cursor-pointer"
-                >
-                  Pasar al formulario de presupuesto →
-                </button>
-                <a
-                  id="combiner-to-wa-btn"
-                  href={`https://wa.me/${settings.contact.whatsappNumber}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold text-center transition-colors inline-flex items-center justify-center gap-2"
-                >
-                  <Icon name="whatsapp" class="w-4 h-4" />
-                  <span>Enviar combinación por WhatsApp</span>
-                </a>
-              </div>
+                Ficha del oficio
+              </a>
             </div>
           </div>
         </div>
-      </div>
+      ))}
     </div>
   </div>
 </section>
 
 <script>
-  const explorerBtn = document.getElementById('mode-explorer-btn');
-  const combinerBtn = document.getElementById('mode-combiner-btn');
-  const explorerView = document.getElementById('services-explorer-view');
-  const combinerView = document.getElementById('services-combiner-view');
-
-  function setServiceMode(mode: 'explorer' | 'combiner') {
-    const isExp = mode === 'explorer';
-    explorerView?.classList.toggle('hidden', !isExp);
-    combinerView?.classList.toggle('hidden', isExp);
-    if (explorerBtn) {
-      explorerBtn.className = isExp
-        ? 'px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-slate-950 text-slate-50 transition-colors cursor-pointer'
-        : 'px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
-    }
-    if (combinerBtn) {
-      combinerBtn.className = !isExp
-        ? 'px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-slate-950 text-slate-50 transition-colors cursor-pointer'
-        : 'px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 transition-colors cursor-pointer';
-    }
-  }
-  explorerBtn?.addEventListener('click', () => setServiceMode('explorer'));
-  combinerBtn?.addEventListener('click', () => setServiceMode('combiner'));
-
   const items = document.querySelectorAll<HTMLElement>('.trade-accordion-item');
 
   function activateService(slug: string, toggleIfOpen = false) {
-    setServiceMode('explorer');
     items.forEach((item) => {
       const btn = item.querySelector<HTMLButtonElement>('[data-service-tab]');
       const body = item.querySelector<HTMLElement>('[data-accordion-body]');
@@ -284,7 +113,6 @@ const settings = await getSiteSettings();
     });
   });
 
-  // Escucha eventos desde el buscador del Hero para abrir el oficio exacto
   window.addEventListener('meleria:open-service', (e: Event) => {
     const slug = (e as CustomEvent<string>).detail;
     if (slug) {
@@ -301,79 +129,5 @@ const settings = await getSiteSettings();
       if (select && serviceTitle) select.value = serviceTitle;
       document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth' });
     });
-  });
-
-  const tradePills = document.querySelectorAll<HTMLButtonElement>('[data-multi-trade]');
-  const spaceSel = document.getElementById('combiner-space') as HTMLSelectElement | null;
-  const urgSel = document.getElementById('combiner-urgency') as HTMLSelectElement | null;
-  const countBadge = document.getElementById('combiner-count-badge');
-  const summaryText = document.getElementById('combiner-summary-text');
-  const toFormBtn = document.getElementById('combiner-to-form-btn');
-  const toWaBtn = document.getElementById('combiner-to-wa-btn') as HTMLAnchorElement | null;
-  const waNumber = combinerView?.dataset.waNum || '';
-
-  function getSelectedTrades(): string[] {
-    return Array.from(tradePills)
-      .filter((b) => b.getAttribute('aria-pressed') === 'true')
-      .map((b) => b.dataset.multiTrade || '');
-  }
-
-  function updateCombinerSummary() {
-    const selected = getSelectedTrades();
-    const spaceOpt = spaceSel?.selectedOptions[0]?.dataset.label || 'Vivienda particular';
-    const timing = urgSel?.value || 'En las próximas semanas';
-
-    if (countBadge) {
-      countBadge.textContent = `${selected.length} ${selected.length === 1 ? 'oficio' : 'oficios'}`;
-    }
-
-    const listStr = selected.length > 0 ? selected.join(' + ') : 'Selecciona al menos 1 especialidad';
-    if (summaryText) {
-      summaryText.innerHTML =
-        selected.length > 0
-          ? `Preparamos presupuesto conjunto para <strong class="text-white">${listStr}</strong> en ${spaceOpt.toLowerCase()} (${timing.toLowerCase()}).`
-          : 'Marca uno o varios oficios a la izquierda para preparar tu presupuesto unificado.';
-    }
-
-    if (toWaBtn) {
-      const waMsg = `Hola, me gustaría pedir presupuesto para ${spaceOpt.toLowerCase()}: ${listStr}. (${timing})`;
-      toWaBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMsg)}`;
-    }
-  }
-
-  tradePills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const pressed = pill.getAttribute('aria-pressed') === 'true';
-      pill.setAttribute('aria-pressed', pressed ? 'false' : 'true');
-      pill.className = !pressed
-        ? 'multi-trade-pill flex items-center justify-between gap-2 px-4 py-3 border text-sm font-semibold text-left transition-colors cursor-pointer bg-slate-950 border-slate-950 text-slate-50'
-        : 'multi-trade-pill flex items-center justify-between gap-2 px-4 py-3 border text-sm font-semibold text-left transition-colors cursor-pointer bg-white border-slate-200 text-slate-800 hover:border-slate-950';
-      updateCombinerSummary();
-    });
-  });
-
-  spaceSel?.addEventListener('change', updateCombinerSummary);
-  urgSel?.addEventListener('change', updateCombinerSummary);
-  updateCombinerSummary();
-
-  toFormBtn?.addEventListener('click', () => {
-    const selected = getSelectedTrades();
-    const clientTypeVal = spaceSel?.value || 'particular';
-    const spaceOpt = spaceSel?.selectedOptions[0]?.dataset.label || 'Vivienda';
-    const timing = urgSel?.value || '';
-
-    const formServ = document.getElementById('serviceCategory') as HTMLSelectElement | null;
-    const formClient = document.getElementById('clientType') as HTMLSelectElement | null;
-    const formDesc = document.getElementById('projectDescription') as HTMLTextAreaElement | null;
-
-    if (formClient) formClient.value = clientTypeVal;
-    if (formServ && selected.length > 0) {
-      formServ.value = selected[0];
-    }
-    if (formDesc) {
-      formDesc.value = `Proyecto multioficio (${spaceOpt} — ${timing}): ${selected.join(', ')}. Detalles: `;
-    }
-    document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => formDesc?.focus(), 450);
   });
 </script>

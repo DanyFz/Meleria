@@ -1,10 +1,7 @@
 ---
 import { getSiteSettings } from '@/lib/store';
 import { SERVICES_CATALOG } from '@/data/servicesData';
-import {
-  POPULAR_QUICK_SUGGESTIONS,
-  QUICK_SEARCH_ENTRIES,
-} from '@/data/quickSearchIndex';
+import { QUICK_SEARCH_ENTRIES } from '@/data/quickSearchIndex';
 import Icon from '@/components/common/Icon.astro';
 
 const settings = await getSiteSettings();
@@ -12,7 +9,7 @@ const settings = await getSiteSettings();
 const catalogEntries = SERVICES_CATALOG.map((s) => ({
   id: `cat-${s.slug}`,
   title: s.title,
-  subtitle: `${s.subservices.slice(0, 2).join(' • ')}`,
+  subtitle: `${s.subservices.slice(0, 2).join(' · ')}`,
   serviceSlug: s.slug,
   serviceTitle: s.title,
   isEmergency: s.isEmergencyCategory,
@@ -22,169 +19,111 @@ const catalogEntries = SERVICES_CATALOG.map((s) => ({
 const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
 ---
 
-<section class="relative bg-slate-50 text-slate-950 pt-10 sm:pt-14 pb-16 sm:pb-22 border-b border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Masthead Editorial con presencia monumental de MELERIA GRUP -->
-    <div class="border-b border-slate-200 pb-7 sm:pb-8 mb-10 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 mb-2.5">
-          <span class="w-2 h-2 bg-brand-500 flex-shrink-0"></span>
-          <span>Reformas y oficios técnicos en {settings.branding.serviceArea}</span>
-        </div>
-        <div class="font-display font-extrabold text-4xl sm:text-6xl xl:text-[74px] tracking-tight text-slate-950 leading-[0.95] uppercase">
+<section class="border-b border-slate-200">
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    <!-- Carril Izquierdo (4 cols): Identidad Meleria Grup + Buscador Lineal -->
+    <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-10">
+      <div class="space-y-3">
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-slate-500 block">
+          {settings.branding.serviceArea}
+        </span>
+        <div class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-slate-950 leading-none uppercase">
           {settings.branding.commercialName}
         </div>
       </div>
 
-      <div class="md:text-right flex flex-col gap-1 text-xs sm:text-sm text-slate-600 font-mono-tech">
-        <span class="font-semibold text-slate-950">{settings.branding.serviceArea}</span>
-        <span>{settings.contact.operatingHours.regular}</span>
+      <div class="space-y-6">
+        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+          Un solo equipo para reformar, instalar y mantener viviendas, comunidades y locales sin subcontratas dispersas.
+        </p>
+
+        <!-- Buscador Arquitectónico Minimalista (solo línea inferior) -->
+        <div class="relative" id="quick-search-wrapper">
+          <div class="border-b border-slate-950 pb-2 flex items-center gap-2">
+            <label for="quick-service-search" class="sr-only">
+              Buscar un oficio o avería
+            </label>
+            <input
+              id="quick-service-search"
+              type="text"
+              inputmode="search"
+              placeholder="Buscar oficio o avería..."
+              autocomplete="off"
+              class="w-full bg-transparent border-0 p-0 text-sm text-slate-950 placeholder:text-slate-400 focus:ring-0 outline-none"
+            />
+            <button
+              id="quick-search-clear"
+              type="button"
+              aria-label="Borrar búsqueda"
+              class="hidden w-6 h-6 items-center justify-center text-slate-500 hover:text-slate-950 cursor-pointer flex-shrink-0"
+            >
+              <Icon name="x" class="w-3.5 h-3.5" />
+            </button>
+            <a
+              href="#servicios"
+              class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-slate-950 hover:text-brand-600 flex-shrink-0 transition-colors"
+            >
+              01–09 ↓
+            </a>
+          </div>
+
+          <div
+            id="quick-search-results"
+            class="hidden absolute left-0 right-0 top-full mt-2 bg-white border border-slate-950 shadow-xl z-30 max-h-[340px] overflow-y-auto"
+          ></div>
+        </div>
       </div>
     </div>
 
-    <!-- Composición Editorial Asimétrica 7 / 5 -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <!-- Columna Izquierda: Propuesta + Buscador Arquitectónico Integrado -->
-      <div class="lg:col-span-7 flex flex-col gap-7">
-        <div class="space-y-4">
-          <h1 class="font-display font-bold text-3xl sm:text-4xl xl:text-[46px] leading-[1.1] tracking-tight text-slate-950">
-            {settings.branding.slogan}.
-          </h1>
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-            {settings.branding.subSlogan}. Viviendas, comunidades de propietarios y locales con personal técnico propio y presupuesto claro por escrito.
-          </p>
-        </div>
+    <!-- Escenario Derecho (8 cols): Titular Humano + Fotografía Real de Obra en Barcelona -->
+    <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12 flex flex-col gap-7 sm:gap-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+        <h1 class="font-display font-bold text-3xl sm:text-4xl xl:text-[44px] leading-[1.12] tracking-tight text-slate-950 max-w-[22ch]">
+          Reformas y oficios en Barcelona, hechos por un mismo equipo.
+        </h1>
 
-        <!-- Buscador Arquitectónico Integrado con Corrección Fonética/Difusa -->
-        <div class="relative bg-white border border-slate-300" id="quick-search-wrapper">
-          <div class="flex flex-col sm:flex-row items-stretch p-1.5 gap-1.5">
-            <div class="relative flex-1 flex items-center">
-              <label for="quick-service-search" class="sr-only">
-                ¿Qué trabajo o avería necesitas resolver?
-              </label>
-              <input
-                id="quick-service-search"
-                type="text"
-                inputmode="search"
-                placeholder="¿Qué trabajo o avería necesitas resolver? (ej: fuga, pladur, gotelé...)"
-                autocomplete="off"
-                class="w-full h-12 pl-4 pr-10 bg-transparent text-slate-950 placeholder-slate-500 text-sm sm:text-base outline-none"
-              />
-              <button
-                id="quick-search-clear"
-                type="button"
-                aria-label="Borrar búsqueda"
-                class="hidden absolute right-2 w-8 h-8 items-center justify-center text-slate-500 hover:text-slate-950 cursor-pointer"
-              >
-                <Icon name="x" class="w-4 h-4" />
-              </button>
-            </div>
-            <a
-              href="#presupuesto"
-              class="h-12 px-6 bg-slate-950 hover:bg-brand-600 text-slate-50 text-sm font-semibold inline-flex items-center justify-center transition-colors flex-shrink-0"
-            >
-              Pedir presupuesto →
-            </a>
-          </div>
-
-          <!-- Sugerencias rápidas discretas bajo la línea divisoria -->
-          <div class="px-3.5 py-2.5 border-t border-slate-200 bg-slate-50/70 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600">
-            <span class="font-semibold text-slate-800">Búsquedas habituales:</span>
-            {POPULAR_QUICK_SUGGESTIONS.slice(0, 4).map((item) => (
-              <button
-                type="button"
-                data-quick-suggest={item.query}
-                class="hover:text-brand-600 underline decoration-slate-300 hover:decoration-brand-500 underline-offset-4 transition-colors cursor-pointer"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          <!-- Desplegable de resultados difusos -->
-          <div
-            id="quick-search-results"
-            class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-950 shadow-2xl z-30 max-h-[380px] overflow-y-auto"
-          ></div>
-        </div>
-
-        <!-- Enlaces directos de contacto -->
-        <div class="flex flex-wrap items-center gap-x-7 gap-y-3 pt-1 text-sm">
-          <a
-            href={`tel:${settings.contact.phone}`}
-            class="font-mono-tech font-bold text-slate-950 underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-600 transition-colors"
-          >
-            {settings.contact.phoneDisplay}
-          </a>
-          <a
-            href={`https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.general)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-slate-900 inline-flex items-center gap-2 hover:text-emerald-700 transition-colors"
-          >
-            <span class="w-2 h-2 bg-emerald-600 flex-shrink-0"></span>
-            <span>Escribir por WhatsApp</span>
-          </a>
-          <a
-            href="#trabajos"
-            class="font-medium text-slate-600 hover:text-slate-950 transition-colors"
-          >
-            Ver antes y después
-          </a>
-        </div>
+        <a
+          href="#presupuesto"
+          class="self-start sm:self-auto px-5 py-3 bg-slate-950 hover:bg-brand-600 text-slate-50 text-sm font-semibold transition-colors flex-shrink-0"
+        >
+          Pedir presupuesto →
+        </a>
       </div>
 
-      <!-- Columna Derecha: Ficha Arquitectónica de Oficios 01–09 (Carbón #141414) -->
-      <div class="lg:col-span-5">
-        <div class="bg-slate-950 text-slate-50 border-t-4 border-t-brand-500 p-6 sm:p-7">
-          <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-400 block">
-                Directorio Técnico
-              </span>
-              <span class="text-sm font-bold text-slate-50">
-                {SERVICES_CATALOG.length} oficios propios · {settings.branding.commercialName}
-              </span>
-            </div>
-            <img
-              src="/brand/icon-orange.webp"
-              alt={`Isotipo ${settings.branding.commercialName}`}
-              width="26"
-              height="26"
-              class="w-6 h-6 object-contain flex-shrink-0"
-            />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-4 divide-y divide-white/10 sm:divide-y-0">
-            {SERVICES_CATALOG.map((serv, idx) => (
-              <button
-                type="button"
-                data-jump-service={serv.slug}
-                class="group flex items-center justify-between gap-2 py-2.5 border-b border-white/10 text-left hover:border-brand-500 transition-colors cursor-pointer"
-              >
-                <span class="flex items-center gap-2.5 min-w-0">
-                  <span class="text-[11px] font-bold text-brand-400 tabular-nums">0{idx + 1}</span>
-                  <span class="text-sm font-medium text-slate-100 group-hover:text-brand-300 truncate transition-colors">
-                    {serv.title}
-                  </span>
-                </span>
-                <span class="text-xs text-slate-500 group-hover:text-brand-400 transition-colors">→</span>
-              </button>
-            ))}
-          </div>
-
-          <div class="pt-5 mt-2 flex items-center justify-between gap-3 text-xs text-slate-400">
-            <span>Seguro RC activo y garantía legal</span>
-            <a href="#servicios" class="font-semibold text-slate-100 hover:text-brand-400 transition-colors">
-              Ver índice ↓
-            </a>
-          </div>
-        </div>
-      </div>
+      <figure class="border border-slate-200 overflow-hidden bg-slate-100">
+        <img
+          src="/demo/hero-barcelona-obra.webp"
+          alt="Reforma interior de vivienda en Eixample, Barcelona, ejecutada por Meleria Grup"
+          width="1400"
+          height="875"
+          fetchpriority="high"
+          class="w-full h-[260px] sm:h-[380px] lg:h-[440px] object-cover block"
+        />
+      </figure>
     </div>
   </div>
 
-  <script is:inline define:vars={{ searchCorpus, POPULAR_QUICK_SUGGESTIONS }}>
+  <!-- Tira Técnica de 4 Celdas con Hairlines -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-slate-200 divide-y lg:divide-y-0 divide-x divide-slate-200 text-sm bg-white/50">
+    <div class="px-5 sm:px-8 lg:px-10 py-4 sm:py-5 flex flex-col gap-1">
+      <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Zona</span>
+      <span class="font-medium text-slate-950">{settings.branding.serviceArea}</span>
+    </div>
+    <div class="px-5 sm:px-8 lg:px-10 py-4 sm:py-5 flex flex-col gap-1">
+      <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Horario</span>
+      <span class="font-medium text-slate-950 tabular-nums">{settings.contact.operatingHours.regular}</span>
+    </div>
+    <div class="px-5 sm:px-8 lg:px-10 py-4 sm:py-5 flex flex-col gap-1">
+      <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Cobertura</span>
+      <span class="font-medium text-slate-950">Viviendas, fincas y locales</span>
+    </div>
+    <div class="px-5 sm:px-8 lg:px-10 py-4 sm:py-5 flex flex-col gap-1">
+      <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Respaldo</span>
+      <span class="font-medium text-slate-950">Seguro RC y garantía</span>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ searchCorpus }}>
     const wrapper = document.getElementById('quick-search-wrapper');
     const searchInput = document.getElementById('quick-service-search');
     const clearBtn = document.getElementById('quick-search-clear');
@@ -229,19 +168,7 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
       for (let i = 1; i <= la; i++) {
         for (let j = 1; j <= lb; j++) {
           const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(
-            dp[i - 1][j] + 1,
-            dp[i][j - 1] + 1,
-            dp[i - 1][j - 1] + cost
-          );
-          if (
-            i > 1 &&
-            j > 1 &&
-            a[i - 1] === b[j - 2] &&
-            a[i - 2] === b[j - 1]
-          ) {
-            dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + cost);
-          }
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
         }
       }
       return dp[la][lb];
@@ -274,12 +201,10 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
     function scoreEntry(entry, rawQuery) {
       const qNorm = normBase(rawQuery);
       if (!qNorm) return 0;
-
       const qWords = qNorm.split(' ').filter((w) => w.length >= 2 || qNorm.length <= 3);
       if (qWords.length === 0) return 0;
 
       let totalScore = 0;
-
       if (entry.normTitle.includes(qNorm)) totalScore += 120;
       for (const phrase of entry.normPhrases) {
         if (phrase === qNorm) totalScore += 140;
@@ -307,9 +232,6 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
               bestWordScore = Math.max(bestWordScore, 78);
               break;
             }
-            if (ph.startsWith(qPhon) && qPhon.length >= 4) {
-              bestWordScore = Math.max(bestWordScore, 60);
-            }
           }
         }
 
@@ -318,68 +240,12 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
           for (const tok of entry.tokens) {
             if (Math.abs(tok.length - qw.length) > maxDist) continue;
             const d = editDistance(qw, tok);
-            if (d <= maxDist) {
-              bestWordScore = Math.max(bestWordScore, d === 1 ? 58 : 42);
-            } else {
-              const dPhon = editDistance(qPhon, phoneticEs(tok));
-              if (dPhon <= 1) {
-                bestWordScore = Math.max(bestWordScore, 52);
-              }
-            }
+            if (d <= maxDist) bestWordScore = Math.max(bestWordScore, d === 1 ? 58 : 42);
           }
         }
-
         totalScore += bestWordScore;
       }
-
       return totalScore;
-    }
-
-    function jumpToServiceTab(slug) {
-      window.dispatchEvent(new CustomEvent('meleria:open-service', { detail: slug }));
-    }
-
-    function jumpToBudgetWithContext(serviceTitle, userQuery) {
-      const select = document.getElementById('serviceCategory');
-      const desc = document.getElementById('projectDescription');
-      if (select && serviceTitle) {
-        select.value = serviceTitle;
-      }
-      if (desc && !desc.value && userQuery && userQuery.length >= 3) {
-        desc.value = `Consulta sobre: ${userQuery}. `;
-      }
-      document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function renderDefaultSuggestions() {
-      if (!resultsBox) return;
-      resultsBox.innerHTML = `
-        <div class="p-4">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 mb-2.5">
-            Selecciona una consulta rápida
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            ${POPULAR_QUICK_SUGGESTIONS.map(
-              (s) => `
-              <button type="button" data-fill-query="${s.query}" class="text-left px-3 py-2.5 bg-slate-50 hover:bg-brand-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-900 cursor-pointer transition-colors">
-                ${s.label}
-              </button>
-            `
-            ).join('')}
-          </div>
-        </div>
-      `;
-      resultsBox.classList.remove('hidden');
-
-      resultsBox.querySelectorAll('[data-fill-query]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const q = btn.getAttribute('data-fill-query') || '';
-          if (searchInput) {
-            searchInput.value = q;
-            runSearch(q);
-          }
-        });
-      });
     }
 
     function runSearch(raw) {
@@ -389,44 +255,31 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
       clearBtn?.classList.toggle('flex', q.length > 0);
 
       if (q.length === 0) {
-        renderDefaultSuggestions();
+        resultsBox.classList.add('hidden');
         return;
       }
 
-      const seenIds = new Set();
+      const seen = new Set();
       const scored = indexedCorpus
         .map((item) => ({ item, score: scoreEntry(item, q) }))
         .filter((r) => r.score >= 42)
         .sort((a, b) => b.score - a.score)
         .filter((r) => {
-          const key = `${r.item.serviceSlug}:${r.item.title}`;
-          if (seenIds.has(key)) return false;
-          seenIds.add(key);
+          const key = r.item.serviceSlug;
+          if (seen.has(key)) return false;
+          seen.add(key);
           return true;
         })
-        .slice(0, 5);
+        .slice(0, 4);
 
       if (scored.length === 0) {
         resultsBox.innerHTML = `
-          <div class="p-5 space-y-3">
-            <p class="text-sm text-slate-700">
-              No hay una ficha exacta para <strong>"${q.replace(/[<>&"]/g, '')}"</strong>, pero podemos valorarlo directamente contigo.
-            </p>
-            <div class="flex gap-2.5">
-              <button type="button" id="fallback-budget-btn" class="px-4 py-2.5 bg-brand-600 text-white text-sm font-semibold cursor-pointer">
-                Pedir presupuesto →
-              </button>
-              <a href="#urgencias" class="px-4 py-2.5 bg-slate-950 text-slate-50 text-sm font-semibold">
-                Es una avería
-              </a>
-            </div>
+          <div class="p-4 flex items-center justify-between gap-3 text-sm">
+            <span class="text-slate-600">Sin coincidencia exacta</span>
+            <a href="#presupuesto" class="font-semibold text-slate-950 underline decoration-brand-500 underline-offset-4">Consultar →</a>
           </div>
         `;
         resultsBox.classList.remove('hidden');
-        document.getElementById('fallback-budget-btn')?.addEventListener('click', () => {
-          resultsBox.classList.add('hidden');
-          jumpToBudgetWithContext('', q);
-        });
         return;
       }
 
@@ -435,34 +288,13 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
           ${scored
             .map(
               ({ item }) => `
-            <div class="p-3.5 hover:bg-slate-50 transition-colors flex items-center justify-between gap-3">
-              <button type="button" data-result-slug="${item.serviceSlug}" class="flex-1 text-left cursor-pointer">
-                <div class="flex flex-wrap items-center gap-2 mb-0.5">
-                  ${
-                    item.isEmergency
-                      ? '<span class="px-2 py-0.5 bg-slate-950 text-slate-50 text-[11px] font-semibold uppercase tracking-wider">Avería</span>'
-                      : '<span class="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold uppercase tracking-wider">Oficio</span>'
-                  }
-                  <span class="text-sm font-bold text-slate-950">${item.title}</span>
-                </div>
-                <span class="block text-xs text-slate-600">${item.subtitle}</span>
-              </button>
-
-              <div class="flex items-center gap-2 flex-shrink-0">
-                ${
-                  item.isEmergency
-                    ? `<a href="#urgencias" data-close-results class="px-3 py-2 border border-slate-300 hover:border-slate-950 text-slate-900 text-xs font-semibold">Avería</a>`
-                    : ''
-                }
-                <button
-                  type="button"
-                  data-quick-budget="${item.serviceTitle}"
-                  class="px-3 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer transition-colors"
-                >
-                  Cotizar →
-                </button>
+            <button type="button" data-result-slug="${item.serviceSlug}" class="w-full p-3.5 hover:bg-slate-50 text-left flex items-center justify-between gap-3 cursor-pointer transition-colors">
+              <div class="min-w-0">
+                <span class="block text-sm font-semibold text-slate-950 truncate">${item.serviceTitle}</span>
+                <span class="block text-xs text-slate-500 truncate">${item.title}</span>
               </div>
-            </div>
+              <span class="font-mono-tech text-xs text-brand-600 flex-shrink-0">Ver →</span>
+            </button>
           `
             )
             .join('')}
@@ -474,33 +306,14 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
         el.addEventListener('click', () => {
           const slug = el.getAttribute('data-result-slug');
           resultsBox.classList.add('hidden');
-          if (slug) jumpToServiceTab(slug);
-        });
-      });
-
-      resultsBox.querySelectorAll('[data-quick-budget]').forEach((el) => {
-        el.addEventListener('click', () => {
-          const serviceTitle = el.getAttribute('data-quick-budget') || '';
-          resultsBox.classList.add('hidden');
-          jumpToBudgetWithContext(serviceTitle, q);
-        });
-      });
-
-      resultsBox.querySelectorAll('[data-close-results]').forEach((el) => {
-        el.addEventListener('click', () => {
-          resultsBox.classList.add('hidden');
+          if (slug) {
+            window.dispatchEvent(new CustomEvent('meleria:open-service', { detail: slug }));
+          }
         });
       });
     }
 
-    searchInput?.addEventListener('focus', () => {
-      runSearch(searchInput.value);
-    });
-
-    searchInput?.addEventListener('input', () => {
-      runSearch(searchInput.value);
-    });
-
+    searchInput?.addEventListener('input', () => runSearch(searchInput.value));
     clearBtn?.addEventListener('click', () => {
       if (searchInput) {
         searchInput.value = '';
@@ -508,28 +321,8 @@ const searchCorpus = [...QUICK_SEARCH_ENTRIES, ...catalogEntries];
         runSearch('');
       }
     });
-
-    document.querySelectorAll('[data-quick-suggest]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const q = btn.getAttribute('data-quick-suggest') || '';
-        if (searchInput) {
-          searchInput.value = q;
-          runSearch(q);
-        }
-      });
-    });
-
-    document.querySelectorAll('[data-jump-service]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const slug = btn.getAttribute('data-jump-service');
-        if (slug) jumpToServiceTab(slug);
-      });
-    });
-
     document.addEventListener('click', (e) => {
-      if (!wrapper?.contains(e.target)) {
-        resultsBox?.classList.add('hidden');
-      }
+      if (!wrapper?.contains(e.target)) resultsBox?.classList.add('hidden');
     });
   </script>
 </section>

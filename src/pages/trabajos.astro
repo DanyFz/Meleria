@@ -13,34 +13,36 @@ const settings = await getSiteSettings();
 ---
 
 <Layout
-  title={`Trabajos Realizados y Reformas Antes y Después | ${settings.branding.commercialName}`}
-  description={`Galería real de reformas, instalaciones eléctricas, fontanería, pintura y climatización en ${settings.branding.serviceArea}.`}
+  title={`Antes y Después en Obra | ${settings.branding.commercialName}`}
+  description={`Trabajos reales de reforma, fontanería, electricidad, pladur, pintura y carpintería en ${settings.branding.serviceArea}.`}
 >
-  <div
-    class="relative text-slate-50 py-14 sm:py-20 overflow-hidden border-b border-slate-800"
-    style="background: var(--surface-hero, #141414);"
-  >
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav class="text-sm text-slate-400 mb-5 flex items-center gap-2">
-        <a href="/" class="hover:text-slate-50">Inicio</a>
-        <span>/</span>
-        <span class="text-brand-400 font-medium">Trabajos realizados</span>
-      </nav>
-      <div class="inline-flex items-center gap-3 mb-4">
-        <span class="w-8 h-[2px] bg-brand-500"></span>
-        <span class="text-xs font-medium uppercase tracking-[0.24em] text-slate-300">
-          Portafolio Real • Antes y Después
+  <div class="max-w-[1360px] mx-auto lg:border-x border-slate-200">
+    <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200">
+      <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+        <nav class="font-mono-tech text-xs text-slate-500 flex items-center gap-2">
+          <a href="/" class="hover:text-slate-950">Inicio</a>
+          <span>/</span>
+          <span class="text-slate-950 font-medium">Antes y Después</span>
+        </nav>
+        <span class="font-mono-tech text-xs uppercase tracking-[0.18em] text-brand-600 block">
+          Obra ejecutada · {settings.branding.commercialName}
         </span>
       </div>
-      <h1 class="meleria-h1 text-slate-50 uppercase mb-4">
-        GALERÍA DE PROYECTOS Y OBRAS EN BARCELONA
-      </h1>
-      <p class="text-slate-300 max-w-2xl text-base sm:text-lg leading-relaxed">
-        Muestra de intervenciones integrales y parciales para particulares, comunidades de vecinos y locales comerciales.
-      </p>
-    </div>
-  </div>
 
-  <PortfolioSection showViewAllLink={false} />
-  <BudgetForm includeFaqs={false} />
+      <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12 space-y-3">
+        <h1 class="font-display font-bold text-3xl sm:text-4xl xl:text-5xl text-slate-950 tracking-tight">
+          Antes y Después en Barcelona
+        </h1>
+        <p class="text-base text-slate-600 max-w-[54ch] leading-relaxed">
+          Intervenciones realizadas en viviendas, comunidades y locales de {settings.branding.serviceArea}.
+        </p>
+      </div>
+    </section>
+
+    <div class="border-b border-slate-200">
+      <PortfolioSection showViewAllLink={false} />
+    </div>
+
+    <BudgetForm includeFaqs={false} />
+  </div>
 </Layout>

@@ -1,6 +1,5 @@
 ---
 import { getProjects } from '@/lib/store';
-import Icon from '@/components/common/Icon.astro';
 
 interface Props {
   limit?: number;
@@ -25,207 +24,29 @@ if (filterCategory) {
 const displayedProjects = typeof limit === 'number' ? projects.slice(0, limit) : projects;
 ---
 
-<section id="trabajos" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-portfolio-root data-reveal>
-    <!-- Cabecera Editorial -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 pb-6 border-b border-slate-200">
-      <div>
-        <div class="flex items-center gap-2.5 text-xs font-mono-tech uppercase tracking-[0.18em] text-slate-500 mb-2">
-          <span class="w-2 h-2 bg-brand-500 flex-shrink-0"></span>
-          <span>Antes y Después en obra</span>
+{showViewAllLink ? (
+  <section
+    id="trabajos"
+    class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200 scroll-mt-20"
+    data-portfolio-root
+  >
+    <!-- Carril Izquierdo Sticky (4 cols): Índice de Obras -->
+    <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10">
+      <div class="lg:sticky lg:top-28 space-y-6">
+        <div class="space-y-3">
+          <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-2.5 block">
+            02 / Antes y Después
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight text-slate-950 tracking-tight">
+            Obra ejecutada
+          </h2>
+          <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+            Desliza sobre la imagen para ver el estado inicial en obra y el acabado final entregado por Meleria Grup.
+          </p>
         </div>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-950 tracking-tight">
-          Trabajos reales de Meleria Grup
-        </h2>
-      </div>
 
-      <div class="flex items-center gap-3 self-start sm:self-auto">
-        {showViewAllLink && displayedProjects.length > 1 && (
-          <div class="flex items-center border border-slate-300 bg-white">
-            <button
-              type="button"
-              data-proj-prev
-              aria-label="Obra anterior"
-              class="w-11 h-11 hover:bg-slate-100 text-slate-950 font-semibold text-base flex items-center justify-center cursor-pointer transition-colors"
-            >
-              ←
-            </button>
-            <span data-proj-counter class="font-mono-tech text-xs sm:text-sm font-medium text-slate-900 px-3.5 border-x border-slate-200">
-              01 / 0{displayedProjects.length}
-            </span>
-            <button
-              type="button"
-              data-proj-next
-              aria-label="Siguiente obra"
-              class="w-11 h-11 hover:bg-slate-100 text-slate-950 font-semibold text-base flex items-center justify-center cursor-pointer transition-colors"
-            >
-              →
-            </button>
-          </div>
-        )}
-
-        {showViewAllLink && (
-          <a
-            href="/trabajos"
-            class="inline-flex items-center gap-2 px-4 h-11 text-sm font-semibold bg-slate-950 hover:bg-brand-600 text-slate-50 transition-colors"
-          >
-            <span>Ver galería</span>
-            <Icon name="chevron-right" class="w-4 h-4" />
-          </a>
-        )}
-      </div>
-    </div>
-
-    {displayedProjects.length === 0 ? (
-      <div class="p-10 bg-white border border-slate-200 text-center text-sm sm:text-base text-slate-600">
-        Aquí iremos publicando las fotos del antes y después de nuestras obras en Barcelona.
-      </div>
-    ) : showViewAllLink ? (
-      <div class="space-y-8">
-        <!-- Escenario Principal Antes / Después (21st.dev / Framer style) -->
-        {displayedProjects.map((proj, idx) => (
-          <article
-            data-spotlight-panel={idx}
-            class:list={[
-              'spotlight-panel grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start',
-              idx === 0 ? '' : 'hidden',
-            ]}
-          >
-            <!-- Visor Comparativo Izquierdo (8 cols) -->
-            <div class="lg:col-span-8 space-y-3">
-              {proj.imageBeforeUrl ? (
-                <div class="before-after-slider" data-ba-slider>
-                  <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-slate-900 border border-slate-300 overflow-hidden select-none">
-                    <!-- Imagen DESPUÉS (fondo completo) -->
-                    <img
-                      src={proj.imageAfterUrl}
-                      alt={`Después: ${proj.title}`}
-                      loading={idx === 0 ? 'eager' : 'lazy'}
-                      class="absolute inset-0 w-full h-full object-cover pointer-events-none"
-                    />
-                    <span class="absolute bottom-3.5 right-3.5 px-2.5 py-1 bg-slate-950/90 text-slate-50 font-mono-tech text-[11px] uppercase tracking-wider pointer-events-none">
-                      Después
-                    </span>
-
-                    <!-- Imagen ANTES (recortada con clip-path para cero deformación) -->
-                    <div
-                      data-ba-before
-                      class="absolute inset-0 pointer-events-none"
-                      style="clip-path: inset(0 50% 0 0);"
-                    >
-                      <img
-                        src={proj.imageBeforeUrl}
-                        alt={`Antes: ${proj.title}`}
-                        loading={idx === 0 ? 'eager' : 'lazy'}
-                        class="w-full h-full object-cover"
-                      />
-                      <span class="absolute bottom-3.5 left-3.5 px-2.5 py-1 bg-slate-50/95 border border-slate-300 text-slate-950 font-mono-tech text-[11px] uppercase tracking-wider">
-                        Antes
-                      </span>
-                    </div>
-
-                    <!-- Línea divisoria + tirador táctil -->
-                    <div
-                      data-ba-divider
-                      class="absolute top-0 bottom-0 w-0.5 bg-brand-500 pointer-events-none"
-                      style="left: 50%;"
-                    >
-                      <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-brand-500 text-white font-bold text-xs flex items-center justify-center shadow-lg">
-                        ↔
-                      </div>
-                    </div>
-
-                    <!-- Input rango superpuesto (touch-action: pan-y evita conflicto con scroll vertical) -->
-                    <label class="sr-only" for={`ba-range-${proj.id}`}>
-                      Deslizar para comparar antes y después de {proj.title}
-                    </label>
-                    <input
-                      id={`ba-range-${proj.id}`}
-                      type="range"
-                      min="5"
-                      max="95"
-                      value="50"
-                      data-ba-input
-                      aria-label={`Comparar antes y después: ${proj.title}`}
-                      class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0"
-                    />
-                  </div>
-
-                  <!-- Barra de control inferior limpia -->
-                  <div class="flex items-center justify-between gap-4 pt-2 text-xs text-slate-500">
-                    <span class="font-mono-tech uppercase tracking-wider">Desliza sobre la foto para comparar</span>
-                    <div class="flex items-center gap-2">
-                      <button type="button" data-ba-preset="15" class="px-2.5 py-1 border border-slate-300 bg-white hover:border-slate-950 text-slate-800 font-medium cursor-pointer transition-colors">
-                        Ver Después
-                      </button>
-                      <button type="button" data-ba-preset="85" class="px-2.5 py-1 border border-slate-300 bg-white hover:border-slate-950 text-slate-800 font-medium cursor-pointer transition-colors">
-                        Ver Antes
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-slate-900 border border-slate-300 overflow-hidden">
-                  <img
-                    src={proj.imageAfterUrl}
-                    alt={proj.title}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    class="w-full h-full object-cover"
-                  />
-                  <span class="absolute bottom-3.5 right-3.5 px-2.5 py-1 bg-slate-950/90 text-slate-50 font-mono-tech text-[11px] uppercase tracking-wider">
-                    Resultado final
-                  </span>
-                </div>
-              )}
-            </div>
-
-            <!-- Ficha Técnica Derecha (4 cols) -->
-            <div class="lg:col-span-4 bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between gap-6">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2 text-xs font-mono-tech text-slate-500">
-                  <span class="text-brand-600 font-semibold">0{idx + 1} · {proj.categoryLabel}</span>
-                  <span>{proj.city}</span>
-                </div>
-                <h3 class="font-display font-bold text-xl text-slate-950 leading-snug">
-                  {proj.title}
-                </h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  {proj.description}
-                </p>
-              </div>
-
-              <dl class="divide-y divide-slate-200 border-y border-slate-200 text-sm">
-                <div class="py-3 flex justify-between gap-4">
-                  <dt class="text-slate-500">Ubicación</dt>
-                  <dd class="font-medium text-slate-950 text-right">{proj.city}</dd>
-                </div>
-                <div class="py-3 flex justify-between gap-4">
-                  <dt class="text-slate-500">Duración</dt>
-                  <dd class="font-mono-tech text-xs sm:text-sm font-medium text-slate-950 text-right">{proj.duration}</dd>
-                </div>
-                <div class="py-3 flex justify-between gap-4">
-                  <dt class="text-slate-500">Oficios</dt>
-                  <dd class="font-medium text-slate-950 text-right">{proj.servicesIncluded.join(' · ')}</dd>
-                </div>
-              </dl>
-
-              <a
-                href="#presupuesto"
-                class="w-full py-3 px-5 bg-slate-950 hover:bg-brand-600 text-slate-50 text-sm font-semibold text-center transition-colors"
-              >
-                Pedir presupuesto similar →
-              </a>
-            </div>
-          </article>
-        ))}
-
-        <!-- Índice inferior de obras (sin cajas pesadas) -->
         {displayedProjects.length > 1 && (
-          <div
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-slate-200 pt-4 gap-3"
-            role="tablist"
-            aria-label="Seleccionar obra"
-          >
+          <div class="border-t border-slate-200 divide-y divide-slate-200 text-sm" role="tablist" aria-label="Seleccionar obra">
             {displayedProjects.map((proj, idx) => (
               <button
                 type="button"
@@ -233,75 +54,171 @@ const displayedProjects = typeof limit === 'number' ? projects.slice(0, limit) :
                 data-spotlight-tab={idx}
                 aria-selected={idx === 0 ? 'true' : 'false'}
                 class:list={[
-                  'spotlight-tab text-left py-3 px-3.5 border-l-2 transition-colors cursor-pointer',
+                  'spotlight-tab w-full py-3.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer',
                   idx === 0
-                    ? 'border-brand-500 bg-white text-slate-950'
-                    : 'border-slate-200 hover:border-slate-950 text-slate-600 hover:text-slate-950',
+                    ? 'font-semibold text-slate-950'
+                    : 'text-slate-500 hover:text-slate-950',
                 ]}
               >
-                <span class="block font-mono-tech text-[11px] text-slate-400 mb-0.5">
-                  0{idx + 1} · {proj.city}
+                <span class="truncate">
+                  <span class="font-mono-tech text-xs mr-2">0{idx + 1}</span>
+                  {proj.city}
                 </span>
-                <span class="block text-sm font-semibold truncate">{proj.title}</span>
+                <span
+                  data-tab-dot
+                  class:list={[
+                    'w-2 h-2 flex-shrink-0 transition-colors',
+                    idx === 0 ? 'bg-brand-500' : 'bg-transparent',
+                  ]}
+                ></span>
               </button>
             ))}
           </div>
         )}
-      </div>
-    ) : (
-      <!-- Vista Galería Completa (/trabajos) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {displayedProjects.map((proj, idx) => (
-          <article class="bg-white border border-slate-200 flex flex-col">
-            {proj.imageBeforeUrl ? (
-              <div class="before-after-slider" data-ba-slider>
-                <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden select-none">
-                  <img src={proj.imageAfterUrl} alt={`Después: ${proj.title}`} loading="lazy" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
-                  <span class="absolute bottom-3 right-3 px-2 py-0.5 bg-slate-950/90 text-slate-50 font-mono-tech text-[11px] uppercase pointer-events-none">Después</span>
-                  <div data-ba-before class="absolute inset-0 pointer-events-none" style="clip-path: inset(0 50% 0 0);">
-                    <img src={proj.imageBeforeUrl} alt={`Antes: ${proj.title}`} loading="lazy" class="w-full h-full object-cover" />
-                    <span class="absolute bottom-3 left-3 px-2 py-0.5 bg-slate-50/95 text-slate-950 font-mono-tech text-[11px] uppercase">Antes</span>
-                  </div>
-                  <div data-ba-divider class="absolute top-0 bottom-0 w-0.5 bg-brand-500 pointer-events-none" style="left: 50%;">
-                    <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 bg-brand-500 text-white font-bold text-xs flex items-center justify-center">↔</div>
-                  </div>
-                  <input type="range" min="5" max="95" value="50" data-ba-input aria-label={`Comparar ${proj.title}`} class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0" />
-                </div>
-              </div>
-            ) : (
-              <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden">
-                <img src={proj.imageAfterUrl} alt={proj.title} loading="lazy" class="w-full h-full object-cover" />
-              </div>
-            )}
 
-            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between text-xs font-mono-tech text-slate-500 mb-1.5">
-                  <span class="text-brand-600 font-semibold">0{idx + 1} · {proj.categoryLabel}</span>
-                  <span>{proj.city}</span>
+        <div class="pt-2">
+          <a
+            href="/trabajos"
+            class="font-mono-tech text-xs uppercase tracking-wider text-slate-600 hover:text-slate-950 underline underline-offset-4 transition-colors"
+          >
+            Ver todas las obras →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Escenario Derecho (8 cols): Comparador Fotográfico Real Antes / Después -->
+    <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12">
+      {displayedProjects.map((proj, idx) => (
+        <article
+          data-spotlight-panel={idx}
+          class:list={[
+            'spotlight-panel space-y-6',
+            idx === 0 ? '' : 'hidden',
+          ]}
+        >
+          {proj.imageBeforeUrl ? (
+            <div class="before-after-slider" data-ba-slider>
+              <div class="relative w-full h-[260px] sm:h-[380px] lg:h-[450px] border border-slate-300 overflow-hidden select-none bg-slate-200">
+                <img
+                  src={proj.imageAfterUrl}
+                  alt={`Después: ${proj.title}`}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                />
+                <span class="absolute bottom-4 right-4 px-2.5 py-1 bg-slate-950 text-slate-50 font-mono-tech text-[11px] uppercase tracking-wider pointer-events-none">
+                  Después
+                </span>
+
+                <div
+                  data-ba-before
+                  class="absolute inset-0 pointer-events-none"
+                  style="clip-path: inset(0 50% 0 0);"
+                >
+                  <img
+                    src={proj.imageBeforeUrl}
+                    alt={`Antes: ${proj.title}`}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    class="w-full h-full object-cover"
+                  />
+                  <span class="absolute bottom-4 left-4 px-2.5 py-1 bg-slate-50 border border-slate-300 text-slate-950 font-mono-tech text-[11px] uppercase tracking-wider">
+                    Antes
+                  </span>
                 </div>
-                <h3 class="font-display font-bold text-lg text-slate-950 mb-1.5">{proj.title}</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">{proj.description}</p>
-              </div>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                <span>{proj.servicesIncluded.join(' · ')}</span>
-                <span class="font-mono-tech">{proj.duration}</span>
+
+                <div
+                  data-ba-divider
+                  class="absolute top-0 bottom-0 w-0.5 bg-brand-500 pointer-events-none"
+                  style="left: 50%;"
+                >
+                  <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 bg-brand-500 text-slate-950 font-bold text-xs flex items-center justify-center shadow-md">
+                    ↔
+                  </div>
+                </div>
+
+                <input
+                  id={`ba-range-${proj.id}`}
+                  type="range"
+                  min="5"
+                  max="95"
+                  value="50"
+                  data-ba-input
+                  aria-label={`Comparar antes y después: ${proj.title}`}
+                  class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0"
+                />
               </div>
             </div>
-          </article>
-        ))}
-      </div>
-    )}
-  </div>
-</section>
+          ) : (
+            <div class="relative w-full h-[260px] sm:h-[380px] lg:h-[450px] border border-slate-300 overflow-hidden bg-slate-200">
+              <img
+                src={proj.imageAfterUrl}
+                alt={proj.title}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                class="w-full h-full object-cover"
+              />
+            </div>
+          )}
+
+          <!-- Ficha Inferior de 3 Celdas con Hairlines -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 border border-slate-200 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-white text-sm">
+            <div class="p-4 sm:p-5 flex flex-col gap-1">
+              <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Intervención</span>
+              <span class="font-semibold text-slate-950">{proj.title}</span>
+            </div>
+            <div class="p-4 sm:p-5 flex flex-col gap-1">
+              <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Ubicación y plazo</span>
+              <span class="font-medium text-slate-900">{proj.city} · {proj.duration}</span>
+            </div>
+            <div class="p-4 sm:p-5 flex flex-col gap-1">
+              <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Oficios ejecutados</span>
+              <span class="font-medium text-slate-800">{proj.servicesIncluded.join(' · ')}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+) : (
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {displayedProjects.map((proj, idx) => (
+        <article class="bg-white border border-slate-200 flex flex-col">
+          {proj.imageBeforeUrl ? (
+            <div class="before-after-slider" data-ba-slider>
+              <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden select-none">
+                <img src={proj.imageAfterUrl} alt={`Después: ${proj.title}`} loading="lazy" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+                <span class="absolute bottom-3 right-3 px-2 py-0.5 bg-slate-950 text-slate-50 font-mono-tech text-[11px] uppercase pointer-events-none">Después</span>
+                <div data-ba-before class="absolute inset-0 pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+                  <img src={proj.imageBeforeUrl} alt={`Antes: ${proj.title}`} loading="lazy" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-3 left-3 px-2 py-0.5 bg-slate-50 text-slate-950 font-mono-tech text-[11px] uppercase">Antes</span>
+                </div>
+                <div data-ba-divider class="absolute top-0 bottom-0 w-0.5 bg-brand-500 pointer-events-none" style="left: 50%;">
+                  <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 bg-brand-500 text-slate-950 font-bold text-xs flex items-center justify-center">↔</div>
+                </div>
+                <input type="range" min="5" max="95" value="50" data-ba-input aria-label={`Comparar ${proj.title}`} class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0" />
+              </div>
+            </div>
+          ) : (
+            <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden">
+              <img src={proj.imageAfterUrl} alt={proj.title} loading="lazy" class="w-full h-full object-cover" />
+            </div>
+          )}
+          <div class="p-6 space-y-2">
+            <span class="font-mono-tech text-xs text-slate-500">0{idx + 1} · {proj.city} ({proj.duration})</span>
+            <h3 class="font-display font-bold text-lg text-slate-950">{proj.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{proj.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
 
 <script>
-  // Inicializa todos los comparadores Antes / Después
   document.querySelectorAll<HTMLElement>('[data-ba-slider]').forEach((slider) => {
     const input = slider.querySelector<HTMLInputElement>('[data-ba-input]');
     const before = slider.querySelector<HTMLElement>('[data-ba-before]');
     const divider = slider.querySelector<HTMLElement>('[data-ba-divider]');
-    const presets = slider.querySelectorAll<HTMLButtonElement>('[data-ba-preset]');
 
     function updatePosition(val: number) {
       const clamped = Math.max(5, Math.min(95, val));
@@ -311,41 +228,31 @@ const displayedProjects = typeof limit === 'number' ? projects.slice(0, limit) :
     }
 
     input?.addEventListener('input', () => updatePosition(Number(input.value)));
-    presets.forEach((btn) => {
-      btn.addEventListener('click', () => updatePosition(Number(btn.dataset.baPreset || 50)));
-    });
   });
 
-  // Navegación entre obras en modo Spotlight
   document.querySelectorAll<HTMLElement>('[data-portfolio-root]').forEach((root) => {
     const panels = root.querySelectorAll<HTMLElement>('[data-spotlight-panel]');
     const tabs = root.querySelectorAll<HTMLButtonElement>('[data-spotlight-tab]');
-    const prevBtn = root.querySelector<HTMLButtonElement>('[data-proj-prev]');
-    const nextBtn = root.querySelector<HTMLButtonElement>('[data-proj-next]');
-    const counter = root.querySelector<HTMLElement>('[data-proj-counter]');
-
     if (panels.length <= 1) return;
-    let current = 0;
-
-    function showProject(index: number) {
-      current = (index + panels.length) % panels.length;
-      panels.forEach((p, i) => p.classList.toggle('hidden', i !== current));
-      tabs.forEach((t, i) => {
-        const active = i === current;
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
-        t.className = active
-          ? 'spotlight-tab text-left py-3 px-3.5 border-l-2 transition-colors cursor-pointer border-brand-500 bg-white text-slate-950'
-          : 'spotlight-tab text-left py-3 px-3.5 border-l-2 transition-colors cursor-pointer border-slate-200 hover:border-slate-950 text-slate-600 hover:text-slate-950';
-      });
-      if (counter) {
-        counter.textContent = `0${current + 1} / 0${panels.length}`;
-      }
-    }
 
     tabs.forEach((tab) => {
-      tab.addEventListener('click', () => showProject(Number(tab.dataset.spotlightTab || 0)));
+      tab.addEventListener('click', () => {
+        const targetIdx = Number(tab.dataset.spotlightTab || 0);
+        panels.forEach((p, i) => p.classList.toggle('hidden', i !== targetIdx));
+        tabs.forEach((t, i) => {
+          const active = i === targetIdx;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'spotlight-tab w-full py-3.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer font-semibold text-slate-950'
+            : 'spotlight-tab w-full py-3.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer text-slate-500 hover:text-slate-950';
+          const dot = t.querySelector('[data-tab-dot]');
+          if (dot) {
+            dot.className = active
+              ? 'w-2 h-2 flex-shrink-0 transition-colors bg-brand-500'
+              : 'w-2 h-2 flex-shrink-0 transition-colors bg-transparent';
+          }
+        });
+      });
     });
-    prevBtn?.addEventListener('click', () => showProject(current - 1));
-    nextBtn?.addEventListener('click', () => showProject(current + 1));
   });
 </script>

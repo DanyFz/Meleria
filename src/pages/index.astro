@@ -1,7 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import Hero from '@/components/home/Hero.astro';
-import EmergencySection from '@/components/home/EmergencySection.astro';
 import ServicesSection from '@/components/home/ServicesSection.astro';
 import PortfolioSection from '@/components/home/PortfolioSection.astro';
 import CompanyHubSection from '@/components/home/CompanyHubSection.astro';
@@ -10,21 +9,20 @@ import { SHOW_PORTFOLIO_PUBLICLY } from '@/config/businessInfo';
 ---
 
 <Layout>
-  <!-- 1. Hero Editorial con Masthead MELERIA GRUP + Buscador Inteligente -->
-  <Hero />
+  <div class="max-w-[1360px] mx-auto lg:border-x border-slate-200">
+    <!-- 00 · Editorial Hero & Metadata Strip -->
+    <Hero />
 
-  <!-- 2. Índice Editorial 01–09 de Especialidades + Combinador Multioficio -->
-  <ServicesSection />
+    <!-- 01 · Oficios (Sticky 4-col rail + 8-col hairline index) -->
+    <ServicesSection />
 
-  <!-- 3. Visor Maestro de Trabajos Realizados y Antes / Después (controlado por SHOW_PORTFOLIO_PUBLICLY) -->
-  {SHOW_PORTFOLIO_PUBLICLY && <PortfolioSection limit={4} />}
+    <!-- 02 · Antes y Después en Obra (Sticky 4-col project rail + 8-col comparison stage) -->
+    {SHOW_PORTFOLIO_PUBLICLY && <PortfolioSection limit={3} />}
 
-  <!-- 4. Banda Editorial de Averías Prioritarias en Horario Laboral -->
-  <EmergencySection />
+    <!-- 03 · Cómo trabajamos, garantías y averías diurnas -->
+    <CompanyHubSection />
 
-  <!-- 5. Hub Corporativo: Por qué Meleria Grup (Seguro RC, Fincas y Empresas, Método y Zonas) -->
-  <CompanyHubSection />
-
-  <!-- 6. Centro Dual de Conversión: Presupuesto en 2 Pasos + Preguntas Frecuentes -->
-  <BudgetForm includeFaqs={true} />
+    <!-- 04 · Presupuesto directo + Preguntas frecuentes -->
+    <BudgetForm includeFaqs={true} />
+  </div>
 </Layout>
