@@ -3,29 +3,26 @@
 left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
-skinparam roundcorner 8
+skinparam roundcorner 4
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
 
 actor "Particular / Propietario" as Particular
 actor "Administrador de Fincas" as AdminFincas
 actor "Empresa / Local Comercial" as Empresa
-actor "Meleria (Admin/Operador)" as MeleriaAdmin
-actor "Servicio Notificaciones (Email/API)" as MailService
+actor "Meleria (Admin CMS)" as MeleriaAdmin
+actor "Correo Corporativo (SMTP Gmail / Resend)" as MailService
+actor "Vercel Blob Cloud Storage" as BlobStore
 
-rectangle "Plataforma Web Meleria" {
-    usecase "CU-01: Solicitar Atención de Urgencia / Avería\n(WhatsApp / Click-to-call)" as CU01
-    usecase "CU-02: Solicitar Presupuesto Detallado\n(con datos, fotos y localidad)" as CU02
-    usecase "CU-03: Explorar Catálogo de Servicios\n(Filtros por gremio y especialidad)" as CU03
-    usecase "CU-04: Consultar Cobertura de Seguro RC\ny Garantías Legales" as CU04
-    usecase "CU-05: Ver Galería de Obras y\nComparativa Antes/Después" as CU05
-    usecase "CU-06: Configurar Datos Fiscales\n(Transición Autónomo a S.L.)" as CU06
-    usecase "CU-07: Validación Anti-Spam y\nSanitización de Archivos" as CU07
+rectangle "Plataforma Web Meleria Home Services (Astro 5 + Vercel)" {
+    usecase "CU-01: Seleccionar Síntoma de Avería y Contacto Rápido\n(WhatsApp Contextual / Click-to-call 631 38 59 76)" as CU01
+    usecase "CU-02: Solicitar Presupuesto en 2 Pasos\n(con fotos desinfectadas en memoria)" as CU02
+    usecase "CU-03: Explorar 7 Especialidades o\nConfigurar Pack Multioficio" as CU03
+    usecase "CU-04: Consultar Cobertura de Seguro RC,\nGarantías Legales y Zonas de Barcelona" as CU04
+    usecase "CU-05: Ver Galería Antes/Después\n(Controlada por flag SHOW_PORTFOLIO_PUBLICLY)" as CU05
+    usecase "CU-06: Administrar Fotos, Datos Fiscales (Autónomo -> S.L.),\nUrgencias 24h y Temas desde /admin" as CU06
+    usecase "CU-07: Validación Anti-Spam, Magic Bytes\ny Recodificación Sharp WebP en Memoria" as CU07
     usecase "CU-08: Gestión de Consentimiento RGPD\ny Cookies LSSI-CE" as CU08
-    
-    usecase "Adjuntar Fotografías (<5MB)" as SubirFotos
-    usecase "Validar Restricción Horaria de Urgencias\n(Aviso disponibilidad/no 24h)" as ValidarHorario
-    usecase "Despachar Notificación y Resguardo" as Notificar
 }
 
 Particular --> CU01
@@ -45,178 +42,83 @@ Empresa --> CU02
 Empresa --> CU03
 Empresa --> CU04
 
-CU01 ..> ValidarHorario : <<include>>
-CU02 ..> SubirFotos : <<extend>>
 CU02 ..> CU07 : <<include>>
-CU02 ..> Notificar : <<include>>
-Notificar --> MailService
-Notificar --> MeleriaAdmin
-
+CU02 --> MailService : Envío directo Zero-PII\n(meleriahomeservices@gmail.com)
 MeleriaAdmin --> CU06
+CU06 --> BlobStore : Persistencia híbrida\n(Vercel Blob / storage/)
 @enduml
 
-@startuml Secuencia_Solicitud_Presupuesto
+@startuml Secuencia_Solicitud_Presupuesto_ZeroPII
 !theme plain
 autonumber
 skinparam shadowing false
-skinparam roundcorner 6
+skinparam roundcorner 4
 
-actor "Cliente (Particular/Empresa)" as User
-participant "Navegador Web (Frontend)" as UI
-participant "Módulo Validación & Anti-Spam" as SecLayer
-participant "API / Controlador de Formulario" as API
-participant "Servicio de Correo (SMTP/Resend)" as Mailer
-actor "Técnico Meleria" as Admin
+actor "Cliente (Particular/Finca/Empresa)" as User
+participant "Asistente 2 Pasos (BudgetForm.astro)" as UI
+participant "Middleware & Seguridad (security.ts)" as SecLayer
+participant "API Serverless (/api/presupuesto)" as API
+participant "Motor Correo (mailer.ts: SMTP / Resend)" as Mailer
+actor "Bandeja Meleria (meleriahomeservices@gmail.com)" as AdminInbox
 
-User -> UI: Selecciona servicio (ej. Reforma/Fontanería)
-User -> UI: Completa nombre, teléfono, CP/localidad y descripción
-opt Subida de imágenes opcionales
-    User -> UI: Adjunta fotos de la avería/espacio (.jpg, .png, .pdf)
-    UI -> UI: Valida extensiones y peso (< 5MB)
-end
-User -> UI: Marca aceptación de RGPD y pulsa "Enviar Presupuesto"
-
-UI -> SecLayer: Valida Honeypot (campo oculto vacío) y tiempo mínimo de interacción
-alt Intento de Bot / Spam detectado
-    SecLayer --> UI: Rechaza petición (Bloqueo silencioso o error 400)
-else Validación exitosa
-    SecLayer -> API: Envía payload saneado + adjuntos codificados
-    API -> API: Sanitiza campos de texto y genera ID de solicitud
-    API -> Mailer: Despacha email estructurado con datos + fotos
-    Mailer -> Admin: Notifica nueva solicitud de presupuesto en bandeja
-    API -> Mailer: (Opcional) Envía confirmación de recepción al cliente
-    API --> UI: Respuesta 200 OK con mensaje de éxito
-    UI --> User: Muestra confirmación en pantalla con instrucciones de seguimiento
+User -> UI: Paso 1: Elige especialidad, municipio, descripción y fotos opcionales
+User -> UI: Paso 2: Introduce nombre, teléfono (+34), perfil y acepta RGPD
+UI -> API: POST FormData (/api/presupuesto)
+API -> SecLayer: Verifica Rate-Limit IP, Honeypot y tiempo mínimo humano (>1.2s)
+alt Bot detectado o límite superado
+    SecLayer --> UI: Respuesta silenciosa / Error 429
+else Solicitud legítima
+    API -> API: Valida campos con esquema Zod y sanitiza texto
+    opt Archivos adjuntos presentes (máx. 3, <5MB)
+        API -> SecLayer: processUploadInMemory() -> Inspección Magic Bytes + Sharp WebP sin EXIF
+        SecLayer --> API: Buffers limpios en memoria (0 bytes guardados en disco)
+    end
+    API -> Mailer: sendBudgetEmail(datos + buffers + enlace directo WhatsApp cliente)
+    Mailer -> AdminInbox: Entrega email HTML corporativo (#e86400 / #141414) con adjuntos
+    API --> UI: 200 OK { referenceCode: "MEL-XXXXX" }
+    UI --> User: Muestra confirmación con código de referencia
 end
 @enduml
 
-@startuml Secuencia_Urgencia_Averia
-!theme plain
-autonumber
-skinparam shadowing false
-skinparam roundcorner 6
-
-actor "Usuario con Incidencia Urgente" as User
-participant "Landing / Módulo Urgencias" as UI
-participant "Configuración Central (businessInfo)" as Config
-actor "WhatsApp / Operador Telefónico" as Agent
-
-User -> UI: Clic en "Tengo una avería / Urgencia"
-UI -> Config: Obtiene horario operativo y estado (24h flag = false)
-UI --> User: Muestra banner prioritario con aviso de horario y tiempo medio de respuesta
-
-alt El usuario prefiere WhatsApp
-    User -> UI: Clic en "WhatsApp Averías"
-    UI -> UI: Construye enlace deep-link wa.me con texto predefinido
-    UI -> Agent: Abre WhatsApp con: "Hola Meleria, avería urgente en..."
-    User -> Agent: Inicia conversación en vivo
-else El usuario prefiere llamada
-    User -> UI: Clic en "Llamar Ahora"
-    UI -> Agent: Dispara protocolo tel:+34... en el dispositivo móvil
-    User -> Agent: Establece llamada telefónica directa
-end
-@enduml
-
-@startuml Arquitectura_Componentes_Meleria
+@startuml Arquitectura_Componentes_Meleria_Vercel
 !theme plain
 skinparam componentStyle uml2
 skinparam shadowing false
 skinparam packageStyle rectangle
 
-package "Capa de Presentación (Frontend Modular)" {
-    [Header & Sticky Nav] as Header
-    [Hero Comercial & CTA Doble] as Hero
-    [Selector de Servicios por Categoría] as Services
-    [Banner Urgencias & Averías Prioritarias] as Urgencias
-    [Garantías & Sello Seguro RC] as TrustBadge
-    [Galería Antes/Después] as Gallery
-    [Formulario Presupuesto Inteligente] as BudgetForm
-    [Footer & Legal Links] as Footer
-    [Cookie Consent Banner (RGPD)] as CookieBanner
+package "Capa de Presentación (Identidad Oficial: #e86400, #141414, #f6f3ee, Poppins)" {
+    [Header & MobileBottomNav] as Nav
+    [Hero + Buscador Fonético/Difuso] as Hero
+    [EmergencySection (6 Síntomas -> WhatsApp)] as Urgencias
+    [ServicesSection + Configurador Multioficio] as Services
+    [PortfolioSection (Flag SHOW_PORTFOLIO_PUBLICLY)] as Gallery
+    [CompanyHubSection (RC, B2B, Método, 10 Distritos BCN)] as Hub
+    [BudgetForm (Wizard 2 Pasos + FAQs)] as Form
+    [Panel CMS Privado (/admin)] as AdminUI
 }
 
-package "Capa de Lógica & Configuración Desacoplada" {
-    [businessInfo.ts (Datos Fiscales, RC, Tel, S.L. Ready)] as Config
-    [validationSchemas.ts (Zod / RegEx Teléfono España)] as Validator
-    [servicesData.ts (Taxonomía de Reformas e Instalaciones)] as ServicesDB
+package "Capa Serverless Astro 5 (@astrojs/vercel)" {
+    [middleware.ts (CSP, Origin Guard, Session HMAC, CSRF)] as Middleware
+    [security.ts (timingSafeEqual, Magic Bytes, Sharp WebP)] as Security
+    [store.ts (Persistencia Híbrida Vercel Blob / Local)] as Store
+    [mailer.ts (Nodemailer SMTP 465/587 + Resend API)] as Mailer
 }
 
-package "Capa de Seguridad & Servicios Backend" {
-    [Anti-Spam Honeypot & Rate Limiter] as Security
-    [File Upload Inspector (MIME & Size Validator)] as FileInspector
-    [Contact & Budget API Handler] as ApiHandler
-    [Email Transactor (Notificaciones a Meleria)] as EmailService
+cloud "Servicios Externos" {
+    [Vercel Blob Storage] as VercelBlob
+    [Gmail SMTP / Resend] as EmailCloud
 }
 
-Header --> Config
-Hero --> Config
-Urgencias --> Config
-TrustBadge --> Config
-Footer --> Config
-Services --> ServicesDB
-
-BudgetForm --> Validator
-BudgetForm --> Security
-BudgetForm --> FileInspector
-Security --> ApiHandler
-FileInspector --> ApiHandler
-ApiHandler --> EmailService
-@enduml
-
-@startuml Sitemap_Arquitectura_Informacion
-!theme plain
-skinparam shadowing false
-skinparam roundcorner 8
-
-card "Página Principal (Home)" as Home {
-    rectangle "1. Hero Banner: 'Un solo equipo, todas las soluciones'"
-    rectangle "2. Doble CTA: Avería Rápida / Pedir Presupuesto"
-    rectangle "3. Barra de Confianza: Seguro RC + Garantía Legal + Barcelona"
-    rectangle "4. Catálogo Rápido de Servicios (7 Categorías)"
-    rectangle "5. Destacado Especial: Urgencias y Reparaciones"
-    rectangle "6. Bloque 'Por qué elegirnos' (Multioficio sin intermediarios)"
-    rectangle "7. Muestra de Trabajos Realizados (Antes / Después)"
-    rectangle "8. Servicios específicos para Empresas y Comunidades"
-    rectangle "9. Formulario Integrado de Presupuesto Rápido"
-}
-
-card "Sección / Servicios Detallados" as ServiciosPages {
-    rectangle "/servicios/reformas-construccion"
-    rectangle "/servicios/electricidad"
-    rectangle "/servicios/fontaneria"
-    rectangle "/servicios/pintura"
-    rectangle "/servicios/carpinteria"
-    rectangle "/servicios/climatizacion"
-    rectangle "/servicios/mantenimiento-integral"
-}
-
-card "Sección / Urgencias & Reparaciones" as UrgenciasPage {
-    rectangle "/urgencias (Averías fontanería, electricidad, fugas)"
-}
-
-card "Sección / Comunidades y Empresas" as B2BPage {
-    rectangle "/empresas-comunidades (Planes preventivos y correctivos)"
-}
-
-card "Sección / Garantías y Confianza" as GarantiaPage {
-    rectangle "/garantias-seguro-rc (Detalle de póliza y compromiso legal)"
-}
-
-card "Sección / Presupuesto y Contacto" as ContactPage {
-    rectangle "/presupuesto (Formulario completo con subida de fotos)"
-    rectangle "/contacto (Ubicación, WhatsApp, Teléfono, Horarios)"
-}
-
-card "Páginas Legales y RGPD" as LegalPages {
-    rectangle "/aviso-legal (Datos parametrizables del titular/sociedad)"
-    rectangle "/politica-privacidad (Tratamiento de datos personales)"
-    rectangle "/politica-cookies (Gestión de cookies técnicas y analíticas)"
-}
-
-Home --> ServiciosPages
-Home --> UrgenciasPage
-Home --> B2BPage
-Home --> GarantiaPage
-Home --> ContactPage
-Home --> LegalPages
+Nav --> Store
+Hero --> Store
+Urgencias --> Store
+Gallery --> Store
+Hub --> Store
+Form --> Middleware
+AdminUI --> Middleware
+Middleware --> Security
+AdminUI --> Store
+Store --> VercelBlob
+Form --> Mailer
+Mailer --> EmailCloud
 @enduml

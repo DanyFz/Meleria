@@ -1,8 +1,8 @@
 /**
- * DICCIONARIO SEMÁNTICO Y SINÓNIMOS DE ACCESO RÁPIDO — MELERIA
+ * DICCIONARIO SEMÁNTICO Y SINÓNIMOS DE ACCESO RÁPIDO — MELERIA GRUP
  *
  * Relaciona síntomas reales del cliente ("agua", "sin luz", "saltan los plomos",
- * "baño", "gotelé", "no enfría", "lampista", "paleta") y errores habituales
+ * "pladur", "gotelé", "impermeabilizar", "montar mueble", "no enfría", "lampista")
  * con la especialidad exacta, si es avería urgente y el servicio preseleccionado.
  */
 
@@ -31,18 +31,6 @@ export const QUICK_SEARCH_ENTRIES: QuickSearchEntry[] = [
       'gota', 'gotera', 'goteras', 'reventon', 'tuberia rota', 'cañeria', 'caneria', 'cano',
       'inundacion', 'inundado', 'charco', 'mojado', 'llave de paso', 'presion de agua',
       'sin agua', 'corte de agua', 'fontanero', 'plomero', 'lampista', 'urgencia agua'
-    ],
-  },
-  {
-    id: 'qs-humedades',
-    title: 'Humedades, filtraciones y manchas de agua',
-    subtitle: 'Fontanería y Albañilería • Techos y paredes',
-    serviceSlug: 'fontaneria',
-    serviceTitle: 'Fontanería',
-    isEmergency: true,
-    keywords: [
-      'humedad', 'humedades', 'filtracion', 'filtraciones', 'mancha en techo', 'techo mojado',
-      'pared mojada', 'moho', 'condensacion', 'gotera vecino', 'agua techo', 'daños por agua'
     ],
   },
   {
@@ -111,76 +99,21 @@ export const QUICK_SEARCH_ENTRIES: QuickSearchEntry[] = [
     ],
   },
 
-  // ================= REFORMAS Y CONSTRUCCIÓN =================
+  // ================= PINTURA =================
   {
-    id: 'qs-reforma-bano-cocina',
-    title: 'Reforma de baño, plato de ducha o cocina',
-    subtitle: 'Reformas y Construcción • Parciales a medida',
-    serviceSlug: 'reformas-construccion',
-    serviceTitle: 'Reformas y Construcción',
-    keywords: [
-      'baño', 'bano', 'aseo', 'cambiar bañera por ducha', 'plato de ducha', 'reforma baño',
-      'cocina', 'reforma cocina', 'encimera', 'muebles cocina', 'azulejos', 'baldosas',
-      'racholas', 'alicatar', 'alicatado', 'pavimento', 'porcelanico', 'gres'
-    ],
-  },
-  {
-    id: 'qs-reforma-integral',
-    title: 'Reforma integral de piso, casa o local',
-    subtitle: 'Reformas y Construcción • Llave en mano',
-    serviceSlug: 'reformas-construccion',
-    serviceTitle: 'Reformas y Construcción',
-    keywords: [
-      'reforma', 'reformas', 'reforma integral', 'obra', 'obras', 'renovar piso', 'remodelar',
-      'piso completo', 'vivienda', 'casa', 'apartamento', 'atico', 'redistribuir', 'tirar tabique',
-      'abrir cocina', 'cocina americana', 'rehabilitacion', 'presupuesto reforma'
-    ],
-  },
-  {
-    id: 'qs-albanileria-pladur',
-    title: 'Albañilería, tabiques, Pladur y falsos techos',
-    subtitle: 'Reformas y Construcción • Paleta y acabados',
-    serviceSlug: 'reformas-construccion',
-    serviceTitle: 'Reformas y Construcción',
-    keywords: [
-      'albañil', 'albanil', 'albañileria', 'paleta', 'pared', 'tabique', 'muro', 'pladur',
-      'carton yeso', 'trasdosado', 'aislamiento acustico', 'aislamiento termico', 'falso techo',
-      'techo registrable', 'yeso', 'escayola', 'cemento', 'mortero', 'grietas', 'fisuras',
-      'terraza', 'impermeabilizar terraza', 'rebozado', 'regolas', 'rozas'
-    ],
-  },
-
-  // ================= PINTURA Y ACABADOS =================
-  {
-    id: 'qs-pintura-gotele',
-    title: 'Pintura de pisos, quitar gotelé y alisar paredes',
-    subtitle: 'Pintura y Acabados • Interior, exterior y locales',
+    id: 'qs-pintura',
+    title: 'Pintura de pisos, habitaciones, fachadas y locales',
+    subtitle: 'Pintura • Interior, exterior y comunidades',
     serviceSlug: 'pintura',
-    serviceTitle: 'Pintura y Acabados',
+    serviceTitle: 'Pintura',
     keywords: [
       'pintar', 'pintura', 'pintor', 'pintores', 'pintar piso', 'pintar habitacion', 'blanquear',
-      'gotele', 'quitar gotele', 'alisar paredes', 'alisado', 'masillar', 'estuco',
       'pintura plastica', 'pintura lavable', 'antimoho', 'manchas pared', 'techo cocina',
-      'esmaltar puertas', 'lacar', 'barnizar', 'fachada', 'escalera pintura', 'papel pintado'
+      'esmaltar puertas', 'lacar', 'barnizar', 'fachada', 'escalera pintura', 'papel pintado', 'estuco'
     ],
   },
 
-  // ================= CARPINTERÍA Y SUELOS =================
-  {
-    id: 'qs-carpinteria-puertas-parquet',
-    title: 'Puertas, suelos laminados / parquet y armarios',
-    subtitle: 'Carpintería • Madera, aluminio y ajustes',
-    serviceSlug: 'carpinteria',
-    serviceTitle: 'Carpintería',
-    keywords: [
-      'carpintero', 'carpinteria', 'fuster', 'madera', 'puerta', 'puertas', 'puerta blindada',
-      'puerta corredera', 'puerta roza', 'ajustar puerta', 'maneta', 'pomo', 'bisagra',
-      'cerradura', 'parquet', 'parque', 'tarima', 'suelo laminado', 'suelo vinilico', 'rodapie',
-      'zocalo', 'armario', 'armario empotrado', 'vestidor', 'ventana', 'persiana', 'aluminio', 'pvc'
-    ],
-  },
-
-  // ================= CLIMATIZACIÓN Y AIRE =================
+  // ================= CLIMATIZACIÓN =================
   {
     id: 'qs-clima-aire',
     title: 'Aire acondicionado, splits, conductos y averías',
@@ -195,27 +128,85 @@ export const QUICK_SEARCH_ENTRIES: QuickSearchEntry[] = [
     ],
   },
 
-  // ================= MANTENIMIENTO, COMUNIDADES Y EMPRESAS =================
+  // ================= PLADUR =================
   {
-    id: 'qs-comunidades-empresas',
-    title: 'Mantenimiento de comunidades, oficinas y locales',
-    subtitle: 'Mantenimiento Integral • Preventivo y correctivo',
-    serviceSlug: 'mantenimiento-integral',
-    serviceTitle: 'Mantenimiento y Reparaciones Generales',
+    id: 'qs-pladur',
+    title: 'Tabiques de Pladur, falsos techos y aislamiento',
+    subtitle: 'Pladur • Cartón yeso acústico y térmico',
+    serviceSlug: 'pladur',
+    serviceTitle: 'Pladur',
     keywords: [
-      'mantenimiento', 'comunidad', 'comunidades', 'vecinos', 'administrador de fincas', 'finca',
-      'porteria', 'zaguan', 'escalera comunitaria', 'parking', 'garaje', 'oficina', 'oficinas',
-      'empresa', 'empresas', 'local', 'local comercial', 'tienda', 'negocio', 'comercio',
-      'restaurante', 'clinica', 'manitas', 'reparaciones varias', 'multioficio', 'contrato mantenimiento'
+      'pladur', 'carton yeso', 'tabique', 'tabiques', 'pared pladur', 'trasdosado', 'falso techo',
+      'techo registrable', 'aislamiento acustico', 'aislamiento termico', 'insonorizar',
+      'mueble pladur', 'hornacina', 'cajon led', 'cortinero', 'escayola', 'yeso', 'redistribuir'
+    ],
+  },
+
+  // ================= GOTELÉ =================
+  {
+    id: 'qs-gotele',
+    title: 'Quitar gotelé y alisar paredes y techos',
+    subtitle: 'Gotelé • Eliminación, alisado fino o igualación',
+    serviceSlug: 'gotele',
+    serviceTitle: 'Gotelé',
+    keywords: [
+      'gotele', 'gotelé', 'quitar gotele', 'eliminar gotele', 'alisar paredes', 'alisado',
+      'paredes lisas', 'masillar', 'lucir paredes', 'lijado', 'temple', 'estucado', 'quitar grumo'
+    ],
+  },
+
+  // ================= IMPERMEABILIZACIONES =================
+  {
+    id: 'qs-impermeabilizaciones',
+    title: 'Impermeabilización de terrazas, cubiertas y filtraciones',
+    subtitle: 'Impermeabilizaciones • Antihumedad y sellados',
+    serviceSlug: 'impermeabilizaciones',
+    serviceTitle: 'Impermeabilizaciones',
+    isEmergency: true,
+    keywords: [
+      'impermeabilizar', 'impermeabilizacion', 'impermeabilizaciones', 'terraza', 'cubierta',
+      'azotea', 'balcon', 'filtracion', 'filtraciones', 'humedad', 'humedades', 'gotera',
+      'tela asfaltica', 'caucho', 'membrana liquida', 'sellado', 'juntas', 'moho', 'techo mojado',
+      'pared mojada', 'agua techo'
+    ],
+  },
+
+  // ================= MONTAJE DE MUEBLES =================
+  {
+    id: 'qs-montaje-muebles',
+    title: 'Montaje de muebles, armarios, cocinas y anclajes',
+    subtitle: 'Montaje de muebles • Hogar y oficinas',
+    serviceSlug: 'montaje-muebles',
+    serviceTitle: 'Montaje de muebles',
+    keywords: [
+      'montar muebles', 'montaje de muebles', 'montaje muebles', 'montador', 'ikea', 'leroy merlin',
+      'armar mueble', 'armar armario', 'comoda', 'estanteria', 'escritorio', 'colgar tv',
+      'soporte tv', 'anclaje pared', 'colgar espejo', 'cuadros', 'cortinas', 'mueble baño',
+      'muebles oficina', 'desmontar muebles', 'manitas'
+    ],
+  },
+
+  // ================= CARPINTERÍA =================
+  {
+    id: 'qs-carpinteria-puertas-parquet',
+    title: 'Puertas, suelos laminados / parquet y armarios a medida',
+    subtitle: 'Carpintería • Madera, aluminio, PVC y ajustes',
+    serviceSlug: 'carpinteria',
+    serviceTitle: 'Carpintería',
+    keywords: [
+      'carpintero', 'carpinteria', 'fuster', 'madera', 'puerta', 'puertas', 'puerta blindada',
+      'puerta corredera', 'puerta roza', 'ajustar puerta', 'maneta', 'pomo', 'bisagra',
+      'cerradura', 'parquet', 'parque', 'tarima', 'suelo laminado', 'suelo vinilico', 'rodapie',
+      'zocalo', 'armario', 'armario empotrado', 'vestidor', 'ventana', 'persiana', 'aluminio', 'pvc'
     ],
   },
 ];
 
 export const POPULAR_QUICK_SUGGESTIONS = [
-  { label: 'Fuga de agua o grifo', query: 'agua' },
-  { label: 'Sin luz / Saltan plomos', query: 'saltan los plomos' },
-  { label: 'Reforma de baño o ducha', query: 'baño' },
-  { label: 'Aire acondicionado', query: 'aire acondicionado' },
+  { label: 'Fuga de agua / Fontanería', query: 'agua' },
+  { label: 'Sin luz / Electricidad', query: 'saltan los plomos' },
   { label: 'Quitar gotelé y pintar', query: 'gotelé' },
-  { label: 'Comunidad o local', query: 'comunidad' },
+  { label: 'Pladur / Falso techo', query: 'pladur' },
+  { label: 'Impermeabilizar terraza', query: 'impermeabilizar' },
+  { label: 'Montaje de muebles', query: 'montar muebles' },
 ];

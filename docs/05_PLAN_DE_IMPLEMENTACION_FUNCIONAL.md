@@ -1,63 +1,44 @@
-# PLAN DE IMPLEMENTACIÓN FUNCIONAL
-## ENFOQUE: «FUNCIONALIDAD PRIMERO, DISEÑO ESTÉTICO DESPUÉS»
+# PLAN DE IMPLEMENTACIÓN Y ESTADO ACTUAL DEL PROYECTO
+## SINCRONIZADO CON REPOSITORIO GIT (`origin/main`)
 
 ---
 
-## 1. FILOSOFÍA DE DESARROLLO
+## 1. STACK TECNOLÓGICO EN PRODUCCIÓN
 
-Siguiendo la directriz del proyecto:
-1. **Fase Funcional Inicial:** Desarrollaremos todos los flujos interactivos, validación de formularios, subida y comprobación de archivos, llamadas a WhatsApp con textos parametrizados, visualización del catálogo de servicios, banners de urgencias y páginas legales con una maquetación clara, limpia y accesible (wireframe funcional interactivo).
-2. **Revisión y Aprobación del Cliente:** Se prueba la funcionalidad con el cliente (que los botones llamen donde deben, que el formulario pida lo que se necesita, que las advertencias de no-24h y seguro de RC estén claras, que la navegación sea intuitiva).
-3. **Capa Estética y Look & Feel:** Una vez aprobada la lógica, se integran los colores corporativos definitivos, el logotipo en alta resolución, las fotografías seleccionadas (reales y de apoyo) y las micro-animaciones.
-
----
-
-## 2. STACK TECNOLÓGICO RECOMENDADO
-
-| Capa | Tecnología | Justificación Técnica |
+| Capa | Tecnología Activa en Git | Propósito |
 |---|---|---|
-| **Framework Frontend** | React / Next.js (App Router) o Astro / Vite + React | Excelente rendimiento, soporte SEO nativo (SSR/SSG), arquitectura de componentes limpia y tipada con TypeScript. |
-| **Lenguaje** | TypeScript | Tipado estricto para evitar errores en producción, especialmente en la configuración fiscal y esquemas de formularios. |
-| **Estilos y Layout** | Tailwind CSS | Permite cambiar colores globales, tipografías y bordes en minutos a través de `tailwind.config.js` sin tocar el código funcional. |
-| **Validación de Formularios** | Zod + React Hook Form | Validación rigurosa de teléfonos de España, correos, sanitización de caracteres y comprobación de tamaño/tipo de fotos. |
-| **Seguridad de Envío** | Honeypot Token + API Route Serverless / Resend SMTP | Protección anti-spam sin necesidad de captchas invasivos que arruinen la conversión comercial. |
-| **SEO y Metadatos** | Schema.org JSON-LD | Máxima visibilidad en búsquedas locales de Google en Barcelona. |
+| **Framework & SSR** | Astro 5 (`output: 'server'`) + `@astrojs/vercel` | Renderizado SSR ultrarrápido desplegable en Vercel Serverless. |
+| **Identidad y Estilos** | Tailwind CSS + `src/styles/design-tokens.css` | Paleta oficial Meleria: Naranja (`#e86400`), Carbón (`#141414`), Crema (`#f6f3ee`), Verde WhatsApp (`#1f9d55`), fuente `Poppins` y logotipos WebP/PNG en `public/brand/`. |
+| **Almacenamiento CMS** | `@vercel/blob` + fallback local `storage/` | Persistencia en la nube para fotografías de proyectos y configuración editable desde `/admin`. |
+| **Correo y Privacidad** | `src/lib/mailer.ts` (`nodemailer` SMTP + Resend API) | Desinfección en memoria (`sharp` WebP / PDF) y envío directo a `meleriahomeservices@gmail.com` sin almacenar PII de clientes en el servidor. |
+| **Seguridad** | `src/middleware.ts` + `src/lib/security.ts` + `zod` | Cabeceras OWASP CSP, validación de origen Vercel/dominio, sesiones HMAC-SHA256 `HttpOnly`, CSRF, Honeypot, Rate-Limiting y verificación de *magic bytes*. |
+| **Localización IA / RAG** | `scripts/rag-engine.mjs` -> `docs/rag/vector_store.json` | Búsqueda vectorial local por similitud coseno TF-IDF para mantenimiento instantáneo. |
 
 ---
 
-## 3. FASES DE EJECUCIÓN
+## 2. ESTADO DE LAS FASES DE EJECUCIÓN
 
-### FASE 1: Estructuración de Datos y Configuración Desacoplada
-- [x] Documento de Requisitos de Software (SRS) completo.
-- [x] Casos de Uso y Matriz de Actores.
-- [x] Diagramas de Sistema en PlantUML (Casos de uso, Secuencia de presupuestos, Secuencia de urgencias, Arquitectura, Sitemap).
-- [x] Índice Semántico / Vectorizado (`KNOWLEDGE_INDEX_VECTORIAL.json` y `.md`).
-- [ ] Creación del archivo de configuración central: `src/config/businessInfo.ts`.
-- [ ] Creación de la base de datos de servicios: `src/data/servicesData.ts`.
+### FASE 1: Documentación, Arquitectura y RAG
+- [x] Especificación de Requisitos (SRS), Casos de Uso y Diagramas PlantUML.
+- [x] Configuración central desacoplada (`src/config/businessInfo.ts` y `src/lib/store.ts`) lista para transición de Autónomo a Sociedad Limitada (S.L.).
+- [x] Catálogo estructurado de las 7 especialidades (`src/data/servicesData.ts`) y diccionario semántico/fonético (`src/data/quickSearchIndex.ts`).
+- [x] Motor RAG vectorial ejecutable (`npm run rag:index` / `npm run rag:search`) y suite de 4 Skills en `.agents/skills/`.
 
-### FASE 2: Prototipo Funcional Interactivo
-- [ ] Implementación de navegación y cabecera fija con accesos rápidos.
-- [ ] Módulo Hero con doble llamada a la acción: «Tengo una Avería» vs «Solicitar Presupuesto».
-- [ ] Catálogo interactivo de 7 categorías de servicios con filtros.
-- [ ] Sección de Urgencias y Averías con aviso de disponibilidad (no 24h) y enlace a WhatsApp tipificado.
-- [ ] Formulario de Presupuesto con validación de teléfono, selección de servicio y selector de archivos (máx 3 fotos < 5MB).
-- [ ] Bloque de Confianza: Seguro de Responsabilidad Civil y Garantía Legal conforme a normativa.
-- [ ] Banner de consentimiento de cookies conforme al RGPD.
+### FASE 2: Funcionalidad Comercial y UX Mobile-First + Desktop
+- [x] Cabecera ejecutiva con logotipo oficial + barra inferior móvil tipo App (`MobileBottomNav.astro`).
+- [x] Hero con buscador instantáneo tolerante a errores ortográficos y modismos de Barcelona.
+- [x] Consola interactiva de Urgencias y Reparaciones (6 síntomas con mensaje dinámico a WhatsApp `+34 631 38 59 76` y aviso transparente de horario sin prometer 24/7 nocturno).
+- [x] Explorador Maestro-Detalle de las 7 especialidades + Configurador Multioficio interactivo.
+- [x] Hub corporativo por pestañas: Seguro de Responsabilidad Civil, Garantía Legal, Comunidades/Empresas, Método en 4 pasos, Mapa de 10 distritos de Barcelona y Quiénes Somos.
+- [x] Asistente de Presupuesto en 2 pasos con adjuntos verificados en memoria y envío directo por email (`meleriahomeservices@gmail.com`).
 
-### FASE 3: Presentación, Prueba y Validación con el Cliente
-- [ ] Demostración del funcionamiento de los formularios y envíos.
-- [ ] Prueba de llamadas directas y enlaces a WhatsApp en dispositivos móviles y ordenadores.
-- [ ] Confirmación de los textos legales, seguros y advertencias de horarios.
-- [ ] Recopilación de feedback y ajustes funcionales.
+### FASE 3: Identidad Corporativa y Diseño Visual
+- [x] Integración de logotipos oficiales HD en `Logos/` y versiones optimizadas WebP/PNG en `public/brand/` + `og-cover.jpg`.
+- [x] Aplicación de la paleta oficial Meleria Home Services (`#e86400`, `#141414`, `#f6f3ee`) y tipografía `Poppins` con geometría arquitectónica (`2px`).
+- [x] Visor Antes / Después construido y preparado tras el interruptor `SHOW_PORTFOLIO_PUBLICLY = false` hasta cargar fotografías reales de obras.
 
-### FASE 4: Capa de Diseño, Branding y Acabados Visuales
-- [ ] Integración del logotipo final y paleta cromática acordada.
-- [ ] Sustitución de marcadores de posición por fotografías reales de trabajos y banco de imágenes profesional de alta resolución.
-- [ ] Slider interactivo de «Antes y Después» para proyectos de reformas finalizados.
-- [ ] Pulido de microinteracciones, transiciones suaves y estados hover/focus.
-
-### FASE 5: Optimización, Seguridad Final y Puesta en Producción
-- [ ] Configuración del dominio definitivo y certificado SSL Let's Encrypt / Cloudflare.
-- [ ] Auditoría de seguridad (cabeceras HTTP seguras, sanitización de archivos, rate limiting).
-- [ ] Auditoría de rendimiento Google Lighthouse (objetivo >90 en móvil y desktop).
-- [ ] Conexión y optimización con Google Business Profile (Google Maps) y envío de sitemap a Google Search Console.
+### FASE 4: Puesta en Marcha Final en Producción (Vercel)
+- [x] Adaptador `@astrojs/vercel` y soporte `@vercel/blob` integrados.
+- [ ] Configurar en el panel de Vercel las variables de entorno de producción (`ADMIN_PASSWORD`, `SESSION_SECRET`, `SMTP_PASS` o `RESEND_API_KEY`, y conectar `BLOB_READ_WRITE_TOKEN`).
+- [ ] Cambiar `SHOW_PORTFOLIO_PUBLICLY = true` en `src/config/businessInfo.ts` cuando se suban las primeras fotos reales de trabajos desde `/admin`.
+- [ ] Conectar el dominio definitivo y vincular ficha de Google Business Profile / Search Console.

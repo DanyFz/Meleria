@@ -12,7 +12,7 @@ const settings = await getSiteSettings();
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
       <div>
         <span class="meleria-eyebrow mb-2">
-          Catálogo Multioficio • 7 Áreas Técnicas
+          Catálogo Multioficio • {SERVICES_CATALOG.length} Áreas Técnicas
         </span>
         <h2 class="meleria-h2 text-slate-900 uppercase">
           ESPECIALIDADES EN UN SOLO EQUIPO
@@ -381,7 +381,7 @@ const settings = await getSiteSettings();
     }
 
     if (toWaBtn) {
-      const waMsg = `Hola Meleria, me gustaría presupuesto unificado para ${spaceOpt}: [${listStr}]. Plazo: ${timing}.`;
+      const waMsg = `Hola Meleria Grup, me gustaría presupuesto unificado para ${spaceOpt}: [${listStr}]. Plazo: ${timing}.`;
       toWaBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMsg)}`;
     }
   }

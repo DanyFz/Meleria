@@ -268,7 +268,7 @@ const bcnDistricts = [
             <source srcset="/brand/logo-vertical-dark.webp" type="image/webp" />
             <img
               src="/brand/logo-vertical-dark.png"
-              alt={`${settings.branding.commercialName} — Home Services`}
+              alt={settings.branding.commercialName}
               width="260"
               height="167"
               loading="lazy"
@@ -277,7 +277,7 @@ const bcnDistricts = [
           </picture>
         </div>
         <div class="lg:col-span-5 space-y-3 text-base text-slate-700 leading-relaxed">
-          <span class="meleria-eyebrow">Sobre Meleria</span>
+          <span class="meleria-eyebrow">Sobre {settings.branding.commercialName}</span>
           <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
             {settings.branding.slogan} — {settings.branding.serviceArea}
           </h3>

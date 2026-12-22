@@ -54,12 +54,12 @@ export async function sendBudgetEmail(input: BudgetEmailInput): Promise<void> {
     empresa: 'Empresa / Local comercial',
   };
 
-  const subject = `[Meleria ${input.referenceCode}] ${
+  const subject = `[Meleria Grup ${input.referenceCode}] ${
     isPriority ? 'AVERÍA PRIORITARIA — ' : ''
   }${input.serviceCategory} (${input.locationCity}) — ${input.fullName}`;
 
   const waDigits = normalizePhoneForWhatsApp(input.phoneNumber);
-  const waText = `Hola ${input.fullName}, te contactamos de Meleria sobre tu solicitud (${input.referenceCode}) de ${input.serviceCategory} en ${input.locationCity}.`;
+  const waText = `Hola ${input.fullName}, te contactamos de Meleria Grup sobre tu solicitud (${input.referenceCode}) de ${input.serviceCategory} en ${input.locationCity}.`;
   const waUrl =
     waDigits.length >= 9
       ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waText)}`
@@ -74,7 +74,7 @@ export async function sendBudgetEmail(input: BudgetEmailInput): Promise<void> {
     <div style="max-width: 640px; margin: 0 auto; background-color: #ffffff; border: 1px solid #d0c7b9;">
       <div style="background-color: #141414; color: #f6f3ee; padding: 22px 28px; border-bottom: 4px solid #e86400;">
         <div style="font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: #f1a05e; margin-bottom: 4px;">
-          MELERIA — HOME SERVICES
+          MELERIA GRUP
         </div>
         <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #f6f3ee;">
           ${isPriority ? 'SOLICITUD DE AVERÍA PRIORITARIA' : 'NUEVA SOLICITUD DE PRESUPUESTO'}
@@ -171,7 +171,7 @@ export async function sendBudgetEmail(input: BudgetEmailInput): Promise<void> {
     const smtpUser = envVal('SMTP_USER') || recipient;
 
     const mailPayload = {
-      from: `"Meleria Web" <${smtpUser}>`,
+      from: `"Meleria Grup Web" <${smtpUser}>`,
       to: recipient,
       replyTo: input.email || undefined,
       subject,
@@ -217,7 +217,7 @@ export async function sendBudgetEmail(input: BudgetEmailInput): Promise<void> {
 
   // 2. Respaldo vía API HTTP Resend (ideal para entornos Serverless como Vercel/Cloudflare/Netlify)
   if (resendKey) {
-    const fromAddr = envVal('RESEND_FROM_EMAIL') || 'Meleria Web <onboarding@resend.dev>';
+    const fromAddr = envVal('RESEND_FROM_EMAIL') || 'Meleria Grup Web <onboarding@resend.dev>';
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {

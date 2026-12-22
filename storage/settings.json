@@ -1,7 +1,7 @@
 {
   "branding": {
-    "commercialName": "Meleria",
-    "legalName": "Meleria - Servicios Integrales",
+    "commercialName": "Meleria Grup",
+    "legalName": "Meleria Grup - Servicios Integrales",
     "legalEntity": "Autónomo",
     "taxId": "PENDIENTE_DE_ASIGNAR",
     "slogan": "Un solo equipo, todas las soluciones",
@@ -27,7 +27,7 @@
       "El Prat de Llobregat"
     ],
     "operatingHours": {
-      "regular": "Lunes a Viernes de 8:00 a 19:00",
+      "regular": "Lunes a Sábado de 7:00 a 17:00",
       "emergencies": "Atención prioritaria según disponibilidad en horario laboral",
       "is24HoursActive": false
     }
@@ -43,9 +43,9 @@
     "googleBusinessMapUrl": "https://maps.google.com/?q=Barcelona"
   },
   "whatsappTemplates": {
-    "emergency": "Hola Meleria, tengo una avería urgente en Barcelona o alrededores. Necesito asistencia prioritaria.",
-    "budget": "Hola Meleria, me pongo en contacto desde vuestra web para solicitar información y presupuesto.",
-    "general": "Hola Meleria, me gustaría consultar vuestros servicios de reformas e instalaciones."
+    "emergency": "Hola Meleria Grup, tengo una avería urgente en Barcelona o alrededores. Necesito asistencia prioritaria.",
+    "budget": "Hola Meleria Grup, me pongo en contacto desde vuestra web para solicitar información y presupuesto.",
+    "general": "Hola Meleria Grup, me gustaría consultar vuestros servicios de reformas e instalaciones."
   },
   "design": {
     "themePreset": "corporate-slate",

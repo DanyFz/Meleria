@@ -52,9 +52,9 @@ export const SHOW_PORTFOLIO_PUBLICLY = false;
 
 export const BUSINESS_CONFIG: BusinessConfig = {
   branding: {
-    commercialName: "Meleria",
+    commercialName: "Meleria Grup",
     // Datos preparados para transición rápida de Autónomo a S.L.
-    legalName: "Meleria - Servicios Integrales",
+    legalName: "Meleria Grup - Servicios Integrales",
     legalEntity: "Autónomo", // Cambiar a "Sociedad Limitada" cuando se constituya
     taxId: "PENDIENTE_DE_ASIGNAR", // Se actualizará al DNI/CIF definitivo
     slogan: "Un solo equipo, todas las soluciones",
@@ -80,7 +80,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
       "El Prat de Llobregat",
     ],
     operatingHours: {
-      regular: "Lunes a Viernes de 8:00 a 19:00",
+      regular: "Lunes a Sábado de 7:00 a 17:00",
       emergencies: "Atención prioritaria según disponibilidad en horario laboral",
       is24HoursActive: false, // REGLA: No ofrecer 24h permanente hasta contar con equipo
     },
@@ -99,10 +99,10 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   },
   whatsappTemplates: {
     emergency:
-      "Hola Meleria, tengo una avería urgente en Barcelona o alrededores. Necesito asistencia prioritaria.",
+      "Hola Meleria Grup, tengo una avería urgente en Barcelona o alrededores. Necesito asistencia prioritaria.",
     budget:
-      "Hola Meleria, me pongo en contacto desde vuestra web para solicitar información y presupuesto.",
+      "Hola Meleria Grup, me pongo en contacto desde vuestra web para solicitar información y presupuesto.",
     general:
-      "Hola Meleria, me gustaría consultar vuestros servicios de reformas e instalaciones.",
+      "Hola Meleria Grup, me gustaría consultar vuestros servicios de reformas e instalaciones.",
   },
 };

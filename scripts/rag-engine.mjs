@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /**
- * MOTOR RAG VECTORIAL LOCAL — PROYECTO MELERIA
+ * MOTOR RAG VECTORIAL LOCAL — PROYECTO MELERIA HOME SERVICES
  *
- * Indexa automáticamente el código fuente (src/), configuraciones y documentación,
- * calcula vectores normalizados TF-IDF con expansión de sinónimos en español/inglés
- * y permite localizar en milisegundos qué archivo y líneas tocar ante cualquier cambio.
+ * Indexa automáticamente el código fuente (src/), skills (.agents/skills/), configuraciones
+ * y anclas arquitectónicas sincronizadas con Git, calculando vectores normalizados TF-IDF
+ * con expansión de sinónimos en español/inglés para localizar cambios en milisegundos.
  *
  * Uso:
  *   npm run rag:index
- *   npm run rag:search -- "cambiar colores y tema de diseño"
- *   npm run rag:search -- "subir fotos antes y despues desde admin"
+ *   npm run rag:search -- "cambiar colores naranja crema poppins"
+ *   npm run rag:search -- "envio de correo presupuesto smtp resend"
+ *   npm run rag:search -- "activar galeria trabajos realizados SHOW_PORTFOLIO_PUBLICLY"
  */
 
 import fs from 'node:fs/promises';
@@ -27,118 +28,126 @@ const STOPWORDS = new Set([
 ]);
 
 const SYNONYM_GROUPS = [
-  ['color', 'colores', 'paleta', 'tema', 'diseno', 'estetica', 'theme', 'tokens', 'estilo', 'bordes', 'radius', 'tailwind'],
+  ['color', 'colores', 'paleta', 'tema', 'diseno', 'estetica', 'theme', 'tokens', 'naranja', 'crema', 'carbon', 'poppins', 'bordes', 'radius', 'tailwind', 'logo', 'logos', 'brand'],
   ['admin', 'administracion', 'panel', 'cms', 'dashboard', 'gestionar', 'login', 'contraseña', 'password'],
-  ['foto', 'fotos', 'imagen', 'imagenes', 'galeria', 'subir', 'upload', 'webp', 'sharp', 'antes', 'despues', 'slider', 'proyectos', 'trabajos'],
-  ['seguridad', 'security', 'csp', 'headers', 'csrf', 'honeypot', 'spam', 'ratelimit', 'sesion', 'cookie', 'hmac', 'magic'],
-  ['presupuesto', 'formulario', 'lead', 'leads', 'solicitud', 'cotizacion', 'adjuntar', 'pdf'],
+  ['foto', 'fotos', 'imagen', 'imagenes', 'galeria', 'subir', 'upload', 'webp', 'sharp', 'antes', 'despues', 'slider', 'proyectos', 'trabajos', 'blob', 'vercel', 'show_portfolio_publicly', 'ocultar'],
+  ['seguridad', 'security', 'csp', 'headers', 'csrf', 'honeypot', 'spam', 'ratelimit', 'sesion', 'cookie', 'hmac', 'magic', 'memoria', 'origin'],
+  ['presupuesto', 'formulario', 'solicitud', 'cotizacion', 'adjuntar', 'pdf', 'correo', 'email', 'mailer', 'nodemailer', 'smtp', 'gmail', 'resend'],
   ['urgencias', 'averias', '24h', '24horas', 'nocturno', 'horario', 'prioritaria', 'fugas', 'cortocircuito'],
   ['autonomo', 'sociedad', 'limitada', 'sl', 'cif', 'nif', 'fiscal', 'legal', 'aviso', 'privacidad', 'rgpd'],
-  ['telefono', 'whatsapp', 'llamar', 'contacto', 'correo', 'email', 'redes'],
-  ['seo', 'barcelona', 'schema', 'sitemap', 'robots', 'google', 'municipios', 'localidades', 'faq', 'preguntas'],
-  ['servicios', 'reformas', 'electricidad', 'fontaneria', 'pintura', 'carpinteria', 'climatizacion', 'mantenimiento', 'comunidades', 'empresas']
+  ['telefono', 'whatsapp', 'llamar', 'contacto', '631385976', 'meleriahomeservices', 'redes'],
+  ['seo', 'barcelona', 'schema', 'sitemap', 'robots', 'google', 'municipios', 'distritos', 'localidades', 'faq', 'preguntas'],
+  ['servicios', 'reformas', 'electricidad', 'fontaneria', 'pintura', 'carpinteria', 'climatizacion', 'mantenimiento', 'comunidades', 'empresas', 'multioficio']
 ];
 
-// Conceptos curados de alto nivel (Architectural Anchor Chunks)
 const ARCHITECTURAL_ANCHORS = [
   {
     id: 'VEC-DESIGN-001',
     file: 'src/styles/design-tokens.css',
-    lines: '1-88',
-    title: 'Sistema Central de Design Tokens, Paletas de Color y Temas',
+    lines: '1-352',
+    title: 'Identidad Oficial Meleria Home Services y Design Tokens (#e86400, #141414, #f6f3ee, Poppins)',
     summary:
-      'Variables CSS (--brand-50 a --brand-900, --surface-hero) y presets visuales (corporate-slate, mediterranean-navy, warm-architect, industrial-amber) conectados con tailwind.config.mjs y editables en vivo desde /admin.',
-    tags: 'cambiar colores diseno paleta tema estetica bordes tailwind fuentes look feel',
+      'Define la paleta oficial Naranja (#e86400), Negro Carbón (#141414), Crema (#f6f3ee), Verde WhatsApp armónico (#1f9d55), fuente Poppins, radio arquitectónico 2px, clases .meleria-eyebrow/.meleria-panel y 4 temas visuales.',
+    tags: 'cambiar colores diseno paleta naranja carbon crema poppins bordes tailwind temas logos brand',
   },
   {
-    id: 'VEC-ADMIN-002',
-    file: 'src/pages/admin/index.astro',
-    lines: '1-510',
-    title: 'Panel de Administración CMS (/admin): Subir Fotos, CRM Presupuestos, Datos S.L. y Temas',
+    id: 'VEC-BRAND-CONFIG-002',
+    file: 'src/config/businessInfo.ts',
+    lines: '1-108',
+    title: 'Configuración Central del Negocio, Contacto Oficial y Flag SHOW_PORTFOLIO_PUBLICLY',
     summary:
-      'Dashboard privado protegido por sesión HMAC + CSRF. Permite subir fotos de trabajos realizados (incluyendo comparativa Antes y Después), ver presupuestos recibidos con adjuntos privados, activar/desactivar 24h y cambiar datos fiscales.',
-    tags: 'administrar pagina panel admin cms subir fotos proyectos gestionar leads presupuestos',
+      'Contiene teléfono oficial (+34 631 38 59 76), correo meleriahomeservices@gmail.com, datos fiscales Autónomo -> S.L., textos de Seguro RC/Garantía, horario sin 24h y flag SHOW_PORTFOLIO_PUBLICLY = false para mostrar u ocultar Trabajos Realizados.',
+    tags: 'telefono whatsapp correo email contacto autonomo sociedad limitada sl horario 24h mostrar ocultar galeria trabajos show_portfolio_publicly',
   },
   {
-    id: 'VEC-SECURITY-003',
-    file: 'src/lib/security.ts',
-    lines: '1-225',
-    title: 'Motor de Seguridad: Sesiones HMAC, Rate Limiting, Magic Bytes y Sharp WebP',
+    id: 'VEC-MAILER-003',
+    file: 'src/lib/mailer.ts',
+    lines: '1-252',
+    title: 'Motor de Envío de Correos de Presupuesto (Nodemailer Gmail SMTP 465/587 + Resend API)',
     summary:
-      'Verificación en tiempo constante de credenciales, tokens HMAC-SHA256, rate-limiter por IP, validación de magic bytes reales (JPG/PNG/WebP/PDF) y recodificación con Sharp eliminando EXIF malicioso.',
-    tags: 'seguridad autenticacion login password hmac magic bytes sharp webp subir archivos validacion antispam',
+      'Construye y despacha el correo HTML corporativo de presupuestos y averías prioritarias a meleriahomeservices@gmail.com con archivos adjuntos en memoria y botón directo para responder al WhatsApp del cliente.',
+    tags: 'correo email mailer nodemailer smtp gmail contraseña aplicacion resend api presupuesto notificaciones',
   },
   {
-    id: 'VEC-MIDDLEWARE-004',
-    file: 'src/middleware.ts',
-    lines: '1-75',
-    title: 'Middleware HTTP de Seguridad OWASP, CSP y Protección CSRF',
-    summary:
-      'Protege rutas /admin y /api/admin/*, exige cabecera X-CSRF-Token en mutaciones e inyecta Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, HSTS y Referrer-Policy.',
-    tags: 'middleware cabeceras http csp csrf owasp proteccion rutas admin',
-  },
-  {
-    id: 'VEC-GALLERY-005',
-    file: 'src/components/home/PortfolioSection.astro',
-    lines: '1-215',
-    title: 'Galería Dinámica de Trabajos Realizados y Comparador Interactivo Antes / Después',
-    summary:
-      'Renderiza los proyectos guardados en storage/projects.json con filtros por categoría y slider interactivo Antes/Después accesible por ratón, pantalla táctil y teclado.',
-    tags: 'galeria fotos antes despues slider comparador trabajos realizados reformas obras',
-  },
-  {
-    id: 'VEC-STORE-006',
-    file: 'src/lib/store.ts',
-    lines: '1-245',
-    title: 'Almacén Dinámico Atómico: Configuración Negocio, Proyectos y Solicitudes',
-    summary:
-      'Persistencia JSON atómica en storage/settings.json, storage/projects.json y storage/leads.json. Gestiona la transición Autónomo -> Sociedad Limitada, teléfonos, WhatsApp y flag 24h.',
-    tags: 'almacenamiento base datos json configuracion telefono whatsapp autonomo sociedad limitada sl cif horario 24h',
-  },
-  {
-    id: 'VEC-BUDGET-API-007',
+    id: 'VEC-BUDGET-API-004',
     file: 'src/pages/api/presupuesto.ts',
-    lines: '1-135',
-    title: 'API de Solicitud de Presupuestos con Zod, Anti-Bot y Adjuntos Privados',
+    lines: '1-136',
+    title: 'API Serverless de Presupuestos Zero-PII (Validación Zod + Desinfección en Memoria)',
     summary:
-      'Valida formularios con Zod, comprueba honeypot y tiempo mínimo humano, limita peticiones por IP y guarda hasta 3 fotos/PDFs privados fuera de public/ accesibles solo por admin.',
-    tags: 'formulario presupuesto api zod subir fotos cliente adjuntos antispam honeypot',
+      'Verifica rate-limit IP, honeypot, esquema Zod y procesa hasta 3 fotos/PDFs 100% en memoria con processUploadInMemory (magic bytes + Sharp WebP) enviándolos por correo sin almacenar leads en el servidor.',
+    tags: 'api presupuesto formulario zod antispam honeypot adjuntos fotos pdf memoria privacidad',
   },
   {
-    id: 'VEC-SERVICES-SEO-008',
-    file: 'src/pages/servicios/[slug].astro',
-    lines: '1-125',
-    title: 'Páginas Individuales SEO Local por Especialidad en Barcelona',
+    id: 'VEC-STORE-BLOB-005',
+    file: 'src/lib/store.ts',
+    lines: '1-351',
+    title: 'Almacén Híbrido Serverless: Vercel Blob (Producción) + Disco Local storage/ (Desarrollo)',
     summary:
-      'Genera rutas dedicadas /servicios/reformas-construccion, electricidad, fontaneria, pintura, carpinteria, climatizacion y mantenimiento-integral con Schema BreadcrumbList.',
-    tags: 'seo local barcelona paginas servicios fontanero electricista reformas rutas',
+      'Persiste settings.json, projects.json e imágenes WebP optimizadas en @vercel/blob cuando BLOB_READ_WRITE_TOKEN está configurado en Vercel, o en la carpeta local storage/ en desarrollo.',
+    tags: 'almacenamiento vercel blob cloud storage proyectos fotos settings json persistencia',
   },
   {
-    id: 'VEC-MOBILE-NAV-009',
-    file: 'src/components/common/MobileBottomNav.astro',
-    lines: '1-50',
-    title: 'Barra Inferior Fija Tipo App en Móvil (Servicios, Avería, WhatsApp, Presupuesto)',
+    id: 'VEC-ADMIN-006',
+    file: 'src/pages/admin/index.astro',
+    lines: '1-735',
+    title: 'Panel de Administración CMS (/admin): Subir Fotos Antes/Después, Datos S.L./24h y Temas',
     summary:
-      'Navegación inferior en zona del pulgar con safe-area-inset-bottom para experiencia móvil ágil sin scroll.',
-    tags: 'movil celular barra inferior app dock navegacion pulgar responsive',
+      'Dashboard protegido por sesión HMAC + CSRF con 3 pestañas: subida de fotos de obras optimizadas a WebP (Vercel Blob/local), edición en vivo de datos fiscales/contacto/24h y selector de temas visuales.',
+    tags: 'admin panel cms subir fotos galeria proyectos configuracion negocio temas login',
   },
   {
-    id: 'VEC-COMPANY-HUB-010',
-    file: 'src/components/home/CompanyHubSection.astro',
-    lines: '1-215',
-    title: 'Hub Interactivo en 4 Pestañas: Seguro RC/Garantías, Empresas/Comunidades, Proceso y Nosotros',
+    id: 'VEC-SECURITY-007',
+    file: 'src/lib/security.ts',
+    lines: '1-390',
+    title: 'Motor de Seguridad: HMAC, timingSafeEqual, Rate Limit, Magic Bytes y Sharp en Memoria',
     summary:
-      'Unifica en un control segmentado táctil las garantías legales, seguro RC, servicios B2B para comunidades/locales, cómo trabajamos y presentación de marca.',
-    tags: 'pestanas tabs seguro rc garantias comunidades empresas como trabajamos quienes somos',
+      'Autenticación en tiempo constante, tokens de sesión HMAC-SHA256, inspección binaria de magic bytes (JPG/PNG/WebP/PDF) y recodificación Sharp WebP (optimizeImageToWebpBuffer y processUploadInMemory).',
+    tags: 'seguridad login password hmac magic bytes sharp webp exif memoria ratelimit',
   },
   {
-    id: 'VEC-QUICK-SEARCH-011',
+    id: 'VEC-MIDDLEWARE-008',
+    file: 'src/middleware.ts',
+    lines: '1-119',
+    title: 'Middleware HTTP OWASP, Validación de Origen Vercel, CSP y Protección CSRF',
+    summary:
+      'Valida orígenes permitidos (localhost, .vercel.app, meleria.com), protege /admin y /api/admin/* con X-CSRF-Token e inyecta CSP (incluyendo *.public.blob.vercel-storage.com), HSTS y X-Frame-Options.',
+    tags: 'middleware owasp csp cabeceras http csrf origin vercel blob seguridad',
+  },
+  {
+    id: 'VEC-GALLERY-009',
+    file: 'src/components/home/PortfolioSection.astro',
+    lines: '1-415',
+    title: 'Visor Maestro de Trabajos Realizados y Comparador Interactivo Antes / Después',
+    summary:
+      'Escenario de casos reales con comparador Antes/Después sin conflictos táctiles y ficha técnica; su visibilidad pública depende de SHOW_PORTFOLIO_PUBLICLY en businessInfo.ts.',
+    tags: 'galeria trabajos realizados antes despues slider comparador obras reformas',
+  },
+  {
+    id: 'VEC-QUICK-SEARCH-010',
     file: 'src/data/quickSearchIndex.ts',
-    lines: '1-175',
-    title: 'Diccionario Semántico de Acceso Rápido con Tolerancia Fonética y Ortográfica',
+    lines: '1-230',
+    title: 'Diccionario Semántico y Fonético de Acceso Rápido en Barcelona',
     summary:
-      'Mapea síntomas coloquiales (agua, sin luz, saltan plomos, baño, gotelé, lampista, paleta) + motor fonético español y distancia Damerau-Levenshtein en Hero.astro.',
-    tags: 'buscador acceso rapido agua luz errores ortograficos sinonimos hero',
+      'Mapea síntomas cotidianos (agua, sin luz, saltan plomos, humedad, gotelé) y términos de Barcelona (lampista, paleta, racholas, fuster) con corrección fonética y Damerau-Levenshtein en Hero.astro.',
+    tags: 'buscador acceso rapido agua luz errores ortograficos sinonimos barcelona hero',
+  },
+  {
+    id: 'VEC-SERVICES-HUB-011',
+    file: 'src/components/home/ServicesSection.astro',
+    lines: '1-370',
+    title: 'Explorador de las 7 Especialidades y Configurador Multioficio Interactivo',
+    summary:
+      'Permite explorar cada especialidad sin scroll largo o combinar múltiples gremios en un único pack para enviarlo al presupuesto o WhatsApp.',
+    tags: 'servicios especialidades multioficio combinar oficios reformas electricidad fontaneria pintura carpinteria climatizacion',
+  },
+  {
+    id: 'VEC-COMPANY-HUB-012',
+    file: 'src/components/home/CompanyHubSection.astro',
+    lines: '1-330',
+    title: 'Hub Corporativo: Seguro RC y Garantías, Fincas/Empresas, Método 4 Pasos y 10 Distritos BCN',
+    summary:
+      ' Pestañas interactivas con textos oficiales de Seguro RC y garantía legal, perfiles B2B, método de trabajo y selector de los 10 distritos de Barcelona y municipios metropolitanos.',
+    tags: 'seguro responsabilidad civil rc garantias comunidades empresas fincas distritos barcelona quienes somos',
   },
 ];
 
@@ -185,7 +194,7 @@ async function walkFiles(dir, fileList = []) {
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (['node_modules', 'dist', '.astro', '.git', 'rag'].includes(entry.name)) continue;
+      if (['node_modules', 'dist', '.astro', '.vercel', '.git', 'rag'].includes(entry.name)) continue;
       await walkFiles(full, fileList);
     } else if (/\.(astro|ts|mjs|css|md)$/i.test(entry.name)) {
       fileList.push(full);
@@ -232,7 +241,10 @@ function chunkSourceFile(relPath, content) {
 
 async function buildIndex() {
   const files = await walkFiles(path.join(ROOT, 'src'));
-  for (const extra of ['astro.config.mjs', 'tailwind.config.mjs']) {
+  try {
+    await walkFiles(path.join(ROOT, '.agents', 'skills'), files);
+  } catch {}
+  for (const extra of ['astro.config.mjs', 'tailwind.config.mjs', 'AGENTS.md', 'README.md']) {
     const p = path.join(ROOT, extra);
     try {
       await fs.access(p);
@@ -242,7 +254,6 @@ async function buildIndex() {
 
   const rawDocs = [];
 
-  // 1. Añadir anclas arquitectónicas enriquecidas
   for (const anchor of ARCHITECTURAL_ANCHORS) {
     rawDocs.push({
       id: anchor.id,
@@ -255,14 +266,12 @@ async function buildIndex() {
     });
   }
 
-  // 2. Fragmentar todos los archivos reales de código
   for (const absPath of files) {
     const relPath = path.relative(ROOT, absPath).replace(/\\/g, '/');
     const content = await fs.readFile(absPath, 'utf-8');
     rawDocs.push(...chunkSourceFile(relPath, content));
   }
 
-  // 3. Calcular IDF global y vectores L2-normalizados TF-IDF
   const df = new Map();
   const docTokens = rawDocs.map((doc) => {
     const toks = tokenize(doc.text, doc.kind === 'anchor');
@@ -315,7 +324,7 @@ async function buildIndex() {
     VECTOR_STORE_PATH,
     JSON.stringify(
       {
-        project: 'Meleria Web & CMS',
+        project: 'Meleria Home Services — Web & CMS (Vercel)',
         indexedAt: new Date().toISOString(),
         totalChunks: indexedChunks.length,
         vocabularySize: Object.keys(idf).length,
@@ -378,7 +387,6 @@ async function searchIndex(query, topK = 6) {
           dot += qw * chunk.vector[term];
         }
       }
-      // Ligero impulso para nodos arquitectónicos curados cuando coinciden semánticamente
       const boost = chunk.kind === 'anchor' ? 1.18 : 1.0;
       return {
         ...chunk,

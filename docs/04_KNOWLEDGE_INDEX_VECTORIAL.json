@@ -1,7 +1,21 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "project": "Meleria - Plataforma Web SSR, Galería Antes/Después y CMS Seguro",
-  "version": "2.0.0",
+  "project": "Meleria Home Services — Plataforma Web Serverless (Vercel), Mailer Zero-PII y CMS Híbrido",
+  "version": "3.0.0",
+  "synced_with_git_commit": "d713f36",
+  "tech_stack": {
+    "framework": "Astro 5 SSR",
+    "adapter": "@astrojs/vercel",
+    "cloud_storage": "@vercel/blob (fallback local en storage/)",
+    "email_delivery": "src/lib/mailer.ts (Nodemailer Gmail SMTP 465/587 + Resend HTTP API)",
+    "design_identity": "Naranja #e86400, Carbón #141414, Crema #f6f3ee, Verde #1f9d55, Tipografía Poppins, Radio 2px",
+    "contact_active": {
+      "phone": "+34631385976",
+      "phoneDisplay": "631 38 59 76",
+      "email": "meleriahomeservices@gmail.com",
+      "showPortfolioPublicly": false
+    }
+  },
   "rag_engine": {
     "script": "scripts/rag-engine.mjs",
     "vector_store": "docs/rag/vector_store.json",
@@ -13,77 +27,82 @@
   "nodes": [
     {
       "id": "VEC-DESIGN-001",
-      "category": "DESIGN_SYSTEM_AND_THEMING",
-      "semantic_tags": ["colores", "paleta", "diseno", "tema", "estetica", "bordes", "tailwind", "tokens"],
+      "category": "OFFICIAL_BRANDING_LOGOS_AND_TOKENS",
+      "semantic_tags": ["colores", "naranja", "carbon", "crema", "poppins", "logos", "brand", "diseno", "temas", "bordes"],
       "target_code_locations": [
         "src/styles/design-tokens.css",
         "tailwind.config.mjs",
-        "src/pages/admin/index.astro"
+        "public/brand/",
+        "Logos/",
+        "src/components/common/LiveThemeSwitcher.astro"
       ]
     },
     {
       "id": "VEC-ADMIN-002",
-      "category": "ADMIN_CMS_AND_PHOTO_MANAGEMENT",
-      "semantic_tags": ["admin", "cms", "subir fotos", "galeria", "leads", "presupuestos", "login"],
+      "category": "ADMIN_CMS_AND_PROJECT_PHOTOS",
+      "semantic_tags": ["admin", "cms", "subir fotos", "galeria", "datos negocio", "login"],
       "target_code_locations": [
         "src/pages/admin/index.astro",
         "src/pages/admin/login.astro",
         "src/pages/api/admin/projects.ts",
-        "src/pages/api/admin/settings.ts",
-        "src/pages/api/admin/leads.ts"
+        "src/pages/api/admin/settings.ts"
       ]
     },
     {
       "id": "VEC-SECURITY-003",
-      "category": "SECURITY_HEADERS_AUTH_AND_UPLOADS",
-      "semantic_tags": ["seguridad", "csp", "csrf", "hmac", "rate limit", "magic bytes", "sharp", "webp", "honeypot"],
+      "category": "OWASP_SECURITY_AUTH_AND_IN_MEMORY_SANITIZATION",
+      "semantic_tags": ["seguridad", "csp", "csrf", "hmac", "rate limit", "magic bytes", "sharp", "webp", "processUploadInMemory"],
       "target_code_locations": [
         "src/lib/security.ts",
         "src/middleware.ts",
         "src/pages/api/auth/login.ts",
-        "src/pages/api/auth/logout.ts",
-        "src/pages/api/admin/lead-file/[filename].ts"
+        "src/pages/api/auth/logout.ts"
       ]
     },
     {
-      "id": "VEC-GALLERY-004",
-      "category": "PORTFOLIO_AND_BEFORE_AFTER_SLIDER",
-      "semantic_tags": ["trabajos realizados", "galeria", "antes y despues", "comparador", "reformas"],
+      "id": "VEC-MAILER-004",
+      "category": "TRANSACTIONAL_EMAIL_AND_BUDGET_API",
+      "semantic_tags": ["correo", "email", "mailer", "nodemailer", "smtp", "gmail", "resend", "presupuesto", "formulario"],
       "target_code_locations": [
-        "src/components/home/PortfolioSection.astro",
-        "src/pages/trabajos.astro",
-        "src/pages/media/projects/[filename].ts"
+        "src/lib/mailer.ts",
+        "src/pages/api/presupuesto.ts",
+        "src/components/home/BudgetForm.astro",
+        ".env.example"
       ]
     },
     {
       "id": "VEC-STORE-005",
-      "category": "DYNAMIC_BUSINESS_SETTINGS_AND_SL_TRANSITION",
-      "semantic_tags": ["autonomo", "sociedad limitada", "cif", "nif", "telefono", "whatsapp", "24 horas", "horario"],
+      "category": "HYBRID_STORAGE_VERCEL_BLOB_AND_SETTINGS",
+      "semantic_tags": ["vercel", "blob", "storage", "autonomo", "sociedad limitada", "cif", "telefono", "whatsapp", "24 horas"],
       "target_code_locations": [
         "src/lib/store.ts",
         "src/config/businessInfo.ts",
-        "src/pages/legal/aviso-legal.astro",
-        "src/pages/legal/privacidad.astro"
+        "storage/settings.json",
+        "astro.config.mjs"
       ]
     },
     {
-      "id": "VEC-BUDGET-006",
-      "category": "BUDGET_FORM_AND_API",
-      "semantic_tags": ["formulario", "presupuesto", "adjuntar fotos", "zod", "validacion"],
+      "id": "VEC-GALLERY-006",
+      "category": "PORTFOLIO_VIEWER_AND_VISIBILITY_FLAG",
+      "semantic_tags": ["trabajos realizados", "galeria", "antes y despues", "ocultar", "SHOW_PORTFOLIO_PUBLICLY"],
       "target_code_locations": [
-        "src/components/home/BudgetForm.astro",
-        "src/pages/api/presupuesto.ts"
+        "src/config/businessInfo.ts",
+        "src/components/home/PortfolioSection.astro",
+        "src/pages/trabajos.astro",
+        "src/pages/index.astro"
       ]
     },
     {
-      "id": "VEC-SEO-007",
-      "category": "LOCAL_SEO_SERVICES_AND_FAQ",
-      "semantic_tags": ["seo", "barcelona", "servicios", "faq", "preguntas frecuentes", "schema", "sitemap"],
+      "id": "VEC-SEARCH-UX-007",
+      "category": "FUZZY_QUICK_SEARCH_MULTITRADE_AND_LOCAL_SEO",
+      "semantic_tags": ["buscador", "acceso rapido", "agua", "urgencias", "combinar oficios", "seo", "barcelona", "servicios", "faq"],
       "target_code_locations": [
-        "src/pages/servicios/[slug].astro",
-        "src/components/home/FaqSection.astro",
-        "src/data/faqData.ts",
-        "src/layouts/Layout.astro"
+        "src/data/quickSearchIndex.ts",
+        "src/components/home/Hero.astro",
+        "src/components/home/EmergencySection.astro",
+        "src/components/home/ServicesSection.astro",
+        "src/components/home/CompanyHubSection.astro",
+        "src/pages/servicios/[slug].astro"
       ]
     }
   ]
