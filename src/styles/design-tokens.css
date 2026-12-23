@@ -150,6 +150,29 @@
     font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-variant-numeric: tabular-nums;
   }
+  .font-serif-editorial {
+    font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.005em;
+  }
+}
+
+/* Textura táctil sutil de papel arquitectónico sobre superficies crema (#f6f3ee) */
+.paper-grain {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.042) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Transición suave de altura por filas CSS Grid para acordeones editoriales */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.trade-accordion-item.is-open .accordion-body {
+  grid-template-rows: 1fr;
+}
+.accordion-inner {
+  overflow: hidden;
 }
 
 /* Revelado editorial sutil estilo Framer (respeta prefers-reduced-motion) */

@@ -7,7 +7,7 @@ const processSteps = [
   {
     num: '01',
     title: 'Visita y medición',
-    desc: 'Revisamos el inmueble contigo para valorar instalaciones existentes, accesos y alcance real de la obra.',
+    desc: 'Revisamos el inmueble contigo para valorar instalaciones existentes, accesos de finca y alcance real.',
   },
   {
     num: '02',
@@ -17,126 +17,205 @@ const processSteps = [
   {
     num: '03',
     title: 'Ejecución coordinada',
-    desc: 'Nuestros propios técnicos entran en orden, cuidando zonas comunes de la finca y la limpieza diaria.',
+    desc: 'Nuestros propios técnicos entran en orden, protegiendo zonas comunes y manteniendo limpieza diaria.',
   },
   {
     num: '04',
     title: 'Entrega y garantía',
-    desc: 'Revisión conjunta final con factura oficial, Seguro de Responsabilidad Civil activo y garantía legal vigente.',
+    desc: 'Repaso conjunto final con factura oficial, Seguro de Responsabilidad Civil activo y garantía legal vigente.',
   },
+];
+
+const writtenCommitments = [
+  'Presupuesto cerrado por partidas: ningún extra sin tu aprobación previa por escrito.',
+  'Seguro de Responsabilidad Civil activo en todas las intervenciones de vivienda, finca o local.',
+  'Limpieza diaria de zonas de paso y entrega final con factura oficial y garantía legal.',
 ];
 ---
 
-<section id="conoce-meleria" class="bg-slate-50 py-12 sm:py-26 border-b border-slate-200/70 scroll-mt-20">
-  <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 items-start">
-    <!-- Carril Izquierdo Sticky (4 cols) -->
-    <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-2.5 sm:space-y-4" data-reveal>
-      <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-3 block">
-        03 / Cómo trabajamos
-      </span>
-      <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight text-slate-950 tracking-tight">
-        Orden en obra y trato directo
-      </h2>
-      <p class="text-xs sm:text-[15px] text-slate-600 leading-relaxed">
-        Viviendas particulares, comunidades de propietarios y locales en {settings.branding.serviceArea}.
+<section
+  id="conoce-meleria"
+  class="bg-slate-50 paper-grain py-12 sm:py-24 border-b border-slate-200/70 scroll-mt-20"
+>
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col gap-8 sm:gap-12">
+    <!-- Cabecera Editorial Abierta (Rompe la monotonía 4/8) -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8" data-reveal>
+      <div class="space-y-2.5">
+        <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-3 block">
+          03 / El oficio en Barcelona y método
+        </span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl xl:text-4xl leading-tight text-slate-950 tracking-tight">
+          Cómo trabajamos en cada{' '}
+          <span class="font-serif-editorial italic font-normal text-[1.08em]">finca y vivienda</span>
+        </h2>
+      </div>
+
+      <p class="text-xs sm:text-[15px] text-slate-600 leading-relaxed max-w-[48ch]">
+        Viviendas particulares, comunidades de propietarios y locales comerciales en {settings.branding.serviceArea}.
       </p>
     </div>
 
-    <!-- Escenario Derecho (8 cols) -->
-    <div class="lg:col-span-8 space-y-6 sm:space-y-10" data-reveal>
-      <!-- CELULAR (< 640px): Selector interactivo 01-04 + 1 sola tarjeta activa (cero bloques apilados) -->
-      <div class="sm:hidden space-y-3">
-        <div class="grid grid-cols-4 gap-2" role="tablist" aria-label="Pasos de trabajo">
-          {processSteps.map((step, i) => (
-            <button
-              type="button"
-              role="tab"
-              data-mobile-step-tab={i}
-              aria-selected={i === 0 ? 'true' : 'false'}
-              class:list={[
-                'min-h-[44px] font-mono-tech text-xs font-bold transition-colors cursor-pointer',
-                i === 0
-                  ? 'bg-slate-950 text-slate-50'
-                  : 'bg-white border border-slate-200 text-slate-800',
-              ]}
-            >
-              {step.num}
-            </button>
-          ))}
-        </div>
-
-        {processSteps.map((step, i) => (
-          <div
-            data-mobile-step-panel={i}
-            class:list={[
-              'bg-white border border-slate-200/80 border-t-2 border-t-brand-500 p-5 space-y-2',
-              i === 0 ? '' : 'hidden',
-            ]}
-          >
-            <div class="flex items-center justify-between">
-              <h3 class="font-display font-semibold text-base text-slate-950">{step.title}</h3>
-              <span class="font-mono-tech text-xs text-slate-400">Paso {step.num}</span>
-            </div>
-            <p class="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
-          </div>
-        ))}
-      </div>
-
-      <!-- TABLET Y COMPUTADOR (>= 640px): 4 tarjetas editoriales espaciosas -->
-      <div class="hidden sm:grid sm:grid-cols-2 gap-7">
-        {processSteps.map((step, i) => (
-          <div
-            class:list={[
-              'bg-white border border-slate-200/70 border-t-2 p-7 space-y-2.5 shadow-[0_6px_24px_-18px_rgba(20,20,20,0.16)]',
-              i === 0 ? 'border-t-brand-500' : 'border-t-slate-950',
-            ]}
-          >
-            <span class="font-mono-tech text-xs font-semibold text-slate-400 block">{step.num}</span>
-            <h3 class="font-display font-semibold text-lg text-slate-950">{step.title}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
-          </div>
-        ))}
-      </div>
-
-      <!-- Ficha Editorial de Averías Prioritarias Diurnas -->
-      <div
-        id="urgencias"
-        class="bg-slate-100/85 border border-slate-200/90 p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 scroll-mt-24"
-      >
-        <div class="space-y-1.5 max-w-[54ch]">
-          <span class="font-mono-tech text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-brand-700 block">
-            Averías prioritarias diurnas
+    <!-- Bento Grid Editorial Asimétrico (5 cols Oficio Local + 7 cols Método, Compromisos y Averías) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" data-reveal>
+      <!-- (A) Columna Izquierda (5 cols): Fotografía Humana de Oficio + Cuidado de Fincas en Barcelona -->
+      <article class="lg:col-span-5 bg-white border border-slate-300/80 overflow-hidden flex flex-col justify-between shadow-[0_14px_34px_-20px_rgba(20,20,20,0.18)]">
+        <figure class="relative h-52 sm:h-72 bg-slate-200 overflow-hidden border-b border-slate-200/80">
+          <img
+            src="/demo/craft-carpinteria.webp"
+            alt="Manos de carpintero de Meleria Grup ajustando parqué de roble y carpintería interior en Barcelona"
+            width="1200"
+            height="750"
+            loading="lazy"
+            class="w-full h-full object-cover block"
+          />
+          <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-slate-950/90 text-slate-50 font-mono-tech text-[10px] uppercase tracking-wider">
+            Oficio propio · {settings.branding.commercialName}
           </span>
-          <h3 class="font-display font-bold text-base sm:text-xl text-slate-950 tabular-nums">
-            {settings.contact.operatingHours.regular} — sin guardia 24h
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Fugas de agua, fallos eléctricos o filtraciones atendidos dentro de nuestra jornada laboral con técnicos propios.
-          </p>
+        </figure>
+
+        <div class="p-5 sm:p-8 flex flex-col gap-3 flex-1 justify-between">
+          <div class="space-y-2.5">
+            <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-brand-700 block">
+              Cuidado de fincas y vecinos
+            </span>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-950">
+              Respeto por cada comunidad
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Protegemos ascensor, peldaños y portería desde el primer día y respetamos los horarios de ruido comunitarios en fincas del Eixample, Gràcia, Badalona y toda el Área Metropolitana.
+            </p>
+          </div>
+
+          <!-- Municipios: Plegable en celular, visible limpio en escritorio -->
+          <details class="sm:hidden border-t border-slate-200/80 pt-3 text-xs text-slate-600">
+            <summary class="min-h-[36px] font-mono-tech uppercase tracking-wider text-slate-800 font-semibold cursor-pointer list-none flex items-center justify-between">
+              <span>Municipios habituales</span>
+              <span>+</span>
+            </summary>
+            <p class="mt-2 leading-relaxed text-slate-500">
+              {settings.contact.coverageCities.join(' · ')} y alrededores.
+            </p>
+          </details>
+
+          <div class="hidden sm:block pt-3 border-t border-slate-200/80 text-xs text-slate-500 leading-relaxed">
+            <span class="font-mono-tech uppercase tracking-wider text-slate-800 font-semibold mr-1.5">
+              Ruta habitual:
+            </span>
+            {settings.contact.coverageCities.join(' · ')}.
+          </div>
+        </div>
+      </article>
+
+      <!-- (B) Columna Derecha (7 cols): Secuencia 01–04 + Compromisos Firmados + Averías Diurnas -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <!-- Secuencia de 4 Pasos (Pestañas interactivas 01-04 en celular < 640px; Cuadrícula 2x2 en sm+) -->
+        <div class="bg-white border border-slate-300/80 p-5 sm:p-8 shadow-[0_14px_34px_-20px_rgba(20,20,20,0.14)]">
+          <!-- CELULAR (< 640px) -->
+          <div class="sm:hidden space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Método en 4 pasos
+              </span>
+              <span class="font-mono-tech text-[11px] text-brand-600">Toca cada fase</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2" role="tablist" aria-label="Pasos de trabajo">
+              {processSteps.map((step, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  data-mobile-step-tab={i}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'min-h-[44px] font-mono-tech text-xs font-bold transition-colors cursor-pointer',
+                    i === 0
+                      ? 'bg-slate-950 text-slate-50'
+                      : 'bg-slate-50 border border-slate-200 text-slate-800',
+                  ]}
+                >
+                  {step.num}
+                </button>
+              ))}
+            </div>
+
+            {processSteps.map((step, i) => (
+              <div
+                data-mobile-step-panel={i}
+                class:list={[
+                  'bg-slate-50 border border-slate-200/80 border-t-2 border-t-brand-500 p-4 space-y-1.5',
+                  i === 0 ? '' : 'hidden',
+                ]}
+              >
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display font-semibold text-base text-slate-950">{step.title}</h3>
+                  <span class="font-mono-tech text-xs text-slate-400">Paso {step.num}</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <!-- TABLET Y COMPUTADOR (>= 640px) -->
+          <div class="hidden sm:grid sm:grid-cols-2 gap-6">
+            {processSteps.map((step, i) => (
+              <div
+                class:list={[
+                  'border-t-2 pt-3.5 space-y-1.5',
+                  i === 0 ? 'border-t-brand-500' : 'border-t-slate-950',
+                ]}
+              >
+                <span class="font-mono-tech text-xs font-semibold text-slate-400 block">{step.num}</span>
+                <h3 class="font-display font-semibold text-base text-slate-950">{step.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <a
-          href={`tel:${settings.contact.phone}`}
-          class="self-start md:self-auto min-h-[44px] inline-flex items-center px-5 py-2.5 bg-slate-950 hover:bg-brand-600 text-slate-50 font-mono-tech text-xs sm:text-sm font-semibold transition-colors flex-shrink-0"
-        >
-          Llamar {settings.contact.phoneDisplay}
-        </a>
-      </div>
+        <!-- Fila Inferior Bento: Compromisos por Escrito (7 cols) + Averías Prioritarias Diurnas (5 cols) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 flex-1">
+          <!-- Compromisos por Escrito de Meleria Grup -->
+          <div class="md:col-span-7 bg-white border border-slate-300/80 p-5 sm:p-7 flex flex-col justify-between gap-4 shadow-[0_14px_34px_-20px_rgba(20,20,20,0.14)]">
+            <div class="space-y-3">
+              <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
+                Compromisos por escrito de {settings.branding.commercialName}
+              </span>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                {writtenCommitments.map((commitment) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 bg-brand-500 mt-2 flex-shrink-0"></span>
+                    <span>{commitment}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
 
-      <!-- Cobertura -->
-      <details class="sm:hidden border-t border-slate-200/80 pt-3 text-xs text-slate-600">
-        <summary class="font-mono-tech uppercase tracking-wider text-slate-800 font-semibold cursor-pointer list-none flex items-center justify-between">
-          <span>Municipios de desplazamiento</span>
-          <span>+</span>
-        </summary>
-        <p class="mt-2 leading-relaxed text-slate-500">
-          {settings.contact.coverageCities.join(' · ')} y municipios cercanos.
-        </p>
-      </details>
+          <!-- Averías Prioritarias Diurnas (#urgencias) -->
+          <div
+            id="urgencias"
+            class="md:col-span-5 bg-slate-100/90 border border-slate-300/85 p-5 sm:p-7 flex flex-col justify-between gap-4 scroll-mt-24"
+          >
+            <div class="space-y-1.5">
+              <span class="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-brand-700 block">
+                Averías prioritarias
+              </span>
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-950 tabular-nums leading-snug">
+                Lunes a sábado, 7:00 a 17:00
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Sin guardia nocturna 24h. Fugas, cortes eléctricos y filtraciones atendidos en jornada laboral.
+              </p>
+            </div>
 
-      <div class="hidden sm:block pt-2 text-xs text-slate-500 leading-relaxed">
-        <span class="font-mono-tech uppercase tracking-wider text-slate-800 font-semibold mr-2">Desplazamiento habitual:</span>
-        {settings.contact.coverageCities.join(' · ')} y municipios cercanos.
+            <a
+              href={`tel:${settings.contact.phone}`}
+              class="w-full min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 bg-slate-950 hover:bg-brand-600 text-slate-50 font-mono-tech text-xs font-semibold transition-colors"
+            >
+              Llamar {settings.contact.phoneDisplay}
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -154,7 +233,7 @@ const processSteps = [
         t.setAttribute('aria-selected', active ? 'true' : 'false');
         t.className = active
           ? 'min-h-[44px] font-mono-tech text-xs font-bold transition-colors cursor-pointer bg-slate-950 text-slate-50'
-          : 'min-h-[44px] font-mono-tech text-xs font-bold transition-colors cursor-pointer bg-white border border-slate-200 text-slate-800';
+          : 'min-h-[44px] font-mono-tech text-xs font-bold transition-colors cursor-pointer bg-slate-50 border border-slate-200 text-slate-800';
       });
       stepPanels.forEach((p, i) => {
         p.classList.toggle('hidden', i !== idx);

@@ -1,27 +1,88 @@
 ---
 import { SERVICES_CATALOG } from '@/data/servicesData';
+
+const TRADE_VISUALS: Record<string, { img: string; note: string; alt: string }> = {
+  fontaneria: {
+    img: '/demo/obra-antes-2.webp',
+    note: 'Redes multicapa y presión',
+    alt: 'Instalación real de tuberías multicapa empotradas en baño de Barcelona',
+  },
+  electricidad: {
+    img: '/demo/craft-electricidad.webp',
+    note: 'Cuadros REBT y boletines',
+    alt: 'Manos de electricista ajustando cuadro eléctrico residencial con protecciones',
+  },
+  pintura: {
+    img: '/demo/craft-alisado.webp',
+    note: 'Acabados lisos y minerales',
+    alt: 'Aplicación de acabado mineral liso en paramento interior de vivienda',
+  },
+  climatizacion: {
+    img: '/demo/hero-barcelona-obra.webp',
+    note: 'Splits y conductos',
+    alt: 'Vivienda reformada en el Eixample con climatización integrada',
+  },
+  pladur: {
+    img: '/demo/obra-antes-1.webp',
+    note: 'Tabiquería seca y aislamiento',
+    alt: 'Perfilería metálica y tabiquería seca en fase de obra en Barcelona',
+  },
+  gotele: {
+    img: '/demo/craft-alisado.webp',
+    note: 'Alisado fino a llana',
+    alt: 'Oficial retirando gotelé y alisando pared con llana inoxidable',
+  },
+  impermeabilizaciones: {
+    img: '/demo/obra-despues-2.webp',
+    note: 'Cubiertas y zonas húmedas',
+    alt: 'Zona húmeda y ducha de obra impermeabilizada con revestimiento pétreo',
+  },
+  'montaje-muebles': {
+    img: '/demo/obra-despues-1.webp',
+    note: 'Cocinas, armarios y anclajes',
+    alt: 'Acabado interior limpio listo para equipamiento y mobiliario a medida',
+  },
+  carpinteria: {
+    img: '/demo/craft-carpinteria.webp',
+    note: 'Parqué, puertas y madera',
+    alt: 'Manos de carpintero encajando lamas de roble junto a marco de puerta',
+  },
+};
+
+const enrichedCatalog = SERVICES_CATALOG.map((service, idx) => {
+  const num = `0${idx + 1}`;
+  const visual = TRADE_VISUALS[service.slug] ?? {
+    img: '/demo/craft-alisado.webp',
+    note: 'Ejecución propia',
+    alt: `Trabajo de ${service.title} por Meleria Grup`,
+  };
+  return { ...service, num, visual };
+});
+
+const firstTrade = enrichedCatalog[0];
 ---
 
 <section id="servicios" class="bg-white py-12 sm:py-24 border-t border-slate-200/60 scroll-mt-20">
   <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12">
-    <!-- VISTA CELULAR (< 1024px): Pestañas horizontales deslizables + 1 sola ficha activa (Cero muro de 9 filas apiladas) -->
+    <!-- VISTA CELULAR (< 1024px): Pestañas horizontales deslizables + 1 sola ficha activa con foto de oficio (cero muro apilado) -->
     <div class="lg:hidden space-y-5" data-reveal>
       <div class="space-y-1.5">
         <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-2.5 block">
           01 / Oficios
         </span>
         <h2 class="font-display font-bold text-2xl text-slate-950 tracking-tight">
-          Nueve especialidades
+          Nueve especialidades,{' '}
+          <span class="font-serif-editorial italic font-normal text-[1.08em]">un solo responsable</span>
         </h2>
       </div>
 
-      <!-- Píldoras horizontales (sin sliders range adentro, cumple paridad táctil) -->
+      <!-- Píldoras horizontales táctiles (sin sliders range adentro, cumple paridad estricta) -->
       <div
         class="flex gap-2 overflow-x-auto no-scrollbar pb-1"
         role="tablist"
         aria-label="Seleccionar especialidad"
       >
-        {SERVICES_CATALOG.map((service, idx) => (
+        {enrichedCatalog.map((service, idx) => (
           <button
             type="button"
             role="tab"
@@ -34,77 +95,126 @@ import { SERVICES_CATALOG } from '@/data/servicesData';
                 : 'bg-slate-50 border border-slate-200 text-slate-800',
             ]}
           >
-            <span class="font-mono-tech opacity-70 mr-1">0{idx + 1}</span>
+            <span class="font-mono-tech opacity-70 mr-1">{service.num}</span>
             {service.title}
           </button>
         ))}
       </div>
 
-      <!-- Una sola tarjeta activa limpia en móvil -->
-      {SERVICES_CATALOG.map((service, idx) => (
+      <!-- Una sola tarjeta activa en celular con cabecera fotográfica de oficio -->
+      {enrichedCatalog.map((service, idx) => (
         <div
           data-mobile-trade-card={service.slug}
           class:list={[
-            'bg-slate-50 border border-slate-200/90 p-5 space-y-4',
+            'bg-slate-50 border border-slate-200/90 overflow-hidden',
             idx === 0 ? '' : 'hidden',
           ]}
         >
-          <div class="flex items-baseline justify-between gap-2">
-            <h3 class="font-display font-bold text-xl text-slate-950">{service.title}</h3>
-            <span class="font-mono-tech text-xs text-slate-400">0{idx + 1} / 0{SERVICES_CATALOG.length}</span>
+          <div class="relative h-36 bg-slate-200 overflow-hidden border-b border-slate-200/80">
+            <img
+              src={service.visual.img}
+              alt={service.visual.alt}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              class="w-full h-full object-cover block"
+            />
+            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 bg-slate-950/90 text-slate-50 font-mono-tech text-[10px] uppercase tracking-wider">
+              {service.visual.note}
+            </span>
           </div>
 
-          <p class="text-sm text-slate-600 leading-relaxed">
-            {service.shortDescription}
-          </p>
-
-          <div class="flex flex-wrap gap-1.5">
-            {service.subservices.slice(0, 3).map((sub) => (
-              <span class="px-2.5 py-1 bg-white border border-slate-200/80 text-xs text-slate-700">
-                {sub}
+          <div class="p-5 space-y-4">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display font-bold text-xl text-slate-950">{service.title}</h3>
+              <span class="font-mono-tech text-xs text-slate-400">
+                {service.num} / 0{enrichedCatalog.length}
               </span>
-            ))}
-          </div>
+            </div>
 
-          <div class="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-3">
-            <a
-              href={`/servicios/${service.slug}`}
-              class="font-mono-tech text-xs text-slate-500 hover:text-slate-950"
-            >
-              Ver ficha
-            </a>
-            <button
-              type="button"
-              data-select-budget-service={service.title}
-              class="text-xs font-bold uppercase tracking-wider text-slate-950 underline decoration-brand-500 decoration-2 underline-offset-4 cursor-pointer"
-            >
-              Solicitar →
-            </button>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              {service.shortDescription}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5">
+              {service.subservices.slice(0, 3).map((sub) => (
+                <span class="px-2.5 py-1 bg-white border border-slate-200/80 text-xs text-slate-700">
+                  {sub}
+                </span>
+              ))}
+            </div>
+
+            <div class="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-3">
+              <a
+                href={`/servicios/${service.slug}`}
+                class="min-h-[40px] inline-flex items-center font-mono-tech text-xs text-slate-600 hover:text-slate-950"
+              >
+                Ver ficha completa
+              </a>
+              <button
+                type="button"
+                data-select-budget-service={service.title}
+                class="min-h-[40px] inline-flex items-center text-xs font-bold uppercase tracking-wider text-slate-950 underline decoration-brand-500 decoration-2 underline-offset-4 cursor-pointer"
+              >
+                Solicitar →
+              </button>
+            </div>
           </div>
         </div>
       ))}
     </div>
 
-    <!-- VISTA COMPUTADOR (>= 1024px): Carril fijo 4 cols + Acordeón editorial 8 cols -->
+    <!-- VISTA COMPUTADOR (>= 1024px): Carril fijo 4 cols con Ventana Fotográfica Viva (21st.dev) + Acordeón Suave 8 cols -->
     <div class="hidden lg:grid lg:grid-cols-12 lg:gap-16 items-start">
-      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4" data-reveal>
-        <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-3 block">
-          01 / Oficios
-        </span>
-        <h2 class="font-display font-bold text-3xl leading-tight text-slate-950 tracking-tight">
-          Nueve especialidades, un solo responsable
-        </h2>
-        <p class="text-[15px] text-slate-600 leading-relaxed">
-          Cada oficio trabaja bajo la misma planificación de obra. Evitamos tiempos muertos entre gremios y presupuestos fragmentados.
-        </p>
+      <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-6" data-reveal>
+        <div class="space-y-3">
+          <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-3 block">
+            01 / Oficios
+          </span>
+          <h2 class="font-display font-bold text-3xl leading-tight text-slate-950 tracking-tight">
+            Nueve especialidades,{' '}
+            <span class="font-serif-editorial italic font-normal text-[1.08em]">un solo responsable</span>
+          </h2>
+          <p class="text-[15px] text-slate-600 leading-relaxed">
+            Pasa el cursor o abre cada especialidad para revisar su alcance técnico y cómo trabaja nuestro equipo en obra.
+          </p>
+        </div>
+
+        <!-- Ventana Contextual Viva de Oficio (21st.dev Interactive Hover Preview) -->
+        <figure class="bg-slate-50 border border-slate-300/80 overflow-hidden shadow-[0_14px_34px_-18px_rgba(20,20,20,0.2)]">
+          <div class="overflow-hidden bg-slate-200 h-56 relative">
+            <img
+              id="trade-preview-img"
+              src={firstTrade.visual.img}
+              alt={firstTrade.visual.alt}
+              width="1200"
+              height="750"
+              class="w-full h-full object-cover block transition-opacity duration-200"
+            />
+          </div>
+          <figcaption class="px-4 py-3.5 flex items-center justify-between gap-3 border-t border-slate-200/80">
+            <span id="trade-preview-title" class="font-display font-semibold text-sm text-slate-950">
+              {firstTrade.num} · {firstTrade.title}
+            </span>
+            <span id="trade-preview-note" class="font-mono-tech text-[11px] text-slate-500 text-right">
+              {firstTrade.visual.note}
+            </span>
+          </figcaption>
+        </figure>
       </div>
 
       <div class="lg:col-span-8" data-reveal>
-        <div class="border-t border-slate-200/80 divide-y divide-slate-200/80">
-          {SERVICES_CATALOG.map((service, idx) => (
+        <div class="border-t border-slate-200/90 divide-y divide-slate-200/90">
+          {enrichedCatalog.map((service, idx) => (
             <div
-              class="trade-accordion-item py-5 px-3.5 -mx-3.5 hover:bg-slate-50/75 transition-colors"
+              class:list={[
+                'trade-accordion-item py-5 px-3.5 -mx-3.5 hover:bg-slate-50/80 transition-colors',
+                idx === 0 ? 'is-open' : '',
+              ]}
               data-service-panel={service.slug}
+              data-preview-num={service.num}
+              data-preview-title={service.title}
+              data-preview-img={service.visual.img}
+              data-preview-alt={service.visual.alt}
+              data-preview-note={service.visual.note}
             >
               <button
                 type="button"
@@ -114,7 +224,7 @@ import { SERVICES_CATALOG } from '@/data/servicesData';
               >
                 <span class="flex items-center gap-6 min-w-0">
                   <span class="font-mono-tech text-xs font-semibold text-slate-400 group-hover:text-brand-600 transition-colors w-6 flex-shrink-0">
-                    0{idx + 1}
+                    {service.num}
                   </span>
                   <span class="font-display font-semibold text-xl text-slate-950 group-hover:text-brand-600 transition-colors truncate">
                     {service.title}
@@ -128,39 +238,37 @@ import { SERVICES_CATALOG } from '@/data/servicesData';
                 </span>
               </button>
 
-              <div
-                data-accordion-body
-                class:list={[
-                  'pt-4 pl-12 space-y-4',
-                  idx === 0 ? '' : 'hidden',
-                ]}
-              >
-                <p class="text-[15px] text-slate-600 leading-relaxed max-w-[58ch]">
-                  {service.shortDescription}
-                </p>
+              <div class="accordion-body">
+                <div class="accordion-inner">
+                  <div class="pt-4 pl-12 space-y-4">
+                    <p class="text-[15px] text-slate-600 leading-relaxed max-w-[58ch]">
+                      {service.shortDescription}
+                    </p>
 
-                <div class="flex flex-wrap gap-2">
-                  {service.subservices.map((sub) => (
-                    <span class="px-3 py-1 bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">
-                      {sub}
-                    </span>
-                  ))}
-                </div>
+                    <div class="flex flex-wrap gap-2">
+                      {service.subservices.map((sub) => (
+                        <span class="px-3 py-1 bg-slate-50 border border-slate-200/90 text-xs font-medium text-slate-700">
+                          {sub}
+                        </span>
+                      ))}
+                    </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <button
-                    type="button"
-                    data-select-budget-service={service.title}
-                    class="text-xs font-bold uppercase tracking-wider text-slate-950 underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-600 transition-colors cursor-pointer"
-                  >
-                    Solicitar {service.title.toLowerCase()} →
-                  </button>
-                  <a
-                    href={`/servicios/${service.slug}`}
-                    class="font-mono-tech text-xs text-slate-500 hover:text-slate-950 transition-colors"
-                  >
-                    Ver ficha completa
-                  </a>
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                      <button
+                        type="button"
+                        data-select-budget-service={service.title}
+                        class="text-xs font-bold uppercase tracking-wider text-slate-950 underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-600 transition-colors cursor-pointer"
+                      >
+                        Solicitar {service.title.toLowerCase()} →
+                      </button>
+                      <a
+                        href={`/servicios/${service.slug}`}
+                        class="font-mono-tech text-xs text-slate-500 hover:text-slate-950 transition-colors"
+                      >
+                        Ver ficha completa
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -176,14 +284,41 @@ import { SERVICES_CATALOG } from '@/data/servicesData';
   const mobilePills = document.querySelectorAll<HTMLButtonElement>('[data-mobile-trade-tab]');
   const mobileCards = document.querySelectorAll<HTMLElement>('[data-mobile-trade-card]');
 
-  function activateMobileTrade(slug: string) {
+  const previewImg = document.getElementById('trade-preview-img') as HTMLImageElement | null;
+  const previewTitle = document.getElementById('trade-preview-title');
+  const previewNote = document.getElementById('trade-preview-note');
+  let currentPreviewSrc = previewImg?.getAttribute('src') || '';
+
+  function updateDesktopPreview(item: HTMLElement) {
+    const num = item.dataset.previewNum || '';
+    const title = item.dataset.previewTitle || '';
+    const src = item.dataset.previewImg || '';
+    const alt = item.dataset.previewAlt || title;
+    const note = item.dataset.previewNote || '';
+
+    if (previewTitle) previewTitle.textContent = `${num} · ${title}`;
+    if (previewNote) previewNote.textContent = note;
+
+    if (previewImg && src && src !== currentPreviewSrc) {
+      currentPreviewSrc = src;
+      previewImg.style.opacity = '0.35';
+      window.setTimeout(() => {
+        if (!previewImg) return;
+        previewImg.src = src;
+        previewImg.alt = alt;
+        previewImg.style.opacity = '1';
+      }, 110);
+    }
+  }
+
+  function activateMobileTrade(slug: string, scrollPill = true) {
     mobilePills.forEach((pill) => {
       const active = pill.dataset.mobileTradeTab === slug;
       pill.setAttribute('aria-selected', active ? 'true' : 'false');
       pill.className = active
         ? 'mobile-trade-pill flex-shrink-0 px-3.5 min-h-[44px] text-xs font-semibold transition-colors cursor-pointer bg-slate-950 text-slate-50 border border-slate-950'
         : 'mobile-trade-pill flex-shrink-0 px-3.5 min-h-[44px] text-xs font-semibold transition-colors cursor-pointer bg-slate-50 border border-slate-200 text-slate-800';
-      if (active) {
+      if (active && scrollPill) {
         pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     });
@@ -194,27 +329,29 @@ import { SERVICES_CATALOG } from '@/data/servicesData';
 
   mobilePills.forEach((pill) => {
     pill.addEventListener('click', () => {
-      if (pill.dataset.mobileTradeTab) activateMobileTrade(pill.dataset.mobileTradeTab);
+      if (pill.dataset.mobileTradeTab) activateMobileTrade(pill.dataset.mobileTradeTab, true);
     });
   });
 
   function activateDesktopTrade(slug: string, toggleIfOpen = false) {
     items.forEach((item) => {
       const btn = item.querySelector<HTMLButtonElement>('[data-service-tab]');
-      const body = item.querySelector<HTMLElement>('[data-accordion-body]');
       const sign = item.querySelector<HTMLElement>('[data-accordion-sign]');
       const isMatch = item.dataset.servicePanel === slug;
-      const isCurrentlyOpen = btn?.getAttribute('aria-expanded') === 'true';
+      const isCurrentlyOpen = item.classList.contains('is-open');
 
       const shouldOpen = isMatch ? (toggleIfOpen ? !isCurrentlyOpen : true) : false;
+      item.classList.toggle('is-open', shouldOpen);
       btn?.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-      body?.classList.toggle('hidden', !shouldOpen);
       if (sign) sign.textContent = shouldOpen ? '−' : '+';
+      if (isMatch) updateDesktopPreview(item);
     });
   }
 
   items.forEach((item) => {
+    item.addEventListener('mouseenter', () => updateDesktopPreview(item));
     const btn = item.querySelector<HTMLButtonElement>('[data-service-tab]');
+    btn?.addEventListener('focus', () => updateDesktopPreview(item));
     btn?.addEventListener('click', () => {
       const slug = btn.dataset.serviceTab;
       if (slug) activateDesktopTrade(slug, true);
@@ -224,7 +361,7 @@ import { SERVICES_CATALOG } from '@/data/servicesData';
   window.addEventListener('meleria:open-service', (e: Event) => {
     const slug = (e as CustomEvent<string>).detail;
     if (!slug) return;
-    activateMobileTrade(slug);
+    activateMobileTrade(slug, false);
     activateDesktopTrade(slug, false);
     const section = document.getElementById('servicios');
     section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
