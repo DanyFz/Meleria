@@ -4,34 +4,66 @@ import { SERVICES_CATALOG } from '@/data/servicesData';
 
 const settings = await getSiteSettings();
 const currentYear = new Date().getFullYear();
+const waUrl = `https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.general)}`;
 ---
 
-<footer class="bg-slate-950 text-slate-300 pt-14 pb-8 border-t border-slate-800 overflow-hidden">
-  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/10 text-sm">
-      <div class="md:col-span-5 space-y-2">
-        <span class="font-display font-semibold text-base text-slate-50 block">
-          {settings.branding.commercialName}
-        </span>
-        <p class="text-slate-400 max-w-[40ch] leading-relaxed">
-          {settings.branding.subSlogan}.
+<footer class="bg-slate-950 text-slate-300 pt-14 sm:pt-16 pb-24 lg:pb-8 border-t border-white/10 overflow-hidden">
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 sm:pb-12 border-b border-white/10 text-sm">
+      <!-- Marca y Eslogan -->
+      <div class="sm:col-span-2 lg:col-span-4 space-y-3">
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <img
+            src="/brand/icon-orange.webp"
+            alt={`Isotipo ${settings.branding.commercialName}`}
+            width="24"
+            height="24"
+            loading="lazy"
+            class="w-6 h-6 object-contain"
+          />
+          <span class="font-display font-bold text-base text-slate-50">
+            {settings.branding.commercialName}
+          </span>
+        </a>
+        <p class="text-slate-400 max-w-[36ch] leading-relaxed text-xs sm:text-sm">
+          {settings.branding.slogan}. {settings.branding.subSlogan}.
         </p>
       </div>
 
-      <div class="md:col-span-4 space-y-1.5">
+      <!-- Navegación -->
+      <div class="lg:col-span-2 space-y-2 text-xs sm:text-sm">
         <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-500 block">
-          Contacto
+          Secciones
         </span>
-        <a href={`tel:${settings.contact.phone}`} class="font-mono-tech font-semibold text-brand-400 hover:underline block">
-          {settings.contact.phoneDisplay}
-        </a>
-        <span class="text-slate-300 block tabular-nums">{settings.contact.operatingHours.regular}</span>
-        <span class="text-slate-500 block">{settings.branding.serviceArea}</span>
+        <ul class="space-y-1.5 text-slate-400">
+          <li><a href="/#servicios" class="hover:text-slate-50 transition-colors">Oficios</a></li>
+          <li><a href="/#trabajos" class="hover:text-slate-50 transition-colors">Antes y Después</a></li>
+          <li><a href="/#conoce-meleria" class="hover:text-slate-50 transition-colors">Método</a></li>
+          <li><a href="/#presupuesto" class="hover:text-slate-50 transition-colors">Presupuesto</a></li>
+        </ul>
       </div>
 
-      <div class="md:col-span-3 space-y-1.5">
+      <!-- Contacto Completo -->
+      <div class="lg:col-span-3 space-y-1.5 text-xs sm:text-sm">
         <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-500 block">
-          Oficios
+          Contacto directo
+        </span>
+        <a href={`tel:${settings.contact.phone}`} class="font-mono-tech font-bold text-brand-400 hover:underline block">
+          {settings.contact.phoneDisplay}
+        </a>
+        <a href={waUrl} target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-brand-400 underline underline-offset-2 block">
+          WhatsApp directo ↗
+        </a>
+        <a href={`mailto:${settings.contact.email}`} class="text-slate-400 hover:text-slate-200 break-all block">
+          {settings.contact.email}
+        </a>
+        <span class="text-slate-500 block tabular-nums pt-0.5">{settings.contact.operatingHours.regular}</span>
+      </div>
+
+      <!-- Oficios -->
+      <div class="sm:col-span-2 lg:col-span-3 space-y-1.5">
+        <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-500 block">
+          Oficios en {settings.branding.serviceArea}
         </span>
         <p class="text-slate-400 text-xs leading-relaxed">
           {SERVICES_CATALOG.map((s, i) => (
@@ -46,7 +78,7 @@ const currentYear = new Date().getFullYear();
 
     <div class="py-5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500 border-b border-white/10">
       <p>
-        &copy; {currentYear} {settings.branding.commercialName} — Seguro de Responsabilidad Civil activo y garantía legal.
+        &copy; {currentYear} {settings.branding.commercialName} — Seguro de Responsabilidad Civil activo y garantía legal vigente.
       </p>
       <div class="flex flex-wrap items-center gap-5">
         <a href="/legal/aviso-legal" class="hover:text-slate-200 transition-colors">Aviso Legal</a>
@@ -57,7 +89,7 @@ const currentYear = new Date().getFullYear();
     </div>
 
     <!-- Monumental Architectural Wordmark -->
-    <div class="pt-8 select-none" aria-hidden="true">
+    <div class="pt-7 sm:pt-8 select-none" aria-hidden="true">
       <div class="font-display font-extrabold text-[11vw] xl:text-[134px] leading-[0.88] tracking-tighter text-slate-50 text-center uppercase whitespace-nowrap">
         {settings.branding.commercialName}
       </div>

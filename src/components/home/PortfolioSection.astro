@@ -27,26 +27,50 @@ const displayedProjects = typeof limit === 'number' ? projects.slice(0, limit) :
 {showViewAllLink ? (
   <section
     id="trabajos"
-    class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200 scroll-mt-20"
+    class="bg-slate-950 text-slate-50 py-14 sm:py-26 scroll-mt-24"
     data-portfolio-root
   >
-    <!-- Carril Izquierdo Sticky (4 cols): Índice de Obras -->
-    <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10">
-      <div class="lg:sticky lg:top-28 space-y-6">
-        <div class="space-y-3">
-          <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-2.5 block">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 items-start">
+      <!-- Carril Izquierdo Sticky sobre Galería Carbón -->
+      <div class="lg:col-span-4 lg:sticky lg:top-32 space-y-5 sm:space-y-7" data-reveal>
+        <div class="space-y-2.5 sm:space-y-3">
+          <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-brand-400 border-l-2 border-brand-500 pl-3 block">
             02 / Antes y Después
           </span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight text-slate-950 tracking-tight">
-            Obra ejecutada
+          <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight text-slate-50 tracking-tight">
+            Obra real ejecutada en Barcelona
           </h2>
-          <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-            Desliza sobre la imagen para ver el estado inicial en obra y el acabado final entregado por Meleria Grup.
+          <p class="text-xs sm:text-[15px] text-slate-400 leading-relaxed">
+            Desliza sobre la foto para comparar el estado en obra con el acabado final.
           </p>
         </div>
 
+        <!-- MÓVIL: Pestañas compactas en 1 sola fila (evita apilar 3 tarjetas grandes antes de la foto) -->
         {displayedProjects.length > 1 && (
-          <div class="border-t border-slate-200 divide-y divide-slate-200 text-sm" role="tablist" aria-label="Seleccionar obra">
+          <div class="grid grid-cols-3 lg:hidden gap-1.5" role="tablist" aria-label="Seleccionar obra en móvil">
+            {displayedProjects.map((proj, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-mobile-proj-tab={idx}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'min-h-[42px] px-2 py-2 border text-center transition-colors cursor-pointer',
+                  idx === 0
+                    ? 'bg-slate-900 border-brand-500 text-slate-50 font-semibold'
+                    : 'bg-slate-900/40 border-white/10 text-slate-400',
+                ]}
+              >
+                <span class="block font-mono-tech text-[10px] text-brand-400">0{idx + 1}</span>
+                <span class="block text-xs truncate">{proj.city.split(',')[0]}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        <!-- ESCRITORIO: Tarjetas completas en el carril fijo izquierdo -->
+        {displayedProjects.length > 1 && (
+          <div class="hidden lg:flex flex-col gap-3" role="tablist" aria-label="Seleccionar obra">
             {displayedProjects.map((proj, idx) => (
               <button
                 type="button"
@@ -54,146 +78,168 @@ const displayedProjects = typeof limit === 'number' ? projects.slice(0, limit) :
                 data-spotlight-tab={idx}
                 aria-selected={idx === 0 ? 'true' : 'false'}
                 class:list={[
-                  'spotlight-tab w-full py-3.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer',
+                  'spotlight-tab text-left p-5 border transition-colors cursor-pointer flex flex-col gap-1',
                   idx === 0
-                    ? 'font-semibold text-slate-950'
-                    : 'text-slate-500 hover:text-slate-950',
+                    ? 'bg-slate-900 border-brand-500'
+                    : 'bg-slate-900/45 border-white/10 hover:border-white/30',
                 ]}
               >
-                <span class="truncate">
-                  <span class="font-mono-tech text-xs mr-2">0{idx + 1}</span>
-                  {proj.city}
-                </span>
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    data-tab-meta
+                    class:list={[
+                      'font-mono-tech text-xs font-medium',
+                      idx === 0 ? 'text-brand-400' : 'text-slate-400',
+                    ]}
+                  >
+                    0{idx + 1} · {proj.city}
+                  </span>
+                  <span class="font-mono-tech text-[11px] text-slate-500">{proj.duration}</span>
+                </div>
                 <span
-                  data-tab-dot
+                  data-tab-title
                   class:list={[
-                    'w-2 h-2 flex-shrink-0 transition-colors',
-                    idx === 0 ? 'bg-brand-500' : 'bg-transparent',
+                    'font-display font-semibold text-base leading-snug',
+                    idx === 0 ? 'text-slate-50' : 'text-slate-300',
                   ]}
-                ></span>
+                >
+                  {proj.title}
+                </span>
               </button>
             ))}
           </div>
         )}
 
-        <div class="pt-2">
+        <div class="hidden lg:block">
           <a
             href="/trabajos"
-            class="font-mono-tech text-xs uppercase tracking-wider text-slate-600 hover:text-slate-950 underline underline-offset-4 transition-colors"
+            class="font-mono-tech text-xs uppercase tracking-wider text-slate-400 hover:text-slate-50 underline underline-offset-4 transition-colors"
           >
-            Ver todas las obras →
+            Ver galería completa →
           </a>
         </div>
       </div>
-    </div>
 
-    <!-- Escenario Derecho (8 cols): Comparador Fotográfico Real Antes / Después -->
-    <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12">
-      {displayedProjects.map((proj, idx) => (
-        <article
-          data-spotlight-panel={idx}
-          class:list={[
-            'spotlight-panel space-y-6',
-            idx === 0 ? '' : 'hidden',
-          ]}
-        >
-          {proj.imageBeforeUrl ? (
-            <div class="before-after-slider" data-ba-slider>
-              <div class="relative w-full h-[260px] sm:h-[380px] lg:h-[450px] border border-slate-300 overflow-hidden select-none bg-slate-200">
+      <!-- Escenario Derecho (8 cols): Galería Monográfica Antes / Después -->
+      <div class="lg:col-span-8" data-reveal>
+        {displayedProjects.map((proj, idx) => (
+          <article
+            data-spotlight-panel={idx}
+            class:list={[
+              'spotlight-panel space-y-4 sm:space-y-5',
+              idx === 0 ? '' : 'hidden',
+            ]}
+          >
+            {proj.imageBeforeUrl ? (
+              <div class="before-after-slider" data-ba-slider>
+                <div class="relative w-full h-[240px] sm:h-[400px] lg:h-[500px] border border-white/15 overflow-hidden select-none bg-slate-900 shadow-2xl">
+                  <img
+                    src={proj.imageAfterUrl}
+                    alt={`Después: ${proj.title}`}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                  />
+                  <span class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 px-2.5 py-1 bg-slate-950/90 border border-white/15 text-slate-50 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider pointer-events-none">
+                    Después
+                  </span>
+
+                  <div
+                    data-ba-before
+                    class="absolute inset-0 pointer-events-none"
+                    style="clip-path: inset(0 50% 0 0);"
+                  >
+                    <img
+                      src={proj.imageBeforeUrl}
+                      alt={`Antes: ${proj.title}`}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      class="w-full h-full object-cover"
+                    />
+                    <span class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 px-2.5 py-1 bg-slate-50 text-slate-950 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider">
+                      Antes
+                    </span>
+                  </div>
+
+                  <div
+                    data-ba-divider
+                    class="absolute top-0 bottom-0 w-0.5 bg-brand-500 pointer-events-none"
+                    style="left: 50%;"
+                  >
+                    <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-brand-500 text-white font-bold text-xs flex items-center justify-center shadow-xl">
+                      ↔
+                    </div>
+                  </div>
+
+                  <input
+                    id={`ba-range-${proj.id}`}
+                    type="range"
+                    min="5"
+                    max="95"
+                    value="50"
+                    data-ba-input
+                    aria-label={`Comparar antes y después: ${proj.title}`}
+                    class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div class="relative w-full h-[240px] sm:h-[400px] lg:h-[500px] border border-white/15 overflow-hidden bg-slate-900">
                 <img
                   src={proj.imageAfterUrl}
-                  alt={`Después: ${proj.title}`}
+                  alt={proj.title}
                   loading={idx === 0 ? 'eager' : 'lazy'}
-                  class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                  class="w-full h-full object-cover"
                 />
-                <span class="absolute bottom-4 right-4 px-2.5 py-1 bg-slate-950 text-slate-50 font-mono-tech text-[11px] uppercase tracking-wider pointer-events-none">
-                  Después
-                </span>
+              </div>
+            )}
 
-                <div
-                  data-ba-before
-                  class="absolute inset-0 pointer-events-none"
-                  style="clip-path: inset(0 50% 0 0);"
-                >
-                  <img
-                    src={proj.imageBeforeUrl}
-                    alt={`Antes: ${proj.title}`}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    class="w-full h-full object-cover"
-                  />
-                  <span class="absolute bottom-4 left-4 px-2.5 py-1 bg-slate-50 border border-slate-300 text-slate-950 font-mono-tech text-[11px] uppercase tracking-wider">
-                    Antes
+            <!-- Título en móvil + Píldoras Técnicas -->
+            <div class="space-y-3">
+              <h3 class="lg:hidden font-display font-semibold text-base text-slate-50">
+                {proj.title}
+              </h3>
+              <p class="text-xs sm:text-[15px] text-slate-300 leading-relaxed max-w-[64ch]">
+                {proj.description}
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+                <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs">
+                  <span class="px-2.5 py-1 bg-slate-900 border border-white/10 font-semibold text-slate-100">
+                    {proj.city} · {proj.duration}
+                  </span>
+                  <span class="px-2.5 py-1 bg-slate-900 border border-white/10 text-slate-300">
+                    {proj.servicesIncluded.join(' · ')}
                   </span>
                 </div>
 
-                <div
-                  data-ba-divider
-                  class="absolute top-0 bottom-0 w-0.5 bg-brand-500 pointer-events-none"
-                  style="left: 50%;"
+                <a
+                  href="#presupuesto"
+                  class="text-xs font-bold uppercase tracking-wider text-brand-400 hover:text-brand-300 underline underline-offset-4 transition-colors"
                 >
-                  <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 bg-brand-500 text-slate-950 font-bold text-xs flex items-center justify-center shadow-md">
-                    ↔
-                  </div>
-                </div>
-
-                <input
-                  id={`ba-range-${proj.id}`}
-                  type="range"
-                  min="5"
-                  max="95"
-                  value="50"
-                  data-ba-input
-                  aria-label={`Comparar antes y después: ${proj.title}`}
-                  class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0"
-                />
+                  Valorar obra similar →
+                </a>
               </div>
             </div>
-          ) : (
-            <div class="relative w-full h-[260px] sm:h-[380px] lg:h-[450px] border border-slate-300 overflow-hidden bg-slate-200">
-              <img
-                src={proj.imageAfterUrl}
-                alt={proj.title}
-                loading={idx === 0 ? 'eager' : 'lazy'}
-                class="w-full h-full object-cover"
-              />
-            </div>
-          )}
-
-          <!-- Ficha Inferior de 3 Celdas con Hairlines -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 border border-slate-200 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-white text-sm">
-            <div class="p-4 sm:p-5 flex flex-col gap-1">
-              <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Intervención</span>
-              <span class="font-semibold text-slate-950">{proj.title}</span>
-            </div>
-            <div class="p-4 sm:p-5 flex flex-col gap-1">
-              <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Ubicación y plazo</span>
-              <span class="font-medium text-slate-900">{proj.city} · {proj.duration}</span>
-            </div>
-            <div class="p-4 sm:p-5 flex flex-col gap-1">
-              <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Oficios ejecutados</span>
-              <span class="font-medium text-slate-800">{proj.servicesIncluded.join(' · ')}</span>
-            </div>
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 ) : (
-  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="py-12 sm:py-16 max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       {displayedProjects.map((proj, idx) => (
-        <article class="bg-white border border-slate-200 flex flex-col">
+        <article class="bg-white border border-slate-200/80 flex flex-col shadow-sm">
           {proj.imageBeforeUrl ? (
             <div class="before-after-slider" data-ba-slider>
               <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden select-none">
                 <img src={proj.imageAfterUrl} alt={`Después: ${proj.title}`} loading="lazy" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
-                <span class="absolute bottom-3 right-3 px-2 py-0.5 bg-slate-950 text-slate-50 font-mono-tech text-[11px] uppercase pointer-events-none">Después</span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-0.5 bg-slate-950 text-slate-50 font-mono-tech text-[11px] uppercase pointer-events-none">Después</span>
                 <div data-ba-before class="absolute inset-0 pointer-events-none" style="clip-path: inset(0 50% 0 0);">
                   <img src={proj.imageBeforeUrl} alt={`Antes: ${proj.title}`} loading="lazy" class="w-full h-full object-cover" />
-                  <span class="absolute bottom-3 left-3 px-2 py-0.5 bg-slate-50 text-slate-950 font-mono-tech text-[11px] uppercase">Antes</span>
+                  <span class="absolute bottom-3 left-3 px-2.5 py-0.5 bg-slate-50 text-slate-950 font-mono-tech text-[11px] uppercase">Antes</span>
                 </div>
                 <div data-ba-divider class="absolute top-0 bottom-0 w-0.5 bg-brand-500 pointer-events-none" style="left: 50%;">
-                  <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 bg-brand-500 text-slate-950 font-bold text-xs flex items-center justify-center">↔</div>
+                  <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 bg-brand-500 text-white font-bold text-xs flex items-center justify-center">↔</div>
                 </div>
                 <input type="range" min="5" max="95" value="50" data-ba-input aria-label={`Comparar ${proj.title}`} class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0" />
               </div>
@@ -203,8 +249,11 @@ const displayedProjects = typeof limit === 'number' ? projects.slice(0, limit) :
               <img src={proj.imageAfterUrl} alt={proj.title} loading="lazy" class="w-full h-full object-cover" />
             </div>
           )}
-          <div class="p-6 space-y-2">
-            <span class="font-mono-tech text-xs text-slate-500">0{idx + 1} · {proj.city} ({proj.duration})</span>
+          <div class="p-5 sm:p-6 space-y-2">
+            <div class="flex items-center justify-between font-mono-tech text-xs text-slate-500">
+              <span class="text-brand-600 font-semibold">0{idx + 1} · {proj.city}</span>
+              <span>{proj.duration}</span>
+            </div>
             <h3 class="font-display font-bold text-lg text-slate-950">{proj.title}</h3>
             <p class="text-sm text-slate-600 leading-relaxed">{proj.description}</p>
           </div>
@@ -232,27 +281,47 @@ const displayedProjects = typeof limit === 'number' ? projects.slice(0, limit) :
 
   document.querySelectorAll<HTMLElement>('[data-portfolio-root]').forEach((root) => {
     const panels = root.querySelectorAll<HTMLElement>('[data-spotlight-panel]');
-    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-spotlight-tab]');
+    const desktopTabs = root.querySelectorAll<HTMLButtonElement>('[data-spotlight-tab]');
+    const mobileTabs = root.querySelectorAll<HTMLButtonElement>('[data-mobile-proj-tab]');
     if (panels.length <= 1) return;
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const targetIdx = Number(tab.dataset.spotlightTab || 0);
-        panels.forEach((p, i) => p.classList.toggle('hidden', i !== targetIdx));
-        tabs.forEach((t, i) => {
-          const active = i === targetIdx;
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-          t.className = active
-            ? 'spotlight-tab w-full py-3.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer font-semibold text-slate-950'
-            : 'spotlight-tab w-full py-3.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer text-slate-500 hover:text-slate-950';
-          const dot = t.querySelector('[data-tab-dot]');
-          if (dot) {
-            dot.className = active
-              ? 'w-2 h-2 flex-shrink-0 transition-colors bg-brand-500'
-              : 'w-2 h-2 flex-shrink-0 transition-colors bg-transparent';
-          }
-        });
+    function selectProject(targetIdx: number) {
+      panels.forEach((p, i) => p.classList.toggle('hidden', i !== targetIdx));
+
+      desktopTabs.forEach((t, i) => {
+        const active = i === targetIdx;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.className = active
+          ? 'spotlight-tab text-left p-5 border transition-colors cursor-pointer flex flex-col gap-1 bg-slate-900 border-brand-500'
+          : 'spotlight-tab text-left p-5 border transition-colors cursor-pointer flex flex-col gap-1 bg-slate-900/45 border-white/10 hover:border-white/30';
+        const meta = t.querySelector('[data-tab-meta]');
+        const title = t.querySelector('[data-tab-title]');
+        if (meta) {
+          meta.className = active
+            ? 'font-mono-tech text-xs font-medium text-brand-400'
+            : 'font-mono-tech text-xs font-medium text-slate-400';
+        }
+        if (title) {
+          title.className = active
+            ? 'font-display font-semibold text-base leading-snug text-slate-50'
+            : 'font-display font-semibold text-base leading-snug text-slate-300';
+        }
       });
+
+      mobileTabs.forEach((t, i) => {
+        const active = i === targetIdx;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.className = active
+          ? 'min-h-[42px] px-2 py-2 border text-center transition-colors cursor-pointer bg-slate-900 border-brand-500 text-slate-50 font-semibold'
+          : 'min-h-[42px] px-2 py-2 border text-center transition-colors cursor-pointer bg-slate-900/40 border-white/10 text-slate-400';
+      });
+    }
+
+    desktopTabs.forEach((tab) => {
+      tab.addEventListener('click', () => selectProject(Number(tab.dataset.spotlightTab || 0)));
+    });
+    mobileTabs.forEach((tab) => {
+      tab.addEventListener('click', () => selectProject(Number(tab.dataset.mobileProjTab || 0)));
     });
   });
 </script>

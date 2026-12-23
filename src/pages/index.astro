@@ -9,20 +9,18 @@ import { SHOW_PORTFOLIO_PUBLICLY } from '@/config/businessInfo';
 ---
 
 <Layout>
-  <div class="max-w-[1360px] mx-auto lg:border-x border-slate-200">
-    <!-- 00 · Editorial Hero & Metadata Strip -->
-    <Hero />
+  <!-- 00 · Editorial Hero (Warm Paper #f6f3ee) -->
+  <Hero />
 
-    <!-- 01 · Oficios (Sticky 4-col rail + 8-col hairline index) -->
-    <ServicesSection />
+  <!-- 01 · Oficios (Pure Alabaster #ffffff) -->
+  <ServicesSection />
 
-    <!-- 02 · Antes y Después en Obra (Sticky 4-col project rail + 8-col comparison stage) -->
-    {SHOW_PORTFOLIO_PUBLICLY && <PortfolioSection limit={3} />}
+  <!-- 02 · Antes y Después en Obra (Deep Charcoal Monograph Stage #141414) -->
+  {SHOW_PORTFOLIO_PUBLICLY && <PortfolioSection limit={3} />}
 
-    <!-- 03 · Cómo trabajamos, garantías y averías diurnas -->
-    <CompanyHubSection />
+  <!-- 03 · Cómo trabajamos y averías diurnas (Warm Paper #f6f3ee) -->
+  <CompanyHubSection />
 
-    <!-- 04 · Presupuesto directo + Preguntas frecuentes -->
-    <BudgetForm includeFaqs={true} />
-  </div>
+  <!-- 04 · Presupuesto directo + Preguntas frecuentes (Pure Alabaster #ffffff) -->
+  <BudgetForm includeFaqs={true} />
 </Layout>

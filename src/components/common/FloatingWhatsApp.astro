@@ -6,15 +6,13 @@ const settings = await getSiteSettings();
 const whatsappUrl = `https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.general)}`;
 ---
 
-<div class="hidden lg:flex fixed bottom-6 right-6 z-50">
-  <a
-    href={whatsappUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Contactar por WhatsApp"
-    class="flex items-center gap-2.5 px-4 py-3 bg-slate-950 hover:bg-slate-900 text-slate-50 border border-white/15 hover:border-emerald-500/60 border-b-2 border-b-emerald-500 shadow-xl transition-colors"
-  >
-    <Icon name="whatsapp" class="w-5 h-5 text-emerald-400 flex-shrink-0" size={20} />
-    <span class="text-xs font-semibold uppercase tracking-[0.14em]">WhatsApp</span>
-  </a>
-</div>
+<a
+  href={whatsappUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Escribir por WhatsApp a Meleria Grup"
+  class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-40 h-11 px-4 bg-slate-950 hover:bg-slate-900 text-slate-50 border border-white/15 hover:border-brand-500 shadow-[0_12px_30px_rgba(20,20,20,0.32)] flex items-center gap-2.5 text-xs font-semibold transition-all hover:-translate-y-0.5"
+>
+  <Icon name="whatsapp" class="w-4 h-4 text-emerald-400 flex-shrink-0" size={16} />
+  <span>WhatsApp</span>
+</a>

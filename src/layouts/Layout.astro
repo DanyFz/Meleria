@@ -3,6 +3,7 @@ import '@/styles/design-tokens.css';
 import { getSiteSettings } from '@/lib/store';
 import Header from '@/components/common/Header.astro';
 import Footer from '@/components/common/Footer.astro';
+import FloatingWhatsApp from '@/components/common/FloatingWhatsApp.astro';
 import MobileBottomNav from '@/components/common/MobileBottomNav.astro';
 import CookieBanner from '@/components/common/CookieBanner.astro';
 
@@ -96,6 +97,7 @@ const schemaOrgData = {
       <slot />
     </main>
     <Footer />
+    <FloatingWhatsApp />
     <MobileBottomNav />
     <CookieBanner />
 

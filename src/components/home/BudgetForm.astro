@@ -11,6 +11,7 @@ interface Props {
 
 const { preselectedService, includeFaqs = true } = Astro.props;
 const settings = await getSiteSettings();
+const waUrl = `https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.budget)}`;
 
 const faqSchema = includeFaqs
   ? {
@@ -28,39 +29,66 @@ const faqSchema = includeFaqs
   : null;
 ---
 
-<section id="presupuesto" class="grid grid-cols-1 lg:grid-cols-12 scroll-mt-20">
+<section id="presupuesto" class="bg-white py-12 sm:py-26 scroll-mt-24">
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
-  <!-- Carril Izquierdo Sticky (4 cols): Contacto Directo Sobrio -->
-  <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10">
-    <div class="lg:sticky lg:top-28 space-y-8">
-      <div class="space-y-3">
-        <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-2.5 block">
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-16 items-start">
+    <!-- Carril Izquierdo Sticky (4 cols) -->
+    <div class="lg:col-span-4 lg:sticky lg:top-32 space-y-5 sm:space-y-8" data-reveal>
+      <div class="space-y-2.5 sm:space-y-3">
+        <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-3 block">
           04 / Presupuesto
         </span>
         <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight text-slate-950 tracking-tight">
-          Contacto directo
+          Hablemos de tu obra
         </h2>
-        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-          Cuéntanos qué quieres hacer y te respondemos en el día dentro de nuestro horario.
+        <p class="text-xs sm:text-[15px] text-slate-600 leading-relaxed">
+          Cuéntanos qué necesitas resolver y te respondemos en el día dentro de nuestro horario.
         </p>
       </div>
 
-      <dl class="border-t border-slate-200 divide-y divide-slate-200 text-sm">
-        <div class="py-3.5 flex flex-col gap-1">
-          <dt class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Teléfono</dt>
+      <!-- MÓVIL: Ficha compacta 2x2 con Teléfono, WhatsApp, Correo y Horario -->
+      <div class="grid grid-cols-2 gap-3 lg:hidden bg-slate-50 border border-slate-200/90 p-4 text-xs">
+        <div class="space-y-0.5">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-slate-400 block">Teléfono</span>
+          <a href={`tel:${settings.contact.phone}`} class="font-mono-tech font-bold text-slate-950 underline">
+            {settings.contact.phoneDisplay}
+          </a>
+        </div>
+        <div class="space-y-0.5">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-slate-400 block">WhatsApp</span>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 underline">
+            Escribir →
+          </a>
+        </div>
+        <div class="space-y-0.5">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-slate-400 block">Correo</span>
+          <a href={`mailto:${settings.contact.email}`} class="text-slate-800 truncate block">
+            {settings.contact.email}
+          </a>
+        </div>
+        <div class="space-y-0.5">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-slate-400 block">Horario</span>
+          <span class="text-slate-800 tabular-nums block">L–S, 7:00 a 17:00</span>
+        </div>
+      </div>
+
+      <!-- ESCRITORIO: Ficha completa en el carril fijo izquierdo -->
+      <dl class="hidden lg:block border-t border-slate-200/80 divide-y divide-slate-200/80 text-sm">
+        <div class="py-4 flex flex-col gap-1">
+          <dt class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Teléfono directo</dt>
           <dd>
-            <a href={`tel:${settings.contact.phone}`} class="font-mono-tech font-semibold text-slate-950 hover:underline underline-offset-4">
+            <a href={`tel:${settings.contact.phone}`} class="font-mono-tech font-semibold text-slate-950 hover:text-brand-600 transition-colors">
               {settings.contact.phoneDisplay}
             </a>
           </dd>
         </div>
 
-        <div class="py-3.5 flex flex-col gap-1">
-          <dt class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Mensaje directo</dt>
+        <div class="py-4 flex flex-col gap-1">
+          <dt class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">WhatsApp</dt>
           <dd>
             <a
-              href={`https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(settings.whatsappTemplates.budget)}`}
+              href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="font-medium text-slate-950 underline underline-offset-4 hover:text-brand-600 transition-colors"
@@ -70,7 +98,7 @@ const faqSchema = includeFaqs
           </dd>
         </div>
 
-        <div class="py-3.5 flex flex-col gap-1">
+        <div class="py-4 flex flex-col gap-1">
           <dt class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Correo</dt>
           <dd>
             <a href={`mailto:${settings.contact.email}`} class="text-slate-700 hover:text-slate-950 break-all">
@@ -79,234 +107,251 @@ const faqSchema = includeFaqs
           </dd>
         </div>
 
-        <div class="py-3.5 flex flex-col gap-1">
+        <div class="py-4 flex flex-col gap-1">
           <dt class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">Horario</dt>
           <dd class="text-slate-900 tabular-nums">{settings.contact.operatingHours.regular}</dd>
         </div>
       </dl>
     </div>
-  </div>
 
-  <!-- Escenario Derecho (8 cols): Formulario Arquitectónico de 1 Vista + FAQ -->
-  <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12 space-y-14">
-    <div class="bg-white border border-slate-200 p-6 sm:p-8">
-      <form id="budget-form" enctype="multipart/form-data" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div class="hidden" aria-hidden="true">
-          <label for="honeypot_url">No rellenes este campo</label>
-          <input type="text" id="honeypot_url" name="honeypot_url" tabindex="-1" autocomplete="off" />
-        </div>
-        <input type="hidden" id="form_started_at" name="form_started_at" value="" />
-
-        <div>
-          <label for="fullName" class="block text-xs font-semibold text-slate-900 mb-1.5">
-            Nombre o comunidad *
-          </label>
-          <input
-            type="text"
-            id="fullName"
-            name="fullName"
-            required
-            placeholder="Ej. Laura Puig / C.P. Mallorca"
-            class="w-full h-11 px-3.5 bg-slate-50 border border-slate-300 text-sm text-slate-950 focus:bg-white focus:border-slate-950 outline-none"
-          />
-        </div>
-
-        <div>
-          <label for="phoneNumber" class="block text-xs font-semibold text-slate-900 mb-1.5">
-            Teléfono *
-          </label>
-          <input
-            type="tel"
-            id="phoneNumber"
-            name="phoneNumber"
-            required
-            placeholder="600 000 000"
-            pattern="[0-9+ ()-]{9,18}"
-            class="w-full h-11 px-3.5 bg-slate-50 border border-slate-300 text-sm text-slate-950 font-mono-tech focus:bg-white focus:border-slate-950 outline-none"
-          />
-        </div>
-
-        <div>
-          <label for="serviceCategory" class="block text-xs font-semibold text-slate-900 mb-1.5">
-            Oficio principal *
-          </label>
-          <select
-            id="serviceCategory"
-            name="serviceCategory"
-            required
-            class="w-full h-11 px-3.5 bg-slate-50 border border-slate-300 text-sm text-slate-950 focus:bg-white focus:border-slate-950 outline-none"
-          >
-            <option value="" disabled selected={!preselectedService}>
-              Selecciona un oficio...
-            </option>
-            {SERVICES_CATALOG.map((serv, i) => (
-              <option value={serv.title} selected={preselectedService === serv.title}>
-                0{i + 1} · {serv.title}
-              </option>
-            ))}
-            <option value="Avería urgente / Reparación prioritaria">
-              Avería prioritaria
-            </option>
-          </select>
-        </div>
-
-        <div>
-          <label for="locationCity" class="block text-xs font-semibold text-slate-900 mb-1.5">
-            Municipio o barrio *
-          </label>
-          <select
-            id="locationCity"
-            name="locationCity"
-            required
-            class="w-full h-11 px-3.5 bg-slate-50 border border-slate-300 text-sm text-slate-950 focus:bg-white focus:border-slate-950 outline-none"
-          >
-            <option value="" disabled selected>Selecciona zona...</option>
-            {settings.contact.coverageCities.map((city) => (
-              <option value={city}>{city}</option>
-            ))}
-            <option value="Otra localidad (Barcelona)">Otra localidad cercana</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="clientType" class="block text-xs font-semibold text-slate-900 mb-1.5">
-            Tipo de inmueble
-          </label>
-          <select
-            id="clientType"
-            name="clientType"
-            class="w-full h-11 px-3.5 bg-slate-50 border border-slate-300 text-sm text-slate-950 focus:bg-white focus:border-slate-950 outline-none"
-          >
-            <option value="particular">Vivienda particular</option>
-            <option value="comunidad">Comunidad de propietarios</option>
-            <option value="empresa">Local u oficina</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="email" class="block text-xs font-semibold text-slate-900 mb-1.5">
-            Correo (opcional)
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="tu@correo.com"
-            class="w-full h-11 px-3.5 bg-slate-50 border border-slate-300 text-sm text-slate-950 focus:bg-white focus:border-slate-950 outline-none"
-          />
-        </div>
-
-        <div class="sm:col-span-2">
-          <label for="projectDescription" class="block text-xs font-semibold text-slate-900 mb-1.5">
-            Qué necesitas hacer *
-          </label>
-          <textarea
-            id="projectDescription"
-            name="projectDescription"
-            rows="4"
-            required
-            minlength="10"
-            placeholder="Explica brevemente el trabajo o la avería..."
-            class="w-full p-3.5 bg-slate-50 border border-slate-300 text-sm text-slate-950 focus:bg-white focus:border-slate-950 outline-none"
-          ></textarea>
-        </div>
-
-        <div class="sm:col-span-2">
-          <div class="relative border border-dashed border-slate-300 hover:border-slate-950 px-4 py-3 bg-slate-50 flex items-center justify-between gap-3 transition-colors">
-            <input
-              type="file"
-              id="attachedPhotos"
-              name="attachedPhotos"
-              multiple
-              accept="image/jpeg,image/png,image/webp,application/pdf"
-              class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            />
-            <span class="text-xs sm:text-sm text-slate-700 pointer-events-none">
-              Adjuntar fotos o plano <span class="text-slate-400">(opcional, hasta 3 archivos · máx. 4 MB)</span>
-            </span>
-            <span class="font-mono-tech text-xs font-semibold text-slate-950 pointer-events-none whitespace-nowrap">
-              + Subir
-            </span>
+    <!-- Escenario Derecho (8 cols): Formulario condensado en móvil + completo en escritorio -->
+    <div class="lg:col-span-8 space-y-10 sm:space-y-14" data-reveal>
+      <div class="bg-slate-50 border border-slate-200/80 p-5 sm:p-8 lg:p-10">
+        <form id="budget-form" enctype="multipart/form-data" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <div class="hidden" aria-hidden="true">
+            <label for="honeypot_url">No rellenes este campo</label>
+            <input type="text" id="honeypot_url" name="honeypot_url" tabindex="-1" autocomplete="off" />
           </div>
-          <div id="file-list" class="mt-2 text-xs text-slate-600 space-y-1"></div>
-        </div>
+          <input type="hidden" id="form_started_at" name="form_started_at" value="" />
 
-        <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-slate-100">
-          <label for="rgpdConsent" class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+          <div>
+            <label for="fullName" class="block text-xs font-semibold text-slate-900 mb-1.5">
+              Nombre o comunidad *
+            </label>
             <input
-              type="checkbox"
-              id="rgpdConsent"
-              name="rgpdConsent"
+              type="text"
+              id="fullName"
+              name="fullName"
               required
-              class="mt-0.5 w-4 h-4 text-brand-600 border-slate-400"
+              placeholder="Ej. Laura Puig / C.P. Mallorca"
+              class="w-full h-11 px-3.5 bg-white border border-slate-300/90 text-sm text-slate-950 focus:border-slate-950 outline-none transition-colors"
             />
-            <span>
-              Acepto la <a href="/legal/privacidad" class="underline text-slate-950 hover:text-brand-600">Política de Privacidad</a>. *
-            </span>
-          </label>
+          </div>
 
+          <div>
+            <label for="phoneNumber" class="block text-xs font-semibold text-slate-900 mb-1.5">
+              Teléfono *
+            </label>
+            <input
+              type="tel"
+              id="phoneNumber"
+              name="phoneNumber"
+              required
+              placeholder="600 000 000"
+              pattern="[0-9+ ()-]{9,18}"
+              class="w-full h-11 px-3.5 bg-white border border-slate-300/90 text-sm text-slate-950 font-mono-tech focus:border-slate-950 outline-none transition-colors"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 sm:contents gap-3">
+            <div>
+              <label for="serviceCategory" class="block text-xs font-semibold text-slate-900 mb-1.5">
+                Oficio *
+              </label>
+              <select
+                id="serviceCategory"
+                name="serviceCategory"
+                required
+                class="w-full h-11 px-3 bg-white border border-slate-300/90 text-sm text-slate-950 focus:border-slate-950 outline-none transition-colors"
+              >
+                <option value="" disabled selected={!preselectedService}>
+                  Elegir...
+                </option>
+                {SERVICES_CATALOG.map((serv, i) => (
+                  <option value={serv.title} selected={preselectedService === serv.title}>
+                    0{i + 1} · {serv.title}
+                  </option>
+                ))}
+                <option value="Avería urgente / Reparación prioritaria">
+                  Avería prioritaria
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label for="locationCity" class="block text-xs font-semibold text-slate-900 mb-1.5">
+                Zona *
+              </label>
+              <select
+                id="locationCity"
+                name="locationCity"
+                required
+                class="w-full h-11 px-3 bg-white border border-slate-300/90 text-sm text-slate-950 focus:border-slate-950 outline-none transition-colors"
+              >
+                <option value="" disabled selected>Municipio...</option>
+                {settings.contact.coverageCities.map((city) => (
+                  <option value={city}>{city}</option>
+                ))}
+                <option value="Otra localidad (Barcelona)">Otra cercana</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="projectDescription" class="block text-xs font-semibold text-slate-900 mb-1.5">
+              Qué necesitas hacer *
+            </label>
+            <textarea
+              id="projectDescription"
+              name="projectDescription"
+              rows="3"
+              required
+              minlength="10"
+              placeholder="Explica brevemente el trabajo o la avería..."
+              class="w-full p-3.5 bg-white border border-slate-300/90 text-sm text-slate-950 focus:border-slate-950 outline-none transition-colors"
+            ></textarea>
+          </div>
+
+          <!-- Campos opcionales plegados en celular para no alargar el formulario; abiertos en escritorio -->
+          <details id="optional-fields-drawer" class="sm:col-span-2 group">
+            <summary class="sm:hidden py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 cursor-pointer list-none flex items-center justify-between border-t border-slate-200/70">
+              <span>+ Añadir fotos, correo o tipo de inmueble (opcional)</span>
+              <span class="font-mono-tech text-slate-400 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 sm:pt-0">
+              <div>
+                <label for="clientType" class="block text-xs font-semibold text-slate-900 mb-1.5">
+                  Tipo de inmueble
+                </label>
+                <select
+                  id="clientType"
+                  name="clientType"
+                  class="w-full h-11 px-3.5 bg-white border border-slate-300/90 text-sm text-slate-950 focus:border-slate-950 outline-none transition-colors"
+                >
+                  <option value="particular">Vivienda particular</option>
+                  <option value="comunidad">Comunidad de propietarios</option>
+                  <option value="empresa">Local u oficina</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-semibold text-slate-900 mb-1.5">
+                  Correo (opcional)
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="tu@correo.com"
+                  class="w-full h-11 px-3.5 bg-white border border-slate-300/90 text-sm text-slate-950 focus:border-slate-950 outline-none transition-colors"
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <div class="relative border border-dashed border-slate-300 hover:border-slate-950 px-4 py-3 bg-white flex items-center justify-between gap-3 transition-colors">
+                  <input
+                    type="file"
+                    id="attachedPhotos"
+                    name="attachedPhotos"
+                    multiple
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                  />
+                  <span class="text-xs sm:text-sm text-slate-700 pointer-events-none">
+                    Adjuntar fotos o plano <span class="text-slate-400">(hasta 3 archivos · máx. 4 MB)</span>
+                  </span>
+                  <span class="font-mono-tech text-xs font-semibold text-slate-950 pointer-events-none whitespace-nowrap">
+                    + Subir
+                  </span>
+                </div>
+                <div id="file-list" class="mt-2 text-xs text-slate-600 space-y-1"></div>
+              </div>
+            </div>
+          </details>
+
+          <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-slate-200/70">
+            <label for="rgpdConsent" class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+              <input
+                type="checkbox"
+                id="rgpdConsent"
+                name="rgpdConsent"
+                required
+                class="mt-0.5 w-4 h-4 text-brand-600 border-slate-400"
+              />
+              <span>
+                Acepto la <a href="/legal/privacidad" class="underline text-slate-950 hover:text-brand-600">Política de Privacidad</a>. *
+              </span>
+            </label>
+
+            <button
+              id="submit-btn"
+              type="submit"
+              class="w-full sm:w-auto min-h-[44px] px-7 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors cursor-pointer flex-shrink-0"
+            >
+              Enviar solicitud
+            </button>
+          </div>
+
+          <div
+            id="form-error"
+            class="hidden sm:col-span-2 p-3.5 bg-slate-950 border-l-2 border-brand-500 text-slate-50 text-sm"
+          ></div>
+        </form>
+
+        <div id="form-success" class="hidden py-8 space-y-3">
+          <div class="flex items-center gap-2.5 text-slate-950">
+            <Icon name="check-circle" class="w-5 h-5 text-brand-600" />
+            <h3 class="font-display text-xl font-bold">Solicitud enviada</h3>
+          </div>
+          <p class="font-mono-tech text-xs text-slate-600">
+            Referencia: <strong id="reference-code" class="text-slate-950">MEL-OK</strong>
+          </p>
+          <p class="text-sm text-slate-600 max-w-lg">
+            Hemos recibido tus datos. Te llamaremos dentro de nuestro horario ({settings.contact.operatingHours.regular.toLowerCase()}).
+          </p>
           <button
-            id="submit-btn"
-            type="submit"
-            class="px-7 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors cursor-pointer flex-shrink-0"
+            type="button"
+            id="reset-form-btn"
+            class="text-xs font-semibold uppercase tracking-wider text-slate-950 underline decoration-brand-500 underline-offset-4 cursor-pointer pt-2"
           >
-            Enviar solicitud
+            Enviar otra consulta
           </button>
         </div>
-
-        <div
-          id="form-error"
-          class="hidden sm:col-span-2 p-3.5 bg-slate-950 border-l-2 border-brand-500 text-slate-50 text-sm"
-        ></div>
-      </form>
-
-      <div id="form-success" class="hidden py-8 space-y-3">
-        <div class="flex items-center gap-2.5 text-slate-950">
-          <Icon name="check-circle" class="w-5 h-5 text-brand-600" />
-          <h3 class="font-display text-xl font-bold">Solicitud enviada</h3>
-        </div>
-        <p class="font-mono-tech text-xs text-slate-600">
-          Referencia: <strong id="reference-code" class="text-slate-950">MEL-OK</strong>
-        </p>
-        <p class="text-sm text-slate-600 max-w-lg">
-          Hemos recibido tus datos. Te llamaremos dentro de nuestro horario ({settings.contact.operatingHours.regular.toLowerCase()}).
-        </p>
-        <button
-          type="button"
-          id="reset-form-btn"
-          class="text-xs font-semibold uppercase tracking-wider text-slate-950 underline decoration-brand-500 underline-offset-4 cursor-pointer pt-2"
-        >
-          Enviar otra consulta
-        </button>
       </div>
+
+      {includeFaqs && (
+        <div id="preguntas-frecuentes" class="scroll-mt-24">
+          <h3 class="font-display font-bold text-lg sm:text-xl text-slate-950 mb-3 sm:mb-4">
+            Preguntas frecuentes
+          </h3>
+          <div class="border-t border-slate-200/80 divide-y divide-slate-200/80">
+            {FAQ_ITEMS.map((faq, idx) => (
+              <details class="group py-3.5 sm:py-4" open={idx === 0}>
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm sm:text-[15px] font-semibold text-slate-950 hover:text-brand-600 transition-colors">
+                  <span>{faq.question}</span>
+                  <span class="font-mono-tech text-slate-400 text-base transition-transform group-open:rotate-45 flex-shrink-0">
+                    +
+                  </span>
+                </summary>
+                <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-[62ch]">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
-
-    {includeFaqs && (
-      <div id="preguntas-frecuentes" class="scroll-mt-24">
-        <h3 class="font-display font-bold text-xl text-slate-950 mb-4">
-          Preguntas frecuentes
-        </h3>
-        <div class="border-t border-slate-200 divide-y divide-slate-200">
-          {FAQ_ITEMS.map((faq, idx) => (
-            <details class="group py-4" open={idx === 0}>
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm sm:text-[15px] font-semibold text-slate-950 hover:text-brand-600 transition-colors">
-                <span>{faq.question}</span>
-                <span class="font-mono-tech text-slate-400 text-base transition-transform group-open:rotate-45 flex-shrink-0">
-                  +
-                </span>
-              </summary>
-              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed max-w-[62ch]">
-                {faq.answer}
-              </p>
-            </details>
-          ))}
-        </div>
-      </div>
-    )}
   </div>
 </section>
 
 <script>
+  const optionalDrawer = document.getElementById('optional-fields-drawer') as HTMLDetailsElement | null;
+  if (optionalDrawer && window.innerWidth >= 640) {
+    optionalDrawer.setAttribute('open', 'true');
+  }
+
   const form = document.getElementById('budget-form') as HTMLFormElement;
   const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
   const errorBox = document.getElementById('form-error') as HTMLDivElement;

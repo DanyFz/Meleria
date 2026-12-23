@@ -37,10 +37,10 @@ const breadcrumbSchema = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
-  <div class="max-w-[1360px] mx-auto lg:border-x border-slate-200">
-    <!-- Cabecera Editorial del Oficio -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200">
-      <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+  <!-- Cabecera Editorial del Oficio (Papel Cálido) -->
+  <section class="bg-slate-50 py-14 sm:py-20 border-b border-slate-200/70">
+    <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+      <div class="lg:col-span-4 space-y-4">
         <nav class="font-mono-tech text-xs text-slate-500 flex items-center gap-2">
           <a href="/" class="hover:text-slate-950">Inicio</a>
           <span>/</span>
@@ -49,16 +49,13 @@ const breadcrumbSchema = {
           <span class="text-slate-950 font-medium">{service.title}</span>
         </nav>
 
-        <div class="space-y-1.5">
-          <span class="font-mono-tech text-xs uppercase tracking-[0.18em] text-brand-600 block">
-            Oficio 0{serviceIndex + 1} · {settings.branding.commercialName}
-          </span>
-          <span class="text-sm text-slate-600 block">{settings.branding.serviceArea}</span>
-        </div>
+        <span class="font-mono-tech text-xs uppercase tracking-[0.18em] text-brand-600 border-l-2 border-brand-500 pl-3 block">
+          Oficio 0{serviceIndex + 1} · {settings.branding.commercialName}
+        </span>
       </div>
 
-      <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12 space-y-6">
-        <h1 class="font-display font-bold text-3xl sm:text-4xl xl:text-5xl text-slate-950 tracking-tight leading-tight">
+      <div class="lg:col-span-8 space-y-6">
+        <h1 class="font-display font-bold text-3xl sm:text-5xl text-slate-950 tracking-tight leading-tight">
           {service.title} en Barcelona
         </h1>
         <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-[56ch]">
@@ -67,49 +64,49 @@ const breadcrumbSchema = {
         <div class="flex flex-wrap items-center gap-5 pt-2">
           <a
             href="#presupuesto"
-            class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors"
+            class="px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors"
           >
             Pedir presupuesto
           </a>
           <a
             href={`tel:${settings.contact.phone}`}
-            class="font-mono-tech text-sm font-semibold text-slate-950 underline underline-offset-4 hover:text-brand-600"
+            class="px-5 py-3.5 bg-white border border-slate-300/90 hover:border-slate-950 font-mono-tech text-sm font-semibold text-slate-950 transition-colors"
           >
-            {settings.contact.phoneDisplay}
+            Llamar {settings.contact.phoneDisplay}
           </a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Partidas que cubrimos -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200">
-      <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10">
-        <div class="lg:sticky lg:top-28 space-y-3">
-          <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-2.5 block">
-            01 / Alcance
-          </span>
-          <h2 class="font-display font-bold text-2xl text-slate-950">
-            Trabajos que realizamos
-          </h2>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Ejecutados por personal técnico de {settings.branding.commercialName} con seguro de responsabilidad civil y garantía legal.
-          </p>
-        </div>
+  <!-- Partidas que cubrimos (Blanco Alabastro) -->
+  <section class="bg-white py-18 sm:py-24">
+    <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
+        <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-3 block">
+          01 / Alcance
+        </span>
+        <h2 class="font-display font-bold text-2xl text-slate-950">
+          Trabajos que realizamos
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Ejecutados por personal técnico de {settings.branding.commercialName} con seguro de responsabilidad civil y garantía legal.
+        </p>
       </div>
 
-      <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12 bg-white/40">
-        <div class="border-t border-slate-200 divide-y divide-slate-200">
+      <div class="lg:col-span-8">
+        <div class="border-t border-slate-200/80 divide-y divide-slate-200/80">
           {service.subservices.map((sub, idx) => (
-            <div class="py-4 flex items-start gap-5">
+            <div class="py-4.5 py-4 flex items-start gap-5">
               <span class="font-mono-tech text-xs text-slate-400 mt-1 w-6 flex-shrink-0">0{idx + 1}</span>
               <span class="font-display font-medium text-base sm:text-lg text-slate-950">{sub}</span>
             </div>
           ))}
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    {SHOW_PORTFOLIO_PUBLICLY && <PortfolioSection filterCategory={service.slug} />}
-    <BudgetForm preselectedService={service.title} includeFaqs={false} />
-  </div>
+  {SHOW_PORTFOLIO_PUBLICLY && <PortfolioSection filterCategory={service.slug} />}
+  <BudgetForm preselectedService={service.title} includeFaqs={false} />
 </Layout>

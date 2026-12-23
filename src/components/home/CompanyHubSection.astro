@@ -7,12 +7,12 @@ const processSteps = [
   {
     num: '01',
     title: 'Visita y medición',
-    desc: 'Revisamos el inmueble contigo en Barcelona o alrededores para ver sobre el terreno qué hay que hacer.',
+    desc: 'Revisamos el inmueble contigo para valorar instalaciones existentes, accesos y alcance real de la obra.',
   },
   {
     num: '02',
     title: 'Presupuesto cerrado',
-    desc: 'Te entregamos las partidas desglosadas por escrito antes de empezar, sin extras sorpresa a mitad de obra.',
+    desc: 'Entregamos partidas claras por escrito antes de empezar, sin extras sorpresa ni letra pequeña.',
   },
   {
     num: '03',
@@ -22,72 +22,143 @@ const processSteps = [
   {
     num: '04',
     title: 'Entrega y garantía',
-    desc: 'Repasamos el resultado contigo y entregamos factura oficial con seguro de responsabilidad civil y garantía.',
+    desc: 'Revisión conjunta final con factura oficial, Seguro de Responsabilidad Civil activo y garantía legal vigente.',
   },
 ];
 ---
 
-<section id="conoce-meleria" class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200 scroll-mt-20">
-  <!-- Carril Izquierdo Sticky (4 cols) -->
-  <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10">
-    <div class="lg:sticky lg:top-28 space-y-4">
-      <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-2.5 block">
+<section id="conoce-meleria" class="bg-slate-50 py-12 sm:py-26 border-b border-slate-200/70 scroll-mt-20">
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 items-start">
+    <!-- Carril Izquierdo Sticky (4 cols) -->
+    <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-2.5 sm:space-y-4" data-reveal>
+      <span class="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 border-l-2 border-brand-500 pl-3 block">
         03 / Cómo trabajamos
       </span>
       <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight text-slate-950 tracking-tight">
-        Método claro y trato directo
+        Orden en obra y trato directo
       </h2>
-      <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-        En <strong class="text-slate-950 font-semibold">{settings.branding.commercialName}</strong> trabajamos para viviendas particulares, comunidades de propietarios y locales comerciales en {settings.branding.serviceArea}.
+      <p class="text-xs sm:text-[15px] text-slate-600 leading-relaxed">
+        Viviendas particulares, comunidades de propietarios y locales en {settings.branding.serviceArea}.
       </p>
     </div>
-  </div>
 
-  <!-- Escenario Derecho (8 cols) -->
-  <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12 space-y-10 bg-white/40">
-    <!-- Cuadrícula 2x2 con Hairlines -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 border border-slate-200 bg-white">
-      {processSteps.map((step, i) => (
-        <div
-          class:list={[
-            'p-6 sm:p-7 space-y-2 border-slate-200',
-            i < 2 ? 'border-b' : '',
-            i === 2 ? 'border-b sm:border-b-0' : '',
-            i % 2 === 0 ? 'sm:border-r' : '',
-          ]}
-        >
-          <span class="font-mono-tech text-xs font-semibold text-slate-400 block">{step.num}</span>
-          <h3 class="font-display font-semibold text-base sm:text-lg text-slate-950">{step.title}</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
+    <!-- Escenario Derecho (8 cols) -->
+    <div class="lg:col-span-8 space-y-6 sm:space-y-10" data-reveal>
+      <!-- CELULAR (< 640px): Selector interactivo 01-04 + 1 sola tarjeta activa (cero bloques apilados) -->
+      <div class="sm:hidden space-y-3">
+        <div class="grid grid-cols-4 gap-2" role="tablist" aria-label="Pasos de trabajo">
+          {processSteps.map((step, i) => (
+            <button
+              type="button"
+              role="tab"
+              data-mobile-step-tab={i}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              class:list={[
+                'min-h-[44px] font-mono-tech text-xs font-bold transition-colors cursor-pointer',
+                i === 0
+                  ? 'bg-slate-950 text-slate-50'
+                  : 'bg-white border border-slate-200 text-slate-800',
+              ]}
+            >
+              {step.num}
+            </button>
+          ))}
         </div>
-      ))}
-    </div>
 
-    <!-- Dos notas editoriales limpias: Perfiles + Averías diurnas -->
-    <div id="urgencias" class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2 scroll-mt-24">
-      <div class="space-y-2">
-        <h3 class="font-display font-semibold text-lg text-slate-950">
-          Viviendas, comunidades y locales
-        </h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Atendemos desde la reforma de un piso o baño hasta el mantenimiento de comunidades con administradores de fincas y la puesta a punto de locales u oficinas.
-        </p>
+        {processSteps.map((step, i) => (
+          <div
+            data-mobile-step-panel={i}
+            class:list={[
+              'bg-white border border-slate-200/80 border-t-2 border-t-brand-500 p-5 space-y-2',
+              i === 0 ? '' : 'hidden',
+            ]}
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-semibold text-base text-slate-950">{step.title}</h3>
+              <span class="font-mono-tech text-xs text-slate-400">Paso {step.num}</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
+          </div>
+        ))}
       </div>
 
-      <div class="border-l-2 border-brand-500 pl-5 space-y-2">
-        <h3 class="font-display font-semibold text-lg text-slate-950">
-          Averías prioritarias diurnas
-        </h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Atendemos fugas de agua, cortes eléctricos o filtraciones de <strong class="text-slate-950 font-semibold">{settings.contact.operatingHours.regular.toLowerCase()}</strong>. No hacemos guardia nocturna 24h: preferimos responder bien dentro de nuestro horario real.
-        </p>
+      <!-- TABLET Y COMPUTADOR (>= 640px): 4 tarjetas editoriales espaciosas -->
+      <div class="hidden sm:grid sm:grid-cols-2 gap-7">
+        {processSteps.map((step, i) => (
+          <div
+            class:list={[
+              'bg-white border border-slate-200/70 border-t-2 p-7 space-y-2.5 shadow-[0_6px_24px_-18px_rgba(20,20,20,0.16)]',
+              i === 0 ? 'border-t-brand-500' : 'border-t-slate-950',
+            ]}
+          >
+            <span class="font-mono-tech text-xs font-semibold text-slate-400 block">{step.num}</span>
+            <h3 class="font-display font-semibold text-lg text-slate-950">{step.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
+          </div>
+        ))}
       </div>
-    </div>
 
-    <!-- Municipios en línea limpia -->
-    <div class="pt-6 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
-      <span class="font-mono-tech uppercase tracking-wider text-slate-900 font-semibold mr-2">Desplazamiento habitual:</span>
-      {settings.contact.coverageCities.join(' · ')} y municipios cercanos.
+      <!-- Ficha Editorial de Averías Prioritarias Diurnas -->
+      <div
+        id="urgencias"
+        class="bg-slate-100/85 border border-slate-200/90 p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 scroll-mt-24"
+      >
+        <div class="space-y-1.5 max-w-[54ch]">
+          <span class="font-mono-tech text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-brand-700 block">
+            Averías prioritarias diurnas
+          </span>
+          <h3 class="font-display font-bold text-base sm:text-xl text-slate-950 tabular-nums">
+            {settings.contact.operatingHours.regular} — sin guardia 24h
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Fugas de agua, fallos eléctricos o filtraciones atendidos dentro de nuestra jornada laboral con técnicos propios.
+          </p>
+        </div>
+
+        <a
+          href={`tel:${settings.contact.phone}`}
+          class="self-start md:self-auto min-h-[44px] inline-flex items-center px-5 py-2.5 bg-slate-950 hover:bg-brand-600 text-slate-50 font-mono-tech text-xs sm:text-sm font-semibold transition-colors flex-shrink-0"
+        >
+          Llamar {settings.contact.phoneDisplay}
+        </a>
+      </div>
+
+      <!-- Cobertura -->
+      <details class="sm:hidden border-t border-slate-200/80 pt-3 text-xs text-slate-600">
+        <summary class="font-mono-tech uppercase tracking-wider text-slate-800 font-semibold cursor-pointer list-none flex items-center justify-between">
+          <span>Municipios de desplazamiento</span>
+          <span>+</span>
+        </summary>
+        <p class="mt-2 leading-relaxed text-slate-500">
+          {settings.contact.coverageCities.join(' · ')} y municipios cercanos.
+        </p>
+      </details>
+
+      <div class="hidden sm:block pt-2 text-xs text-slate-500 leading-relaxed">
+        <span class="font-mono-tech uppercase tracking-wider text-slate-800 font-semibold mr-2">Desplazamiento habitual:</span>
+        {settings.contact.coverageCities.join(' · ')} y municipios cercanos.
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  const stepTabs = document.querySelectorAll<HTMLButtonElement>('[data-mobile-step-tab]');
+  const stepPanels = document.querySelectorAll<HTMLElement>('[data-mobile-step-panel]');
+
+  stepTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.dataset.mobileStepTab || 0);
+      stepTabs.forEach((t, i) => {
+        const active = i === idx;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.className = active
+          ? 'min-h-[44px] font-mono-tech text-xs font-bold transition-colors cursor-pointer bg-slate-950 text-slate-50'
+          : 'min-h-[44px] font-mono-tech text-xs font-bold transition-colors cursor-pointer bg-white border border-slate-200 text-slate-800';
+      });
+      stepPanels.forEach((p, i) => {
+        p.classList.toggle('hidden', i !== idx);
+      });
+    });
+  });
+</script>

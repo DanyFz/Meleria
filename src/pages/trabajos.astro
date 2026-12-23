@@ -16,33 +16,33 @@ const settings = await getSiteSettings();
   title={`Antes y Después en Obra | ${settings.branding.commercialName}`}
   description={`Trabajos reales de reforma, fontanería, electricidad, pladur, pintura y carpintería en ${settings.branding.serviceArea}.`}
 >
-  <div class="max-w-[1360px] mx-auto lg:border-x border-slate-200">
-    <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200">
-      <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+  <section class="bg-slate-50 py-14 sm:py-20 border-b border-slate-200/70">
+    <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+      <div class="lg:col-span-4 space-y-4">
         <nav class="font-mono-tech text-xs text-slate-500 flex items-center gap-2">
           <a href="/" class="hover:text-slate-950">Inicio</a>
           <span>/</span>
           <span class="text-slate-950 font-medium">Antes y Después</span>
         </nav>
-        <span class="font-mono-tech text-xs uppercase tracking-[0.18em] text-brand-600 block">
+        <span class="font-mono-tech text-xs uppercase tracking-[0.18em] text-brand-600 border-l-2 border-brand-500 pl-3 block">
           Obra ejecutada · {settings.branding.commercialName}
         </span>
       </div>
 
-      <div class="lg:col-span-8 p-6 sm:p-8 lg:p-12 space-y-3">
-        <h1 class="font-display font-bold text-3xl sm:text-4xl xl:text-5xl text-slate-950 tracking-tight">
+      <div class="lg:col-span-8 space-y-3">
+        <h1 class="font-display font-bold text-3xl sm:text-5xl text-slate-950 tracking-tight">
           Antes y Después en Barcelona
         </h1>
-        <p class="text-base text-slate-600 max-w-[54ch] leading-relaxed">
+        <p class="text-base sm:text-lg text-slate-600 max-w-[54ch] leading-relaxed">
           Intervenciones realizadas en viviendas, comunidades y locales de {settings.branding.serviceArea}.
         </p>
       </div>
-    </section>
-
-    <div class="border-b border-slate-200">
-      <PortfolioSection showViewAllLink={false} />
     </div>
+  </section>
 
-    <BudgetForm includeFaqs={false} />
+  <div class="bg-slate-50 border-b border-slate-200/70">
+    <PortfolioSection showViewAllLink={false} />
   </div>
+
+  <BudgetForm includeFaqs={false} />
 </Layout>
